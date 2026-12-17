@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三重・蘆洲｜市場構築研究室</title>
+<style>
+/* v4 keeps the v3 intro (dark wash over the running scene, gold accent) and adds the drawing-paper working UI. */
+:root{--gold:#d5b988;--ink:#22312f;--paper:#efe9de;--card:#f7f3eaee;--line:#23332e26;--acc:#d23a2f;font-family:"Noto Sans TC",Inter,system-ui,sans-serif;color:#f5f1e5;background:var(--paper)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow:hidden;height:100dvh}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit;border:1px solid #ffffff35;background:#ffffff08;border-radius:4px;padding:10px 14px;min-height:40px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+canvas#world{position:fixed;inset:0;width:100vw;height:100dvh;display:block;touch-action:none;cursor:grab}
+canvas#world.drag{cursor:grabbing}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 28px;pointer-events:none;z-index:4}
+header>*{pointer-events:auto}
+.brand{font-size:12px;letter-spacing:.18em;margin-top:10px}
+#menu{width:44px;height:44px;padding:0;font-size:18px}
+#wash{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#142023e6,#142023a0 55%,#14202330);backdrop-filter:blur(3px);transition:opacity .7s;z-index:1}
+.overlay{position:fixed;inset:60px 0 20px;display:flex;align-items:center;padding:5vw;overflow:auto;pointer-events:none;z-index:2}
+.intro-inner{max-width:620px;pointer-events:auto}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+h1{font-size:clamp(44px,6vw,84px);font-weight:500;line-height:1.14;letter-spacing:-.03em;margin:20px 0}
+em{font-family:Georgia,"Noto Serif TC",serif;font-style:normal;color:var(--gold)}
+.lead{line-height:1.85;color:#d6dcdb;font-size:16px;max-width:520px}
+.enter{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.primary{background:var(--gold);color:#202a2c;border:0;padding:15px 22px;min-width:200px;text-align:left}
+.primary span{float:right;margin-left:16px}
+.primary.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.primary.small{min-width:0;width:100%;padding:12px 16px;margin:4px 0 6px}
+.quality{display:flex;gap:6px;align-items:center;margin-top:14px}
+.quality span{font-size:11px;letter-spacing:.12em;margin-right:8px}
+.quality button{font-size:13px;padding:6px 12px}
+.quality button.active{background:var(--gold);color:#202a2c;border-color:var(--gold)}
+.controls,.disclaimer{font-size:12px;line-height:1.9;color:#afbdbb}
+.disclaimer{color:#9caba8;margin-top:16px;max-width:460px}
+/* working UI after entering */
+body.started{color:var(--ink)}
+body.started #wash{opacity:0}
+body.started #intro{display:none}
+body.started .brand{background:var(--card);padding:8px 12px;border-radius:6px;border:1px solid var(--line);letter-spacing:.08em}
+body.started #menu{background:var(--card);color:var(--ink);border-color:var(--line)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);backdrop-filter:blur(6px);color:var(--ink);display:none;z-index:3}
+body.started #bar{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--ink);font-size:14px;padding:0 15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fbf8f2}
+.hint{margin-left:auto;font-size:13px;color:#5d5850}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:14px;white-space:nowrap;padding:0 14px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#desc{margin:6px 0 0;font-size:14px;line-height:1.5;min-height:21px}
+aside{position:fixed;right:24px;top:80px;width:330px;max-height:calc(100dvh - var(--barH,140px) - 96px);overflow:auto;padding:22px;background:#172328f2;border:1px solid #ffffff25;backdrop-filter:blur(16px);border-radius:8px;z-index:5;font-size:13px}
+body.started aside{background:#f8f4ebf7;color:var(--ink);border-color:var(--line)}
+h2{font-weight:500;font-size:22px;margin:0 0 10px}
+label{display:block;font-size:13px;margin:14px 0 6px}
+output{float:right}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc)}
+input[type=number]{width:100%;background:#0002;color:inherit;border:1px solid #8884;border-radius:4px;padding:10px;margin-top:6px;font-size:16px}
+body.started input[type=number]{background:#fff9}
+.buttonrow{display:flex;gap:6px;margin:9px 0;flex-wrap:wrap}
+.buttonrow button{font-size:13px;flex:1 1 70px;padding:8px 6px;border-color:#8885}
+body.started .buttonrow button{color:var(--ink);background:#fff6}
+.buttonrow button.on{background:var(--ink)!important;color:#fbf8f2!important}
+details{font-size:13px;line-height:1.75;margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+ul{padding-left:18px;margin:6px 0}
+li{margin:3px 0}
+a{color:#9a6f2f}
+.note{font-size:12px;color:#6b6457}
+.stream-status{font-size:12px;color:#6b6457;margin:0 0 6px}
+#card{position:fixed;left:16px;bottom:calc(var(--barH,140px) + 12px);width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 40px 14px 16px;font-size:13px;line-height:1.7;z-index:3;box-shadow:0 6px 20px #2a1f1420}
+#card strong{font-size:15px}
+#cardClose{position:absolute;right:4px;top:4px;border:0;background:transparent;font-size:20px;width:36px;height:36px;padding:0;color:var(--ink)}
+#zoomButtons{display:none;position:fixed;right:24px;top:80px;gap:6px;z-index:3}
+body.started #zoomButtons{display:flex}
+#zoomButtons button{color:var(--ink);background:var(--card);border:1px solid var(--line);font-size:19px;width:44px;height:44px;padding:0}
+#minimap{position:fixed;left:24px;top:74px;width:180px;height:140px;border:1px solid var(--line);background:#faf8f0d9;border-radius:6px;display:none;pointer-events:none;z-index:2}
+body.started #minimap{display:block}
+#touch{position:fixed;inset:auto 0 calc(var(--barH,140px) + 28px) 0;display:none;justify-content:space-between;padding:0 26px;pointer-events:none;z-index:3}
+body.started.walk #touch{display:flex}
+.joystick{position:relative;width:120px;height:120px;border-radius:50%;background:#fff7d533;border:1px solid #425e4b55;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.joystick:before,.joystick:after{content:'';position:absolute;background:#425e4b33}
+.joystick:before{left:50%;top:12px;bottom:12px;width:1px}
+.joystick:after{top:50%;left:12px;right:12px;height:1px}
+.joystick i{position:absolute;width:46px;height:46px;left:calc(50% - 23px);top:calc(50% - 23px);border-radius:50%;background:#faf7e4d9;border:1px solid #526b4d77;box-shadow:0 3px 12px #10220f20;z-index:2}
+.joystick span{position:absolute;width:100%;bottom:-20px;text-align:center;font-size:11px;letter-spacing:.15em;color:#405240}
+body.walk #card{bottom:calc(var(--barH,140px) + 170px)}
+#err{position:fixed;inset:auto 16px 45% 16px;background:#fff;color:#222;border-radius:8px;padding:16px;z-index:9}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  header{padding:14px}
+  .brand{font-size:10px}
+  .overlay{padding:26px}
+  h1{font-size:46px;margin:12px 0}
+  .lead{font-size:14px}
+  .primary{min-width:0;flex:1 1 180px}
+  .hint{display:none}
+  .seg button{padding:0 11px}
+  aside{right:10px;left:10px;width:auto;top:66px;max-height:calc(100dvh - var(--barH,140px) - 80px)}
+  #minimap{display:none!important}
+  #zoomButtons{top:66px;right:66px}
+  #touch{padding:0 16px}
+  .joystick{width:108px;height:108px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="可平移、縮放、步行的市場與街道構築模型"></canvas>
+<div id="wash"></div>
+<header><span class="brand">三重・蘆洲 常民構築研究室</span><button id="menu" aria-label="設定與來源" aria-expanded="false">☰</button></header>
+
+<section id="intro" class="overlay">
+  <div class="intro-inner">
+    <p class="eyebrow">三重・蘆洲 / PROCEDURAL FIELD LAB v4</p>
+    <h1>在攤位之間<br><em>看見構築。</em></h1>
+    <p class="lead">把田野照片整理出的構件規則交給程式，即時長出一片沒有邊界的市場與街道。每次回到同一處，都會得到同一個攤位。</p>
+    <div class="enter">
+      <button class="primary" data-enter="market">進入力行市場 <span>↗</span></button>
+      <button class="primary ghost" data-enter="street">進入長安街 <span>↗</span></button>
+    </div>
+    <div class="quality"><span>解析度</span><button data-quality="1">低</button><button data-quality="1.5" class="active">中</button><button data-quality="2">高</button></div>
+    <p class="controls">拖曳平移 · 滾輪／雙指縮放 · WASD 移動 · Q／E 旋轉<br>I 軸測 · V 步行 · T 俯視 · 數字鍵 1–0 切換構築分類 · Esc 設定</p>
+    <p class="disclaimer">研究原型，不是現場復原。攤位種類、排列與多數尺寸為依田野規則生成的估算；有出處的尺寸與接合假設列在設定面板。</p>
+  </div>
+</section>
+
+<aside id="panel" hidden>
+  <h2>生成與來源</h2>
+  <p id="streamStatus" class="stream-status"></p>
+  <label>方案編號 <input id="seed" type="number" min="1" max="999999" value="1115"></label>
+  <button id="generate" class="primary small">換一個方案 ↗</button>
+  <label>人流密度 <output id="crowdOut">100%</output><input id="crowd" type="range" min="0" max="150" step="10" value="100"></label>
+  <div class="buttonrow"><button id="bIso">軸測</button><button id="bWalk">步行</button><button id="bTop">俯視</button><button id="bTour">自動漫遊</button></div>
+  <div class="buttonrow" id="exportRow"><button id="export">匯出 4K PNG</button><button id="trace">追溯 JSON</button></div>
+  <p id="exportNote" class="note" hidden>在預覽視窗中無法下載檔案；用本機版本（dist/index.html）可匯出 4K PNG 與追溯 JSON。</p>
+  <details open><summary>有出處的尺寸</summary><ul id="srcList"></ul></details>
+  <details><summary>接合假設（待確認）</summary><ul id="jointList"></ul></details>
+  <details><summary>限制</summary>
+    <p>攤位種類依權重隨機排列，相鄰不重複，不代表力行市場實際分區；長安街建築、店種與附加構件為規則組合，不是特定門牌。樓高 3.0 m、建築進深 13 m、窗洞、鐵窗外凸深度、頂樓加蓋高度為照片推讀，需要丈量。</p>
+    <p>步行碰撞只避免穿過攤位帶與建築，不代表通道寬度或結構安全驗證。人物與機車為方塊示意。</p>
+    <p>介面概念參考 Noniv 的 <a href="https://github.com/Noniv/abyssal-garden" target="_blank" rel="noopener">Abyssal Garden</a>（MIT）；程式為原創，未複製其程式、圖像或音效。</p>
+  </details>
+</aside>
+
+<div id="card" hidden><button id="cardClose" aria-label="關閉">×</button><div id="cardBody"></div></div>
+<div id="zoomButtons"><button id="zoomPlus" aria-label="放大">＋</button><button id="zoomMinus" aria-label="縮小">−</button></div>
+<canvas id="minimap" width="180" height="140" aria-hidden="true"></canvas>
+<div id="touch"><div id="moveJoystick" class="joystick" role="group" aria-label="左搖桿：移動"><i></i><span>移動</span></div><div id="lookJoystick" class="joystick" role="group" aria-label="右搖桿：環顧"><i></i><span>視角</span></div></div>
+
+<nav id="bar">
+  <div class="row">
+    <div class="seg" id="wseg"><button data-w="market" aria-pressed="true">力行市場</button><button data-w="street" aria-pressed="false">長安街</button></div>
+    <div class="seg" id="vseg"><button data-v="iso" aria-pressed="true">軸測</button><button data-v="walk" aria-pressed="false">步行</button></div>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p id="desc"></p>
+</nav>
+<div id="err" hidden></div>
+<script>
+/* 三重・蘆洲 市場構築研究室 v4 — world generator (no DOM, no dependencies).
+   Everything is generated from (seed, chunk coordinates) so a chunk is rebuilt identically when you come back.
+   Units: metres. y is up. Market aisles run along x; Chang'an Street runs along x with curbs at z = ±6.1.
+   Dimensions: see README "Evidence and limits". */
+(function (G) {
+'use strict';
+let SEED = 1115;
+/* ---------------- random & colour ---------------- */
+function hash(...a) { let h = 2166136261 >>> 0; for (const v of a) { h = Math.imul(h ^ ((v | 0) + 0x9e3779b9), 16777619) >>> 0; h ^= h >>> 13; } return h >>> 0; }
+function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+const C = h => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+const jit = (c, r, a = 0.04) => c.map(v => Math.min(1, Math.max(0, v + (r() - 0.5) * 2 * a)));
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+const PAPER = 0xefe9de, INK = 0x262220;
+
+/* ---------------- geometry builder ---------------- */
+class B {
+  constructor() { this.f = []; this.l = []; this.l2 = []; this.items = []; }
+  tri(a, b, c, col, t) {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    for (const v of [a, b, c]) this.f.push(v[0], v[1], v[2], nx, ny, nz, col[0], col[1], col[2], t);
+  }
+  quad(a, b, c, d, col, t = 0, e = 0) { this.tri(a, b, c, col, t); this.tri(a, c, d, col, t); if (e) { this.ln(a, b, t); this.ln(b, c, t); this.ln(c, d, t); this.ln(d, a, t); } }
+  ln(a, b, t = 0) { this.l.push(a[0], a[1], a[2], t, b[0], b[1], b[2], t); }
+  ln2(a, b) { this.l2.push(a[0], a[1], a[2], b[0], b[1], b[2]); }
+  box(x0, y0, z0, x1, y1, z1, col, t = 0, e = 1) {
+    if (x0 > x1) [x0, x1] = [x1, x0]; if (y0 > y1) [y0, y1] = [y1, y0]; if (z0 > z1) [z0, z1] = [z1, z0];
+    const v = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    const F = [[3, 2, 6, 7], [0, 4, 5, 1], [0, 1, 2, 3], [4, 7, 6, 5], [0, 3, 7, 4], [1, 5, 6, 2]];
+    for (const f of F) this.quad(v[f[0]], v[f[1]], v[f[2]], v[f[3]], col, t, 0);
+    if (e) for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) this.ln(v[a], v[b], t);
+  }
+  cyl(x, z, y0, y1, r, col, t = 0, n = 12, e = 1, rz) {
+    rz = rz || r; const P = [];
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; P.push([x + r * Math.cos(a), z + rz * Math.sin(a)]); }
+    const top = col.map(v => v * 0.86);
+    for (let i = 0; i < n; i++) {
+      const a = P[i], b = P[(i + 1) % n];
+      this.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], col, t, 0);
+      this.tri([x, y1, z], [a[0], y1, a[1]], [b[0], y1, b[1]], top, t);
+      if (e) { this.ln([a[0], y1, a[1]], [b[0], y1, b[1]], t); if (y0 > 0.05) this.ln([a[0], y0, a[1]], [b[0], y0, b[1]], t); }
+    }
+  }
+  blob(x, y, z, rx, ry, rz, col, t = 0) {
+    const v = [[x + rx, y, z], [x - rx, y, z], [x, y + ry, z], [x, y - ry, z], [x, y, z + rz], [x, y, z - rz]];
+    const F = [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]];
+    const d = col.map(c => c * 0.85);
+    F.forEach((f, i) => this.tri(v[f[0]], v[f[1]], v[f[2]], i % 2 ? d : col, t));
+  }
+  glow(x0, y0, z0, x1, y1, z1, col) {
+    const v = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    for (const f of [[3, 2, 6, 7], [0, 4, 5, 1], [0, 1, 2, 3], [4, 7, 6, 5], [0, 3, 7, 4], [1, 5, 6, 2]]) for (const k of [0, 1, 2, 0, 2, 3]) { const p = v[f[k]]; this.f.push(p[0], p[1], p[2], 0, 0, 0, col[0], col[1], col[2], 0); }
+  }
+  build() { return { faces: new Float32Array(this.f), lines: new Float32Array(this.l), light: new Float32Array(this.l2), items: this.items }; }
+}
+/* local frame: u along x, v depth (z * s), y up */
+function Fr(b, ox, oz, s) {
+  const P = (u, v, y) => [ox + u, y, oz + s * v];
+  return {
+    b, P,
+    box: (u0, v0, y0, u1, v1, y1, col, t = 0, e = 1) => { const a = P(u0, v0, y0), c = P(u1, v1, y1); b.box(a[0], a[1], a[2], c[0], c[1], c[2], col, t, e); },
+    cyl: (u, v, y0, y1, r, col, t = 0, n = 12, e = 1) => { const a = P(u, v, 0); b.cyl(a[0], a[2], y0, y1, r, col, t, n, e); },
+    blob: (u, v, y, rx, ry, rz, col, t = 0) => { const a = P(u, v, y); b.blob(a[0], a[1], a[2], rx, ry, rz, col, t); },
+    ln: (p, q, t = 0) => b.ln(P(...p), P(...q), t),
+    ln2: (p, q) => b.ln2(P(...p), P(...q)),
+    quad: (p, q, r, w, col, t = 0, e = 0) => b.quad(P(...p), P(...q), P(...r), P(...w), col, t, e),
+    glow: (u0, v0, y0, u1, v1, y1, col) => { const a = P(u0, v0, y0), c = P(u1, v1, y1); b.glow(Math.min(a[0], c[0]), a[1], Math.min(a[2], c[2]), Math.max(a[0], c[0]), c[1], Math.max(a[2], c[2]), col); }
+  };
+}
+
+/* ---------------- palette ---------------- */
+const K = {
+  floor: C(0x8c8880), wet: C(0x74787a), gutter: C(0x444648), steel: C(0xc6cace), steelD: C(0xa9aeb4), concrete: C(0xaca79e),
+  red: C(0xce3630), meat: C(0xcd5660), meatD: C(0xa5303e), fat: C(0xf0cec8), styro: C(0xf0f0ea), card: C(0xc6a06e), wood: C(0x986a42), woodD: C(0x78523a),
+  blue: C(0x2860c4), green: C(0x249652), lime: C(0x70cc3c), yellow: C(0xf4c828), orange: C(0xf47c1e), crateR: C(0xd43228),
+  barrel: C(0x1e5cc4), tarp: C(0x2c9642), fridge: C(0xbabec2), skin: C(0xe8be9e), pipe: C(0x4e5054), ice: C(0xe2ecf0),
+  bulb: C(0xffe7a8), tube: C(0xf0faff), glass: C(0x60768a), glassL: C(0xa8c4d0), alu: C(0xced2d6), asphalt: C(0x4e5056), line: C(0xececE6), yline: C(0xecc432)
+};
+const SHIRTS = [0xec7896, 0xf5f5f0, 0x34426e, 0x96969c, 0xd23c3c, 0x3c96a0, 0xf0c83c, 0x825aa0, 0x5a8c5a, 0xfaaa78, 0x6ea0dc, 0x3c3c40].map(C);
+const VEG = [0x4ea434, 0xd6b278, 0xeee8d6, 0xc4a060, 0x429638, 0x6eb446, 0xd62822, 0x9cc86e, 0x3c7832, 0xaa5050].map(C);
+const FRUIT = [0xd6a834, 0x2e6834, 0xf08c1e, 0xce282e, 0x60346e, 0xf6a0aa, 0xe23478, 0xd6d478, 0xf6d63c, 0xaad678].map(C);
+const PICK = [0x96963c, 0xd6b850, 0x8c5c32, 0xc84628, 0x6e7832].map(C);
+
+/* =============================================================== MARKET */
+const D = 2.6, A = 2.5, P = 2 * D + A, CH = 24, CROSS = 2.4, FRAME = 2.45, PURL = 4.86;
+// tags: 0 支撐承載 1 吊掛垂直 2 收納堆疊 3 水電冷鏈 4 標示交易
+const MT = { sup: 1, hang: 2, sto: 4, util: 8, sign: 16 };
+
+function pile(f, u0, v0, u1, v1, y, r, cols, rr, layers = 1, kind = 'b') {
+  for (let k = 0; k < layers; k++) {
+    const ins = k * r * 0.9, st = r * 2.3;
+    const nx = Math.max(1, Math.floor((u1 - u0 - 2 * ins) / st)), nv = Math.max(1, Math.floor((v1 - v0 - 2 * ins) / st));
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nv; j++) {
+      const u = u0 + ins + (i + 0.5) * (u1 - u0 - 2 * ins) / nx, v = v0 + ins + (j + 0.5) * (v1 - v0 - 2 * ins) / nv;
+      const col = jit(pick(rr, cols), rr, 0.05);
+      if (kind === 'b') f.blob(u, v, y + r * 0.8 + k * r * 1.3, r, r * 0.85, r, col);
+      else f.box(u - r * 0.9, v - r * 0.6, y + k * r, u + r * 0.9, v + r * 0.6, y + (k + 0.9) * r, col, 0, 0);
+    }
+  }
+}
+function crate(f, u, v, y, col, fill, rr, w = 0.62, d = 0.43, h = 0.32, tag = MT.sto) {
+  f.box(u, v, y, u + w, v + d, y + h, col, tag);
+  const dk = col.map(c => c * 0.55);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) {
+    const a = u + 0.05 + i * (w - 0.1) / 4 + 0.015, b = a + (w - 0.1) / 4 - 0.03, z0 = y + 0.05 + k * (h - 0.1) / 2 + 0.015, z1 = z0 + (h - 0.1) / 2 - 0.03;
+    f.quad([a, v - 0.004, z0], [b, v - 0.004, z0], [b, v - 0.004, z1], [a, v - 0.004, z1], dk, tag);
+  }
+  if (fill) pile(f, u + 0.04, v + 0.04, u + w - 0.04, v + d - 0.04, y + h - 0.06, fill.r, fill.c, rr, 1, fill.k || 'b');
+}
+function styro(f, u, v, y, w = 0.6, d = 0.4, h = 0.28, fill, rr, tag = MT.sto) {
+  f.box(u, v, y, u + w, v + d, y + h, K.styro, tag);
+  if (fill) pile(f, u + 0.04, v + 0.04, u + w - 0.04, v + d - 0.04, y + h - 0.04, fill.r, fill.c, rr, 1, fill.k || 'b');
+}
+function cardbox(f, u, v, y, w, d, h, rr, tag = MT.sto) { f.box(u, v, y, u + w, v + d, y + h, jit(K.card, rr, 0.03), tag); f.quad([u, v + d / 2 - 0.025, y + h + 0.003], [u + w, v + d / 2 - 0.025, y + h + 0.003], [u + w, v + d / 2 + 0.025, y + h + 0.003], [u, v + d / 2 + 0.025, y + h + 0.003], C(0xd6be8c), tag); }
+function scale(f, u, v, y) { f.box(u, v, y, u + 0.3, v + 0.32, y + 0.09, C(0xe4e4e0), MT.sign); f.box(u + 0.02, v + 0.06, y + 0.09, u + 0.28, v + 0.3, y + 0.11, K.steel, MT.sign); }
+function bulb(f, u, v, y) { f.ln([u, v, FRAME], [u, v, y + 0.06], MT.hang | MT.util); f.glow(u - 0.045, v - 0.045, y - 0.05, u + 0.045, v + 0.045, y + 0.06, K.bulb); }
+function board(f, u, v, y, w, h, bg, rr) {
+  f.quad([u, v, y], [u + w, v, y], [u + w, v + 0.05, y + h], [u, v + 0.05, y + h], bg, MT.sign, 1);
+  for (let i = 0; i < 3; i++) { const a = u + 0.05 + i * (w - 0.1) / 3, b = a + (w - 0.1) / 3 * 0.7; f.quad([a, v - 0.003, y + h * 0.3], [b, v - 0.003, y + h * 0.3], [b, v + 0.03, y + h * 0.75], [a, v + 0.03, y + h * 0.75], C(0x1e1e3c), MT.sign); }
+}
+function figure(f, u, v, rr, face) {
+  const sh = pick(rr, SHIRTS), pa = pick(rr, [0x2e3450, 0x1e1e22, 0x6e7076, 0x46505e].map(C));
+  f.box(u - 0.15, v - 0.08, 0, u - 0.02, v + 0.06, 0.78, pa, 0, 1); f.box(u + 0.02, v - 0.08, 0, u + 0.15, v + 0.06, 0.78, pa, 0, 1);
+  f.box(u - 0.2, v - 0.12, 0.74, u + 0.2, v + 0.12, 1.34, sh, 0, 1);
+  f.box(u - 0.17, v - 0.13, 0.62, u + 0.17, v + 0.13 * face, 1.0, pick(rr, [0x963028, 0x283c78, 0x3c3c3c, 0x2e6e50].map(C)), 0, 0);
+  f.box(u - 0.09, v - 0.09, 1.36, u + 0.09, v + 0.09, 1.6, K.skin, 0, 1); f.box(u - 0.1, v - 0.07, 1.52, u + 0.1, v + 0.1, 1.64, C(0x2a2624), 0, 0);
+}
+function frame(f, W) {
+  const fy = 0.12, by = D - 0.35;
+  f.ln([0.05, fy, FRAME], [W - 0.05, fy, FRAME], MT.hang); f.ln([0.05, by, FRAME], [W - 0.05, by, FRAME], MT.hang);
+  for (const x of [0.05, W - 0.05]) { f.ln([x, fy, FRAME], [x, by, FRAME], MT.hang); f.ln2([x, fy, FRAME], [x, fy, PURL]); f.ln2([x, by, FRAME], [x, by, PURL]); }
+  // wire + extension box (水電)
+  f.ln([W - 0.1, fy, FRAME - 0.03], [W - 0.1, 1.5, FRAME - 0.03], MT.util); f.ln([W - 0.1, 1.5, FRAME - 0.03], [W - 0.1, 1.5, 1.2], MT.util);
+  f.box(W - 0.2, 1.45, 1.1, W - 0.02, 1.55, 1.2, C(0xf6f6f0), MT.util);
+}
+function drain(f, W, rr) {
+  const u = 0.4 + rr() * 0.3; f.box(u - 0.03, -0.12, 0.02, u + 0.03, 0.9, 0.08, C(0x969ca0), MT.util);
+  f.cyl(W - 0.5, 1.9, 0, 0.3, 0.14, rr() < .5 ? C(0xe23c32) : C(0x3c6ec8), MT.util, 10);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, b = (i + 1) / 6 * Math.PI * 2; f.ln([W - 0.9 + 0.2 * Math.cos(a), 1.9 + 0.15 * Math.sin(a), 0.03], [W - 0.9 + 0.2 * Math.cos(b), 1.9 + 0.15 * Math.sin(b), 0.03], MT.util); }
+}
+const STALL = {
+  pork(f, W, rr) { // L01 固定式水泥檯 75 cm、紅墊、吊肉橫桿 185 cm
+    frame(f, W); const x0 = 0.15, x1 = W - 0.15;
+    f.box(x0, 0.22, 0, x1, 1.35, 0.75, K.concrete, MT.sup); f.box(x0 + 0.03, 0.24, 0.75, x1 - 0.03, 1.32, 0.765, K.red, MT.sup);
+    for (let u = x0 + 0.1; u < x1 - 0.1; u += 0.14) for (const v of [0.4, 0.62]) f.box(u, v - 0.04, 0.765, u + 0.11, v + 0.05, 0.8, jit(pick(rr, [K.meat, K.meatD]), rr), 0, 0);
+    f.cyl(x1 - 0.45, 1.05, 0.765, 0.95, 0.22, C(0x96683e), MT.sup, 14); scale(f, (x0 + x1) / 2 - 0.15, 1.0, 0.765);
+    f.ln([x0 + 0.05, 0.8, 1.95], [x1 - 0.05, 0.8, 1.95], MT.hang); f.ln([x0 + 0.05, 0.8, 1.95], [x0 + 0.05, 0.8, FRAME], MT.hang); f.ln([x1 - 0.05, 0.8, 1.95], [x1 - 0.05, 0.8, FRAME], MT.hang);
+    for (let u = x0 + 0.12; u < x1 - 0.1; u += 0.13) { if (rr() < 0.15) continue; f.ln([u, 0.8, 1.95], [u, 0.8, 1.83], MT.hang); const l = 0.2 + rr() * 0.12; f.blob(u, 0.8, 1.83 - l, 0.07, l, 0.04, jit(K.meat, rr), MT.hang); }
+    f.glow(W / 2 - 0.5, 0.52, 2.36, W / 2 + 0.5, 0.58, 2.38, K.tube); bulb(f, x0 + 0.3, 0.4, 2.05);
+    styro(f, 0.02, -0.2, 0, 0.6, 0.38, 0.3, { r: 0.06, c: [K.meat, C(0xecbeb0)] }, rr); crate(f, W - 0.68, -0.22, 0, K.orange, null, rr);
+    f.box(0.2, 1.75, 0, W - 0.2, 2.35, 0.85, K.steel, MT.sup); for (let u = 0.3; u < W - 0.7; u += 0.65) styro(f, u, 1.85, 0.85, 0.6, 0.4, 0.22, null, rr);
+    drain(f, W, rr); figure(f, W / 2, 1.55, rr, 1);
+  },
+  offal(f, W, rr) { // L02 不鏽鋼櫃 86 cm、紅色淺盤
+    frame(f, W); const x0 = 0.12, x1 = W - 0.12;
+    f.box(x0, 0.22, 0, x1, 1.4, 0.86, K.steel, MT.sup | MT.sto); f.box(x0 + 0.03, 0.24, 0.86, x1 - 0.03, 1.37, 0.872, K.red, MT.sup);
+    for (let u = x0 + 0.05; u < x1 - 0.1; u += (x1 - x0 - 0.1) / 3) f.ln([u, 0.215, 0.08], [u, 0.215, 0.72], MT.sto);
+    const of = [0xc47068, 0x80383a, 0xe8cab6, 0xd6968c].map(C);
+    for (let u = x0 + 0.06; u < x1 - 0.45; u += 0.46) for (const v of [0.3, 0.68]) { f.box(u, v, 0.872, u + 0.42, v + 0.32, 0.93, K.crateR, MT.sto | MT.sign, 1); pile(f, u + 0.04, v + 0.04, u + 0.38, v + 0.28, 0.9, 0.035, [pick(rr, of)], rr); }
+    scale(f, x0 + 0.1, 1.0, 0.872);
+    for (let i = 0; i < W / 0.25; i++) { const a = 0.1 + i * 0.25, b = Math.min(W - 0.1, a + 0.25); if (a < W - 0.1) f.quad([a, 2.3, 0.9], [b, 2.3, 0.9], [b, 2.32, 2.05], [a, 2.32, 2.05], i % 2 ? C(0xecf0f6) : C(0x466ebe), MT.sto); }
+    for (let k = 0; k < 3; k++) crate(f, W - 0.55, 1.6, k * 0.32, K.yellow, null, rr, 0.43, 0.62);
+    for (let x = 0.5; x < W - 0.3; x += 1.2) bulb(f, x, 0.6, 2.1);
+    drain(f, W, rr); figure(f, W * 0.45, 1.75, rr, 1);
+  },
+  veg(f, W, rr) { // L03 塑膠籃當基座、上鋪木板、紙板價格牌
+    frame(f, W);
+    const fills = [{ r: 0.035, c: [VEG[0]] }, { r: 0.045, c: [VEG[1]] }, { r: 0.03, c: [VEG[2]] }, { r: 0.03, c: [VEG[3]], k: 'k' }, { r: 0.025, c: [VEG[9]] }];
+    for (let u = 0.08; u < W - 0.7; u += 0.64) crate(f, u, 0.03, 0, pick(rr, [K.blue, K.green]), pick(rr, fills), rr);
+    for (let u = 0.08; u < W - 0.6; u += 0.66) for (let k = 0; k < 2; k++) crate(f, u, 0.52, k * 0.32, k ? K.green : K.blue, null, rr, 0.62, 0.43, 0.32, MT.sup | MT.sto);
+    f.box(0.05, 0.5, 0.64, W - 0.05, 1.38, 0.675, jit(K.wood, rr), MT.sup);
+    for (let u = 0.1; u < W - 0.4;) { const w = 0.35 + rr() * 0.25; pile(f, u, 0.55, u + w, 0.98, 0.675, rr() < .5 ? 0.05 : 0.03, [pick(rr, VEG), pick(rr, VEG)], rr, 2); pile(f, u, 1.0, u + w, 1.33, 0.675, 0.04, [pick(rr, VEG)], rr); u += w + 0.04; }
+    scale(f, W * 0.55, 1.02, 0.675);
+    f.box(0.7, 2.15, 1.2, W - 0.1, 2.5, 1.23, K.woodD, MT.sto); f.box(0.7, 2.15, 1.85, W - 0.1, 2.5, 1.88, K.woodD, MT.sto);
+    for (let u = 0.75; u < W - 0.55; u += 0.46) for (const y of [1.23, 1.88]) if (rr() < .85) cardbox(f, u, 2.18, y, 0.42, 0.3, 0.25 + rr() * 0.15, rr);
+    for (let x = 0.3; x < W - 0.2; x += 0.5) { f.ln([x, 0.14, FRAME], [x, 0.14, 2.2], MT.hang); f.blob(x, 0.14, 2.08, 0.09, 0.13, 0.06, pick(rr, [C(0xfaa0be), C(0xf6f6f6), C(0x4678dc)]), MT.hang); }
+    board(f, 0.15, 0.25, 0.95, 0.3, 0.26, C(0xfafaf6), rr); board(f, W - 0.55, 0.3, 0.95, 0.36, 0.3, C(0xcaa878), rr);
+    bulb(f, W * 0.3, 0.35, 2.1); bulb(f, W * 0.75, 0.35, 2.1); figure(f, W * 0.55, 1.75, rr, 1);
+  },
+  fish(f, W, rr) { // L04 斜向冰床
+    frame(f, W); const x0 = 0.1, x1 = W - 0.1, y0 = 0.22, y1 = 1.55;
+    f.box(x0, y0, 0, x1, y1, 0.8, K.steel, MT.sup | MT.util);
+    f.quad([x0, y0, 0.8], [x1, y0, 0.8], [x1, y1, 0.98], [x0, y1, 0.98], K.ice, MT.util, 1);
+    for (let u = x0 + 0.08; u < x1 - 0.1; u += 0.085) { const col = pick(rr, [0xbac2ca, 0x96a0ac, 0x606878, 0xe26454].map(C)); for (let v = y0 + 0.2; v < y1 - 0.4; v += 0.3) f.blob(u, v, 0.83 + (v - y0) / (y1 - y0) * 0.18, 0.035, 0.022, 0.14, jit(col, rr)); }
+    f.box(x0, y1 - 0.06, 0.96, x1, y1, 1.23, K.styro, MT.sto | MT.util);
+    for (let u = 0.2; u < W * 0.55; u += 0.01) { f.box(0.2, 1.85, 0, W * 0.55, 2.4, 0.86, K.steel, MT.sup); break; }
+    for (let i = 0; i < 2; i++) { styro(f, W * 0.6 + i * 0.62, 1.95, 0, 0.6, 0.42, 0.3, null, rr); styro(f, W * 0.6 + i * 0.62, 1.95, 0.3, 0.6, 0.42, 0.3, null, rr); }
+    f.quad([x0 + 0.5, y0 - 0.004, 0.32], [x0 + 0.78, y0 - 0.004, 0.32], [x0 + 0.78, y0 - 0.004, 0.72], [x0 + 0.5, y0 - 0.004, 0.72], K.red, MT.sign);
+    for (let x = 0.5; x < W - 0.3; x += 1.0) bulb(f, x, 0.75, 1.95);
+    drain(f, W, rr); figure(f, W * 0.3, 1.7, rr, 1);
+  },
+  chicken(f, W, rr) { // L05
+    frame(f, W); const x0 = 0.1, x1 = W - 0.1;
+    f.box(x0, 0.22, 0, x1, 1.3, 0.88, K.steel, MT.sup); f.box(x0, 0.22, 0.88, x1, 0.27, 0.95, K.steelD, MT.sup);
+    pile(f, x0 + 0.08, 0.32, x1 - 0.55, 0.95, 0.89, 0.06, [C(0xf2ccb0), C(0xe2b092)], rr, 2);
+    [0xdc3c32, 0xf0c828, 0x3cb478].forEach((c, i) => f.cyl(x1 - 0.45 + (i % 2) * 0.2, 0.45 + i * 0.22, 0.89, 0.97, 0.09, C(c), MT.sto, 10));
+    scale(f, x1 - 0.5, 1.0, 0.89); board(f, x0 + 0.08, 0.3, 0.95, 0.42, 0.3, C(0xfafaf6), rr);
+    f.box(0.2, 1.85, 0, Math.min(1.45, W - 0.2), 2.55, 1.95, K.fridge, MT.util);
+    for (const x of [W * 0.3, W * 0.55]) bulb(f, x, 0.6, 2.0);
+    drain(f, W, rr); figure(f, W * 0.45, 1.55, rr, 1);
+  },
+  fruit(f, W, rr) { // L06 紙箱展示、木作兩層
+    frame(f, W);
+    for (let u = 0.1; u < W - 0.55; u += 0.53) { cardbox(f, u, 0.03, 0, 0.5, 0.42, 0.42, rr, MT.sto | MT.sup); pile(f, u + 0.03, 0.06, u + 0.47, 0.42, 0.4, 0.045, [pick(rr, FRUIT)], rr); }
+    f.box(0.08, 0.5, 0, W - 0.08, 1.3, 0.72, jit(K.wood, rr), MT.sup); f.box(0.08, 1.3, 0, W - 0.08, 1.75, 0.92, jit(K.woodD, rr), MT.sup);
+    for (let u = 0.12; u < W - 0.3;) { const w = 0.35 + rr() * 0.2; const fc = pick(rr, FRUIT); pile(f, u, 0.55, u + w, 1.25, 0.72, fc === FRUIT[1] ? 0.1 : 0.045, [fc], rr, 2); pile(f, u, 1.34, u + w, 1.7, 0.92, 0.045, [pick(rr, FRUIT)], rr); u += w + 0.03; }
+    scale(f, W - 0.5, 1.4, 0.92);
+    f.ln([0.05, 0.3, 2.3], [W - 0.05, 0.3, 2.3], MT.hang);
+    for (let x = 0.2; x < W - 0.2; x += 0.32) { f.quad([x, 0.3, 2.28], [x + 0.22, 0.3, 2.28], [x + 0.22, 0.3, 2.0], [x, 0.3, 2.0], C(0xf6f6f0), MT.sign | MT.hang, 1); f.blob(x + 0.11, 0.297, 2.15, 0.06, 0.06, 0.004, pick(rr, FRUIT), MT.sign); }
+    for (const x of [W * 0.25, W * 0.8]) bulb(f, x, 0.75, 2.1);
+    figure(f, W * 0.6, 1.95, rr, 1);
+  },
+  frozen(f, W, rr) { // L07 不鏽鋼台＋保麗龍箱、直立冰箱
+    frame(f, W); const x0 = 0.1, x1 = W - 0.1;
+    f.box(x0, 0.22, 0.72, x1, 1.45, 0.78, K.steel, MT.sup); f.box(x0, 0.22, 0.12, x1, 1.45, 0.15, K.steelD, MT.sup);
+    for (const u of [x0, x1 - 0.04]) for (const v of [0.22, 1.41]) f.box(u, v, 0, u + 0.04, v + 0.04, 0.72, K.steelD, MT.sup);
+    const pk = [0xdc3232, 0x325ac8, 0xf0d23c, 0x46a05a, 0xf5f5f5, 0xf0782a].map(C);
+    for (let u = x0 + 0.02; u < x1 - 0.55; u += 0.6) for (const v of [0.25, 0.84]) styro(f, u, v, 0.78, 0.57, 0.56, 0.17, { r: 0.04, c: [pick(rr, pk), pick(rr, pk)], k: 'k' }, rr, MT.sto | MT.util);
+    for (let u = x0 + 0.05; u < x1 - 0.6; u += 0.64) styro(f, u, 0.42, 0.15, 0.6, 0.4, 0.28, null, rr);
+    for (let x = 0.15; x < W - 1.1; x += 1.08) { f.box(x, 1.8, 0, x + 1.0, 2.55, 2.0, K.fridge, MT.util); f.ln([x + 0.5, 1.796, 0.1], [x + 0.5, 1.796, 1.9], MT.util); }
+    for (let x = 0.4; x < W - 0.3; x += 1.0) bulb(f, x, 0.6, 2.1);
+    figure(f, W * 0.5, 1.62, rr, 1);
+  },
+  pickle(f, W, rr) { // L08 藍桶 80–100 cm、綠色塑膠箱墊磚
+    frame(f, W); const n = Math.max(3, Math.floor((W - 0.2) / 0.62));
+    for (let i = 0; i < n; i++) { const u = 0.38 + i * (W - 0.76) / (n - 1), h = 0.82 + rr() * 0.16; f.cyl(u, 1.45, 0, h, 0.28, K.barrel, MT.sto | MT.sup, 16); pile(f, u - 0.18, 1.3, u + 0.18, 1.6, h - 0.02, 0.04, [pick(rr, PICK)], rr); }
+    for (let i = 0; i < n - 1; i++) { const u = 0.7 + i * (W - 1.4) / Math.max(1, n - 2), h = 0.72 + rr() * 0.12; f.box(u - 0.18, 0.75, 0, u + 0.18, 0.95, 0.08, C(0xa0503c), MT.sup); f.cyl(u, 0.85, 0.08, 0.08 + h, 0.28, K.barrel, MT.sto | MT.sup, 16); pile(f, u - 0.18, 0.7, u + 0.18, 1.0, 0.06 + h, 0.04, [pick(rr, PICK)], rr); }
+    for (let u = 0.1; u < W - 0.5; u += 0.52) { f.box(u + 0.05, 0.08, 0, u + 0.4, 0.3, 0.06, C(0xa4543e), MT.sup); f.box(u, 0.02, 0.06, u + 0.48, 0.38, 0.4, K.lime, MT.sup | MT.sto); cardbox(f, u + 0.02, 0.04, 0.4, 0.44, 0.32, 0.1, rr); pile(f, u + 0.06, 0.08, u + 0.42, 0.32, 0.48, 0.03, [pick(rr, PICK)], rr); }
+    for (let k = 0; k < 4; k++) crate(f, W - 0.5, 2.0, k * 0.32, K.yellow, null, rr, 0.43, 0.62);
+    for (const x of [W * 0.35, W * 0.7]) bulb(f, x, 1.0, 2.15);
+    drain(f, W, rr); figure(f, W * 0.5, 1.95, rr, 1);
+  },
+  grocery(f, W, rr) { // L12 塑膠籃當桌腳＋長桌
+    frame(f, W);
+    for (let u = 0.1; u < W - 0.5; u += 0.66) for (const v of [0.3, 0.9]) for (let k = 0; k < 2; k++) crate(f, u, v, k * 0.32, pick(rr, [K.crateR, K.orange]), null, rr, 0.62, 0.43, 0.32, MT.sup | MT.sto);
+    f.box(0.05, 0.22, 0.64, W - 0.05, 1.42, 0.67, C(0xc8c4ba), MT.sup);
+    const goods = [0xecdebe, 0xf6f6f0, 0xc8965a, 0xe6c878, 0xb47846].map(C);
+    pile(f, 0.1, 0.26, W - 0.1, 1.38, 0.67, 0.05, goods, rr, 2, 'k');
+    for (const y of [0, 0.7, 1.4]) f.box(0.1, 1.95, y, W - 0.1, 2.5, y + 0.03, K.woodD, MT.sto);
+    for (let u = 0.15; u < W - 0.5; u += 0.5) for (const y of [0.03, 0.73, 1.43]) if (rr() < .8) cardbox(f, u, 2.0, y, 0.45, 0.45, 0.3 + rr() * 0.3, rr);
+    for (let x = 0.3; x < W - 0.2; x += 0.45) { f.ln([x, 0.14, FRAME], [x, 0.14, 2.2], MT.hang); f.blob(x, 0.14, 2.06, 0.1, 0.15, 0.07, pick(rr, [C(0xf0e4c4), C(0xfadcb4)]), MT.hang); }
+    f.box(W * 0.15, 0.11, 2.45, W * 0.75, 0.13, 2.75, C(0xf0ecdc), MT.sign);
+    for (const x of [W * 0.3, W * 0.7]) bulb(f, x, 0.75, 2.05);
+    figure(f, W * 0.35, 1.7, rr, 1);
+  },
+  tarp(f, W, rr) { // L14 綠帆布覆蓋
+    frame(f, W); f.box(0.06, 0.18, 0.02, W - 0.06, 1.45, 0.7, jit(K.tarp, rr), MT.sup);
+    const vg = [[0.11, [C(0xbedc8c)]], [0.09, [C(0xf4f0de)]], [0.05, [VEG[4], VEG[5]]], [0.035, [C(0xf08228)]]];
+    for (let u = 0.1; u < W - 0.25;) { const w = 0.35 + rr() * 0.3, s = pick(rr, vg); pile(f, u, 0.24, u + w, 1.4, 0.7, s[0], s[1], rr, s[0] < 0.1 ? 2 : 1); u += w + 0.02; }
+    for (let k = 0; k < 3; k++) { crate(f, 0.15, 1.8, k * 0.32, K.green, null, rr); crate(f, 0.85, 1.8, k * 0.32, K.green, null, rr); }
+    f.box(W - 0.9, 1.75, 0, W - 0.2, 2.3, 0.8, K.steel, MT.sup); scale(f, W - 0.75, 1.85, 0.8);
+    for (const x of [W * 0.3, W * 0.7]) bulb(f, x, 0.75, 2.1);
+    figure(f, W * 0.55, 1.65, rr, 1);
+  },
+  bun(f, W, rr) { // L15 折合桌 120×60×74、蒸籠
+    frame(f, W); f.box(0.15, 0.35, 0.71, 1.35, 0.95, 0.74, C(0xd6dade), MT.sup);
+    f.ln([0.2, 0.4, 0], [1.3, 0.9, 0.71], MT.sup); f.ln([0.2, 0.9, 0], [1.3, 0.4, 0.71], MT.sup); f.ln([0.2, 0.4, 0], [0.2, 0.9, 0.71], MT.sup); f.ln([1.3, 0.9, 0], [1.3, 0.4, 0.71], MT.sup);
+    pile(f, 0.19, 0.39, 1.31, 0.91, 0.74, 0.05, [C(0xfafaf4), C(0xf0e8d2)], rr, 2, 'k');
+    f.cyl(0.5, 0.75, 0, 0.62, 0.15, C(0x5a6e82), MT.util, 12);
+    f.box(1.47, 0.42, 0, 2.03, 0.98, 0.3, C(0x3c3c40), MT.sup);
+    for (let k = 0; k < 3; k++) f.cyl(1.75, 0.7, 0.36 + k * 0.12, 0.47 + k * 0.12, 0.33, C(0xced2d6), MT.sto, 18);
+    f.box(W - 0.75, 1.15, 0.7, W - 0.1, 1.6, 0.73, C(0xc8c8c4), MT.sup);
+    for (let i = 0; i < 3; i++) f.blob(W - 0.6 + i * 0.18, 1.38, 0.86, 0.12, 0.13, 0.12, C(0xf6b4c4), MT.sign);
+    f.box(0.2, 1.85, 0, 1.2, 2.55, 1.95, K.fridge, MT.util); f.box(1.4, 1.95, 0, 2.2, 2.45, 0.55, K.tarp, MT.sto);
+    bulb(f, 0.8, 0.5, 2.0); figure(f, 0.75, 1.3, rr, 1);
+  }
+};
+const STALL_W = [['veg', .14], ['tarp', .11], ['pork', .10], ['offal', .07], ['chicken', .08], ['fish', .10], ['fruit', .10], ['frozen', .08], ['pickle', .06], ['grocery', .09], ['bun', .07]];
+function pickStall(r, prev) { for (;;) { let x = r() * 0.999, s = 0; for (const [k, w] of STALL_W) { s += w; if (x < s) { if (k !== prev) return k; break; } } } }
+const SPLITS = [[3, 3.2, 2.8, 3.4, 2.6, 3.6, 3], [3.2, 2.8, 3, 3, 3.4, 2.6, 3.6], [2.8, 3.4, 3, 3.2, 3, 3.2, 3], [3.6, 3, 2.6, 3.2, 3, 3.4, 2.8]];
+
+function buildMarket(i, k, walk) {
+  const b = new B(), r = rng(hash(SEED, 11, i, k)), x0 = i * CH, zA = k * P - A;
+  b.box(x0, -0.05, zA, x0 + CH, 0, zA + P, K.floor, 0, 0);
+  for (let n = 0; n < 4; n++) { const cx = x0 + r() * CH, cz = zA + A / 2 + (r() - 0.5) * 1.4, rr = 0.3 + r() * 0.7; const pts = []; for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2; pts.push([cx + rr * Math.cos(a) * (0.8 + r() * 0.4), 0.002, cz + rr * 0.5 * Math.sin(a)]); } for (let j = 1; j < 7; j++) b.tri(pts[0], pts[j], pts[j + 1], K.wet, 0); }
+  for (const [g0, g1] of [[k * P - 0.3, k * P - 0.02], [k * P + 2 * D + 0.02, k * P + 2 * D + 0.3]]) {
+    b.box(x0 + CROSS, -0.01, g0, x0 + CH, 0.003, g1, K.gutter, MT.util, 0);
+    for (let x = x0 + CROSS; x < x0 + CH; x += 0.14) b.ln([x, 0.006, g0 + 0.02], [x, 0.006, g1 - 0.02], MT.util);
+  }
+  for (let row = 0; row < 2; row++) {
+    const zf = row ? k * P + 2 * D : k * P, s = row ? -1 : 1, split = SPLITS[Math.floor(r() * SPLITS.length)];
+    let x = x0 + CROSS, prev = '';
+    for (const w of split) { const kind = pickStall(r, prev); prev = kind; const f = Fr(b, x, zf, s); STALL[kind](f, w, rng(hash(SEED, 12, i, k, row, Math.round(x * 10)))); b.items.push({ type: 'stall', kind, x0: x, x1: x + w, z0: row ? zf - D : zf, z1: row ? zf : zf + D, h: 2.5, chunk: [i, k], row }); x += w; }
+  }
+  for (const zc of [k * P, k * P + 2 * D]) for (let m = 0; m < 4; m++) { const cx = x0 + 1.2 + 6 * m; b.cyl(cx, zc, 0, 4.8, 0.085, C(0x605c58), MT.sup, 10); b.cyl(cx, zc, 0, 0.12, 0.13, C(0x6e6a64), MT.sup, 10); }
+  for (let m = 0; m < 4; m++) {
+    const cx = x0 + 1.2 + 6 * m; b.ln2([cx, 4.2, zA], [cx, 4.2, zA + P]); b.ln2([cx, 4.8, zA], [cx, 4.8, zA + P]);
+    for (let z = zA, j = 0; z < zA + P - 0.01; z += P / 8, j++) { b.ln2([cx, 4.2, z], [cx, 4.8, z]); b.ln2([cx, j % 2 ? 4.8 : 4.2, z], [cx, j % 2 ? 4.2 : 4.8, z + P / 8]); }
+  }
+  for (let z = zA + 0.4; z < zA + P; z += 1.3) b.ln2([x0, 4.86, z], [x0 + CH, 4.86, z]);
+  for (let x = x0 + 4; x < x0 + CH; x += 3.6) { const zz = k * P - A / 2 + (r() - 0.5) * 0.6, y = 2.9 + r() * 0.4; b.glow(x - 0.6, y - 0.03, zz - 0.025, x + 0.6, y, zz + 0.025, K.tube); b.ln2([x - 0.5, y, zz], [x - 0.5, 4.8, zz]); b.ln2([x + 0.5, y, zz], [x + 0.5, 4.8, zz]); }
+  if (walk) for (let x = x0; x < x0 + CH; x += 0.9) b.quad([x, 5.0, zA], [x + 0.89, 5.0, zA], [x + 0.89, 5.0, zA + P], [x, 5.0, zA + P], r() < 0.12 ? C(0xc8d6d6) : C(0x9a9ea0), 0, 0);
+  return b.build();
+}
+
+/* =============================================================== STREET */
+const ROAD = 8.25, CURB = 6.1, STRIP = CURB - ROAD / 2, ARC_B = 3.3, ARC_A = 2.9, CLEAR = 3.5, Z2 = 3.8, FH = 3.0, DEP = 13, CUT = 2.4, BL = 3.5;
+// tags: 0 equip 1 extend 2 occupy 3 arcade 4 infill 5 attach 6 span 7 enclose 8 stack 9 transform
+const ST = { equip: 1, extend: 2, occupy: 4, arcade: 8, infill: 16, attach: 32, span: 64, enclose: 128, stack: 256, trans: 512 };
+const TILES = [0xd6c4aa, 0xa8785c, 0x96624c, 0xe2ded2, 0xcec8be, 0xdeccc4, 0xc4baac, 0xece8de, 0xb8967a].map(C);
+const IRON = [[0x347a60, .2], [0xe8e8e4, .25], [0xc0c4c8, .3], [0x704834, .1], [0x38383c, .05], [0x3c8c8c, .1]];
+const SHEET = [0x40967a, 0x4678b4, 0xe2e4e0, 0x60a0b4, 0xb05640, 0x78aa78, 0x96c4d2].map(C);
+const SIGN = [[0xd62828, 0xfff0c8], [0xf6d228, 0xc81e1e], [0x2846a0, 0xfafafa], [0xfafaf6, 0xc81e28], [0x1e7846, 0xfafaf0], [0xf0822a, 0xffffff]].map(p => p.map(C));
+const ironPick = r => { let x = r(), s = 0; for (const [c, p] of IRON) { s += p; if (x < s) return C(c); } return C(IRON[0][0]); };
+
+function cage(f, u0, u1, yb, yt, d, col, r, tag) {
+  const T = tag;
+  const tb = (a, b) => { const lo = [Math.min(a[0], b[0]) - 0.019, Math.min(a[1], b[1]) - 0.019, Math.min(a[2], b[2]) - 0.019], hi = [Math.max(a[0], b[0]) + 0.019, Math.max(a[1], b[1]) + 0.019, Math.max(a[2], b[2]) + 0.019]; f.box(lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], col, T, 0); f.ln(a, b, T); };
+  const v0 = -d;
+  for (const v of [v0, -0.02]) { tb([u0, v, yb], [u1, v, yb]); tb([u0, v, yt], [u1, v, yt]); tb([u0, v, yb], [u0, v, yt]); tb([u1, v, yb], [u1, v, yt]); }
+  for (const u of [u0, u1]) for (const y of [yb, yt]) tb([u, v0, y], [u, -0.02, y]);
+  const n = Math.max(2, Math.floor((u1 - u0) / 0.12));
+  for (let i = 1; i < n; i++) { const u = u0 + i * (u1 - u0) / n; f.quad([u - 0.0095, v0 - 0.01, yb], [u + 0.0095, v0 - 0.01, yb], [u + 0.0095, v0 - 0.01, yt], [u - 0.0095, v0 - 0.01, yt], col, T); }
+  for (const u of [u0, u1]) for (let v = v0 + 0.12; v < -0.05; v += 0.12) f.quad([u, v - 0.0095, yb], [u, v + 0.0095, yb], [u, v + 0.0095, yt], [u, v - 0.0095, yt], col, T);
+  for (const y of [yb + 0.18, yt - 0.16]) f.box(u0, v0 - 0.012, y - 0.012, u1, v0 + 0.012, y + 0.012, col, T, 0);
+  if (r() < 0.6) { const na = Math.max(2, Math.floor((u1 - u0) / 0.32)), aw = (u1 - u0) / na; for (let i = 0; i < na; i++) { const cu = u0 + (i + 0.5) * aw, rr = aw * 0.42, yc = yt - 0.2; let pr = null; for (let j = 0; j <= 6; j++) { const a = j / 6 * Math.PI, p = [cu + rr * Math.cos(a), v0 - 0.012, yc + rr * Math.sin(a)]; if (pr) f.ln(pr, p, T); pr = p; } } }
+  for (let u = u0 + 0.15; u < u1; u += 0.3) f.box(u - 0.016, v0, yb - 0.004, u + 0.016, -0.02, yb + 0.002, col, T, 0);
+  const br = (u1 - u0) < 2.2 ? [u0 + 0.06, u1 - 0.06] : [u0 + 0.06, (u0 + u1) / 2, u1 - 0.06];
+  for (const u of br) { f.ln([u, -0.01, yb - Math.min(0.55, d * 1.1)], [u, v0 + 0.03, yb - 0.01], T); f.box(u - 0.04, -0.013, yb - Math.min(0.55, d * 1.1) - 0.04, u + 0.04, 0, yb - Math.min(0.55, d * 1.1) + 0.04, C(0xaaaaac), T, 0); }
+  if (r() < 0.75) { const sc = pick(r, SHEET), o = 0.12; f.quad([u0 - o, 0, yt + 0.28], [u1 + o, 0, yt + 0.28], [u1 + o, v0 - o, yt + 0.03], [u0 - o, v0 - o, yt + 0.03], sc, T, 1); for (let u = u0; u < u1 + o; u += 0.15) f.ln([u, -0.005, yt + 0.285], [u, v0 - o, yt + 0.035], T); return true; }
+  return false;
+}
+function ac(f, u, y, vf, T, bracket = true) {
+  const v1 = vf - 0.05;
+  f.box(u - 0.4, v1 - 0.3, y, u + 0.4, v1, y + 0.55, C(0xececE8), T);
+  f.quad([u - 0.27, v1 - 0.304, y + 0.08], [u + 0.11, v1 - 0.304, y + 0.08], [u + 0.11, v1 - 0.304, y + 0.46], [u - 0.27, v1 - 0.304, y + 0.46], C(0x5a5c60), T);
+  if (bracket) for (const uu of [u - 0.32, u + 0.32]) { f.box(uu - 0.02, v1 - 0.35, y - 0.04, uu + 0.02, 0, y, C(0x969698), T, 0); f.ln([uu, -0.01, y - 0.4], [uu, v1 - 0.33, y - 0.02], T); }
+  f.ln([u + 0.35, v1 - 0.05, y + 0.12], [u + 0.55, -0.02, y + 0.12], T); f.ln([u + 0.55, -0.02, y + 0.12], [u + 0.55, -0.02, y + 0.5], T);
+}
+function awning(f, u0, u1, y, d, r, T) {
+  const sc = pick(r, SHEET); f.quad([u0, -0.01, y + 0.32], [u1, -0.01, y + 0.32], [u1, -d, y], [u0, -d, y], sc, T, 1);
+  for (let u = u0 + 0.1; u < u1; u += 0.15) f.ln([u, -0.015, y + 0.322], [u, -d, y + 0.002], T);
+  for (let u = u0 + 0.05; u <= u1; u += Math.max(0.5, (u1 - u0 - 0.1))) { f.ln([u, -0.01, y - 0.35], [u, -d + 0.04, y - 0.01], T); f.ln([u, -0.01, y + 0.31], [u, -d + 0.04, y - 0.01], T); }
+}
+function glassbox(f, u0, u1, yb, yt, d, r, T) {
+  const sill = yb + 0.85; f.box(u0, -d, yb - 0.06, u1, -0.01, sill, C(0xe2e2de), T); f.box(u0, -d, sill, u1, -0.01, yt, K.glassL, T);
+  for (let u = u0; u <= u1 + 0.01; u += (u1 - u0) / Math.max(2, Math.floor((u1 - u0) / 0.6))) f.ln([u, -d - 0.005, sill], [u, -d - 0.005, yt], T);
+  f.ln([u0, -d - 0.005, (sill + yt) / 2], [u1, -d - 0.005, (sill + yt) / 2], T);
+  f.quad([u0 - 0.08, 0, yt + 0.22], [u1 + 0.08, 0, yt + 0.22], [u1 + 0.08, -d - 0.1, yt + 0.02], [u0 - 0.08, -d - 0.1, yt + 0.02], pick(r, SHEET), T, 1);
+}
+function plants(f, u0, u1, v, y, r, T) { for (let u = u0 + 0.12; u < u1 - 0.1; u += 0.22 + r() * 0.1) { f.cyl(u, v, y, y + 0.16, 0.08, pick(r, [0xb05a3c, 0x3c3c3c, 0x286ea0].map(C)), T, 8, 0); f.blob(u, v, y + 0.3, 0.12 + r() * 0.05, 0.16, 0.1, jit(C(0x468c46), r, 0.08), T); } }
+function laundry(f, u0, u1, v, y, r, T) { f.ln([u0, v, y], [u1, v, y], T); for (let u = u0 + 0.1; u < u1 - 0.1; u += 0.2 + r() * 0.1) if (r() < 0.75) { const h = 0.35 + r() * 0.35; f.box(u - 0.11, v - 0.02, y - h, u + 0.11, v + 0.02, y - 0.02, pick(r, SHIRTS), T, 0); } }
+function glyphs(f, a, b, y0, y1, v, fg, T, vertical) {
+  if (vertical) { const w = b - a, cs = w * 0.7; for (let y = y1 - w * 0.2 - cs; y > y0 + w * 0.1; y -= cs * 1.2) f.quad([a + w * 0.15, v, y], [b - w * 0.15, v, y], [b - w * 0.15, v, y + cs], [a + w * 0.15, v, y + cs], fg, T); }
+  else { const h = y1 - y0, cs = h * 0.6, n = Math.max(2, Math.floor((b - a) / (cs * 1.25))), x0 = (a + b) / 2 - n * cs * 1.25 / 2; for (let i = 0; i < n; i++) { const x = x0 + i * cs * 1.25 + cs * 0.12; f.quad([x, v, y0 + h * 0.2], [x + cs, v, y0 + h * 0.2], [x + cs, v, y0 + h * 0.2 + cs], [x, v, y0 + h * 0.2 + cs], fg, T); } }
+}
+function scooterAt(b, x, z, ang, r, T) {
+  const col = pick(r, [0xe6e6e2, 0x282c3c, 0xbe2828, 0x78aac8, 0xc8c8c4, 0x5a8c5a].map(C)), ca = Math.cos(ang), sa = Math.sin(ang);
+  const W = (lx, lz, y) => [x + lx * ca - lz * sa, y, z + lx * sa + lz * ca];
+  const ob = (lx0, lz0, lx1, lz1, y0, y1, c) => { const p = [W(lx0, lz0, y0), W(lx1, lz0, y0), W(lx1, lz1, y0), W(lx0, lz1, y0)], q = p.map(v => [v[0], y1, v[2]]); b.quad(q[0], q[1], q[2], q[3], c, T, 1); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; b.quad(p[i], p[j], q[j], q[i], c, T, 0); b.ln(p[i], q[i], T); } b.quad(p[0], p[1], p[2], p[3], c, T, 0); };
+  ob(-0.85, -0.04, -0.4, 0.04, 0, 0.46, C(0x222224)); ob(0.4, -0.04, 0.85, 0.04, 0, 0.46, C(0x222224));
+  ob(-0.1, -0.18, 0.4, 0.18, 0.2, 0.28, col); ob(0.35, -0.2, 0.6, 0.2, 0.22, 1.0, col); ob(-0.75, -0.17, -0.05, 0.17, 0.26, 0.74, col); ob(-0.68, -0.15, -0.02, 0.15, 0.74, 0.81, C(0x222224));
+  b.ln(W(0.5, -0.34, 1.07), W(0.5, 0.34, 1.07), T);
+}
+function lotProfile(r) { const nf = [3, 4, 4, 5, 5, 5, 6, 7][Math.floor(r() * 8)]; return { nf, tile: jit(pick(r, TILES), r, 0.02), iron: ironPick(r), hh: r(), shop: pick(r, ['shutter', 'shutter', 'glass', 'door', 'eatery', 'goods', 'goods', 'scooter']) }; }
+
+function buildLot(b, x, w, side, zf, s, cut, r, endcol, shared) {
+  const f = Fr(b, x, zf, s), pr = lotProfile(r), arc = side === 'A' ? ARC_A : ARC_B, htop = Z2 + (pr.nf - 1) * FH, tc = pr.tile;
+  const poche = C(0x46403e);
+  let canopy = !!shared;
+  f.box(0, 0, 0, w, arc, 0.15, C(0xc4c0b8), ST.arcade, 0);
+  if (cut) {
+    f.box(-0.25, 0, 0.15, 0.25, 0.5, cut, tc, ST.arcade); f.quad([-0.25, 0, cut + 0.003], [0.25, 0, cut + 0.003], [0.25, 0.5, cut + 0.003], [-0.25, 0.5, cut + 0.003], poche, ST.arcade);
+    f.box(0, arc, 0, w, DEP, 0.15, C(0xd6d0c6), 0, 0); f.box(0, arc, 0.15, w, arc + 0.2, cut, C(0xb0aaa0), 0); f.box(0, arc, 0.15, 0.1, DEP, cut, C(0xb0aaa0), 0); f.box(0, DEP - 0.2, 0.15, w, DEP, cut, C(0xb0aaa0), 0);
+    f.quad([0, arc, cut + 0.003], [w, arc, cut + 0.003], [w, arc + 0.2, cut + 0.003], [0, arc + 0.2, cut + 0.003], poche, 0);
+    f.quad([0, arc, cut + 0.003], [0.1, arc, cut + 0.003], [0.1, DEP, cut + 0.003], [0, DEP, cut + 0.003], poche, 0);
+    const ki = Math.floor(r() * 3);
+    if (ki === 0) for (let v = arc + 1.2; v < DEP - 1; v += 1.6) f.box(0.4, v, 0.15, w - 0.5, v + 0.45, 1.2 + r() * 0.6, C(0xc4c4c0), ST.arcade);
+    else if (ki === 1) for (let v = arc + 1; v < DEP - 2; v += 1.8) for (let u = 0.8; u < w - 0.8; u += 1.6) { f.box(u, v, 0.73, u + 0.8, v + 0.8, 0.76, C(0xe8e8e4), ST.arcade); f.cyl(u - 0.2, v + 0.4, 0, 0.45, 0.15, C(0xd62828), ST.arcade, 8); f.cyl(u + 1.0, v + 0.4, 0, 0.45, 0.15, C(0x285ac8), ST.arcade, 8); }
+    else for (let u = 0.6; u < w - 0.4; u += 0.85) { const p = f.P(u, arc + 1.5, 0); scooterAt(b, p[0], p[2], Math.PI / 2, r, ST.arcade); }
+    if (endcol) { f.box(w - 0.25, 0, 0.15, w + 0.25, 0.5, cut, tc, ST.arcade); }
+  } else {
+    f.box(-0.25, 0, 0.15, 0.25, 0.5, CLEAR - 0.3, tc, ST.arcade); if (endcol) f.box(w - 0.25, 0, 0.15, w + 0.25, 0.5, CLEAR - 0.3, tc, ST.arcade);
+    f.box(0, 0, CLEAR - 0.3, w, 0.5, Z2, tc, 0); f.box(0, arc, 0.15, w, DEP, Z2, C(0xa09a90), 0, 0);
+    const shop = pr.shop;
+    if (shop === 'shutter' || shop === 'goods' || shop === 'eatery') { const yb = shop === 'shutter' ? 0.15 : 2.8; f.box(0.35, arc - 0.04, yb, w - 0.35, arc, CLEAR - 0.4, C(0x969ca4), ST.infill); for (let y = yb + 0.12; y < CLEAR - 0.4; y += 0.12) f.ln([0.35, arc - 0.042, y], [w - 0.35, arc - 0.042, y], ST.infill); f.box(0.31, arc - 0.3, CLEAR - 0.4, w - 0.31, arc, CLEAR - 0.05, C(0x787c82), ST.infill); }
+    if (shop === 'glass' || shop === 'goods' || shop === 'eatery') { f.box(0.4, arc - 0.06, 0.15, w - 0.4, arc - 0.02, 2.75, K.glass, ST.arcade); for (let u = 0.4; u < w - 0.39; u += 1.2) f.ln([u, arc - 0.07, 0.15], [u, arc - 0.07, 2.75], ST.arcade); }
+    if (shop === 'door') { f.box(w / 2 - 0.6, arc - 0.05, 0.15, w / 2 + 0.6, arc - 0.01, 2.6, C(0x786450), ST.infill); for (let u = w / 2 - 0.5; u < w / 2 + 0.55; u += 0.12) f.ln([u, arc - 0.06, 0.4], [u, arc - 0.06, 2.4], ST.infill); f.box(0.5, arc - 0.25, 1.2, 1.1, arc - 0.01, 2.0, C(0x969c96), ST.equip | ST.attach); }
+    if (shop !== 'eatery') for (let u = 0.5; u < w - 0.35; u += 0.78) if (r() < (shop === 'scooter' ? 0.85 : 0.6)) { const p = f.P(u, 0.95, 0); scooterAt(b, p[0], p[2], Math.PI / 2 + (r() < .3 ? Math.PI : 0), r, ST.arcade | ST.occupy); }
+    if (shop === 'eatery') for (let u = 0.6; u < w - 0.6; u += 1.4) { f.box(u, 0.9, 0.75, u + 0.9, 1.6, 0.78, C(0xe6e6e2), ST.arcade); for (const [du, dv] of [[-0.2, 1.25], [1.1, 1.25], [0.45, 0.65], [0.45, 1.85]]) f.cyl(u + du, dv, 0.15, 0.6, 0.15, r() < .5 ? C(0xd62828) : C(0x285ac8), ST.arcade, 8); }
+    if (shop === 'goods') { for (const y of [0.15, 0.6, 1.05]) f.box(0.4, arc - 0.6, y, w - 0.4, arc - 0.15, y + 0.03, C(0xb4b8bc), ST.arcade); pile(f, 0.45, arc - 0.58, w - 0.45, arc - 0.17, 0.18, 0.08, [0xf0dc78, 0xe65a46, 0x5aa0d2, 0xfafaf4].map(C), r, 1, 'k'); for (let u = 0.4; u < w - 0.3; u += 0.3) { f.ln([u, 0.45, CLEAR - 0.3], [u, 0.45, CLEAR - 0.6], ST.arcade); f.blob(u, CLEAR - 0.75, 0.45, 0.08, 0.13, 0.05, pick(r, SHIRTS), ST.arcade); } }
+    if (r() < 0.35) { const u = 0.4 + r() * (w - 0.8); const [bg, fg] = pick(r, SIGN); f.quad([u - 0.28, 0.1, 0.15], [u + 0.28, 0.1, 0.15], [u + 0.28, 0.35, 1.05], [u - 0.28, 0.35, 1.05], bg, ST.arcade | ST.occupy, 1); f.quad([u - 0.28, 0.6, 0.15], [u + 0.28, 0.6, 0.15], [u + 0.28, 0.35, 1.05], [u - 0.28, 0.35, 1.05], bg, ST.arcade | ST.occupy, 1); }
+    if (r() < 0.55 && !shared) {
+      canopy = true;
+      const dep = 1.0 + r() * (STRIP - 1.1), sc = pick(r, [0xd63232, 0x286ebe, 0x288c50, 0xf0b428].map(C));
+      if (r() < 0.5) { const n = Math.max(3, Math.floor(w / 0.5)); for (let i = 0; i < n; i++) f.quad([i * w / n, 0.02, 3.25], [(i + 1) * w / n, 0.02, 3.25], [(i + 1) * w / n, -dep, 2.75], [i * w / n, -dep, 2.75], i % 2 ? C(0xf6f6f0) : sc, ST.arcade | ST.attach, 0); f.quad([0, -dep, 2.75], [w, -dep, 2.75], [w, -dep, 2.55], [0, -dep, 2.55], sc, ST.arcade | ST.attach, 1); f.ln([0, 0.02, 3.25], [0, -dep, 2.75], ST.arcade | ST.attach); f.ln([w, 0.02, 3.25], [w, -dep, 2.75], ST.arcade | ST.attach); }
+      else { const T = ST.arcade | ST.attach | ST.span; f.quad([0, 0.02, 3.35], [w, 0.02, 3.35], [w, -dep, 3.05], [0, -dep, 3.05], pick(r, SHEET), T, 1); for (let u = 0.1; u < w; u += 0.15) f.ln([u, 0, 3.352], [u, -dep, 3.052], T); for (const u of [0.1, w - 0.1]) f.box(u - 0.04, -dep, 0, u + 0.04, -dep + 0.08, 3.05, C(0x585a5e), T); }
+    }
+  }
+  // street-edge strip use (路邊帶)
+  const q = r();
+  if (q < 0.55) { for (let u = 0.4; u < w - 0.3; u += 0.8) if (r() < 0.75) { const p = f.P(u, -STRIP / 2 - 0.1, 0); scooterAt(b, p[0], p[2], Math.PI / 2 + (r() - 0.5) * 0.3, r, ST.occupy); } }
+  else if (q < 0.8) { for (let u = 0.5; u < w; u += 1.6) { const p = f.P(u + (r() - 0.5) * 0.4, -0.4 - r() * 0.3, 0); b.cyl(p[0], p[2], 0, 0.03, 0.17, K.orange, ST.occupy, 4, 0); b.cyl(p[0], p[2], 0.03, 0.7, 0.07, K.orange, ST.occupy, 6, 1); b.cyl(p[0], p[2], 0.32, 0.42, 0.075, C(0xf6f6f6), ST.occupy, 6, 0); } }
+  for (let u = 0; u <= w + 0.01; u += 0.8) f.box(u - 0.03, -STRIP + 0.05, 0, u + 0.03, -0.1, 0.004, K.line, 0, 0);
+  if (r() < 0.3) f.box(0, -0.12, 0, w, 0, 0.16, C(0xc83c3c), ST.occupy, 0);
+  if (cut) return { pr, htop };
+  // ---- upper facade
+  // Every attachment reserves its footprint on the facade plane (u along the facade, y up, including brackets and
+  // roof overhangs). A candidate is placed only where it does not cut through something already reserved;
+  // otherwise the next, smaller option is tried. Things that are meant to sit inside a cage (AC, plants, laundry)
+  // are placed inside its depth and need no reservation of their own.
+  f.box(0, 0, Z2, w, DEP, htop, tc, 0, 1);
+  f.box(0, 0, htop, w, 0.15, htop + 1.0, tc, 0); f.box(0, 0.15, htop, 0.15, DEP, htop + 1.0, tc, 0, 0); f.box(w - 0.15, 0.15, htop, w, DEP, htop + 1.0, tc, 0, 0); f.box(0, DEP - 0.15, htop, w, DEP, htop + 1.0, tc, 0, 0);
+  const occ = [];
+  const free = (a, b, c, d) => a >= 0.03 && b <= w - 0.03 && !occ.some(o => a < o[1] && b > o[0] && c < o[3] && d > o[2]);
+  const take = (a, b, c, d, kind = 'add') => { occ.push([a, b, c, d]); if (G.__facadeLog) G.__facadeLog.push([x, side, a, b, c, d, kind]); };
+  if (side === 'B') take(0.03, w - 0.03, 3.55, 3.8);                  // street cables run along the 2F slab edge
+  const pipe = r() < 0.6;
+  if (pipe) { f.cyl(w - 0.18, -0.07, canopy ? CLEAR : 0.15, htop + 0.6, 0.045, C(0x969ca0), ST.equip | ST.attach, 8, 0); take(w - 0.26, w - 0.1, 3.82, htop + 0.6); }   // cables pass 2.5 cm in front of the pipe
+  const hu1 = pipe ? w - 0.32 : w - 0.15;
+  let hs = null, hsTop = Z2;
+  if (r() < 0.55) {
+    hs = r() < 0.5 ? 'low' : 'tall'; hsTop = Z2 + (hs === 'low' ? 0.66 : 2.55);
+    const [bg, fg] = pick(r, SIGN);
+    f.box(0.15, -0.16, Z2 + 0.08, hu1, -0.02, hsTop, bg, ST.attach); glyphs(f, 0.3, hu1 - 0.15, Z2 + 0.08, Z2 + 0.08 + Math.min(1.1, hsTop - Z2 - 0.08), -0.163, fg, ST.attach, false);
+    take(0.15, hu1, Z2 + 0.02, hsTop);
+  }
+  if (r() < 0.4 && htop - hsTop > 2.6) {                                  // vertical sign, starting above any horizontal signboard
+    const [bg, fg] = pick(r, SIGN), u = (r() < 0.5 || pipe) ? 0.36 : w - 0.36, y0 = (hs ? hsTop : Z2) + 0.25, h = Math.min(htop - y0 - 0.3, 3 + r() * 3.5), p = 0.6 + r() * 0.3, vb = -0.2;
+    f.box(u - 0.11, vb - p, y0, u + 0.11, vb, y0 + h, bg, ST.attach);
+    for (const s2 of [-1, 1]) { const uu = u + s2 * 0.112; for (let y = y0 + h - 0.15 - p * 0.7; y > y0 + 0.1; y -= p * 0.85) f.quad([uu, vb - p * 0.15, y], [uu, vb - p * 0.85, y], [uu, vb - p * 0.85, y + p * 0.7], [uu, vb - p * 0.15, y + p * 0.7], fg, ST.attach); }
+    for (const yy of [y0 + 0.25, y0 + h - 0.25]) f.box(u - 0.025, vb, yy - 0.025, u + 0.025, 0, yy + 0.025, C(0x505256), ST.attach);
+    take(u - 0.16, u + 0.16, y0 - 0.05, y0 + h + 0.05);
+  }
+  const nb = w < 4 ? 1 : (w < 6.5 ? 2 : 3), pad = 0.45, seg = (w - 2 * pad) / nb, bays = [];
+  for (let i = 0; i < nb; i++) { const ww = Math.min(seg - 0.35, 1.3 + r() * 1.1), cu = pad + (i + 0.5) * seg; bays.push([cu - ww / 2, cu + ww / 2]); }
+  const drop = d => Math.min(0.55, d * 1.1);
+  const cageFoot = (a, b, ys, ye, d) => [a - 0.17, b + 0.17, ys - 0.15 - drop(d) - 0.05, ye + 0.44];
+  for (let fl = 0; fl < pr.nf - 1; fl++) {
+    const yf = Z2 + fl * FH, ys = yf + 0.9, ye = yf + 2.4;
+    f.box(0, -0.06, yf - 0.08, w, 0, yf + 0.06, tc.map(c => c * 0.94), 0, 0); f.ln([0, -0.062, yf + 0.06], [w, -0.062, yf + 0.06], 0);
+    if (fl === 0 && hs === 'tall') continue;                             // 2F windows hidden behind the big signboard
+    let span = false;
+    if (nb >= 2 && r() < 0.18) {
+      const d = 0.42 + r() * 0.18, fp = cageFoot(bays[0][0] - 0.05, bays[nb - 1][1] + 0.05, ys, ye, d);
+      if (free(...fp)) {
+        span = true; take(...fp);
+        cage(f, bays[0][0] - 0.05, bays[nb - 1][1] + 0.05, ys - 0.15, ye + 0.12, d, pr.iron, r, ST.extend | ST.span | ST.attach);
+        if (r() < 0.6) ac(f, (bays[0][1] + bays[1][0]) / 2, ys - 0.13, -d + 0.4, ST.equip | ST.stack | ST.span, false);
+      }
+    }
+    for (const [u0, u1] of bays) {
+      f.box(u0, -0.03, ys, u1, 0, ye, K.glass, 0, 1); f.ln([(u0 + u1) / 2, -0.032, ys], [(u0 + u1) / 2, -0.032, ye], 0); f.ln([u0, -0.032, (ys + ye) / 2], [u1, -0.032, (ys + ye) / 2], 0);
+      f.box(u0 - 0.05, -0.12, ys - 0.06, u1 + 0.05, 0, ys, C(0xd2cec6), 0, 1);
+      if (span) continue;
+      const winFoot = [u0 - 0.06, u1 + 0.06, ys - 0.07, ye + 0.01];
+      const t = r(), st = r() < 0.75 ? pr.iron : ironPick(r), d = 0.36 + r() * 0.24;
+      const awFoot = (a, b, y, dep) => [a, b, y - 0.4, y + 0.36];
+      let want = t < 0.5 * (0.5 + pr.hh) ? 'cage' : t < 0.6 ? 'glass' : t < 0.75 ? 'grille' : t < 0.85 ? 'awning' : 'none';
+      const order = { cage: ['cage', 'grille', 'awning'], glass: ['glass', 'grille'], grille: ['grille'], awning: ['awning'], none: [] }[want];
+      let done = null;
+      for (const o of order) {
+        if (o === 'cage') {
+          const fp = cageFoot(u0 - 0.05, u1 + 0.05, ys, ye, d); if (!free(...fp)) continue; take(...fp);
+          const roof = cage(f, u0 - 0.05, u1 + 0.05, ys - 0.15, ye + 0.12, d, st, r, ST.extend | ST.attach), k = r();
+          if (k < 0.3) plants(f, u0, u1, -d / 2, ys - 0.14, r, ST.trans | ST.stack);
+          else if (k < 0.55) laundry(f, u0, u1, -d / 2, ye + 0.02, r, ST.trans | ST.stack);
+          else if (k < 0.75 && d >= 0.42 && u1 - u0 >= 1.0) ac(f, (u0 + u1) / 2 - 0.08, ys - 0.13, -d + 0.4, ST.equip | ST.stack, false);
+          if (roof && r() < 0.25) { const af = awFoot(u0 - 0.15, u1 + 0.15, ye + 0.7, d + 0.25); if (free(...af)) { take(...af); awning(f, u0 - 0.15, u1 + 0.15, ye + 0.7, d + 0.25, r, ST.stack | ST.attach); } }
+          done = o; break;
+        }
+        if (o === 'glass') {
+          const fp = [u0 - 0.14, u1 + 0.14, yf - 0.02, yf + FH - 0.06]; if (!free(...fp)) continue; take(...fp);
+          glassbox(f, u0 - 0.05, u1 + 0.05, yf + 0.05, yf + FH - 0.3, 0.3 + r() * 0.4, r, ST.extend | ST.enclose | ST.infill); done = o; break;
+        }
+        if (o === 'grille') {
+          if (!free(...winFoot)) continue;
+          const n = Math.max(2, Math.floor((u1 - u0) / 0.12)); for (let i = 1; i < n; i++) { const u = u0 + i * (u1 - u0) / n; f.quad([u - 0.009, -0.035, ys], [u + 0.009, -0.035, ys], [u + 0.009, -0.035, ye], [u - 0.009, -0.035, ye], st, ST.infill); }
+          f.ln([u0, -0.036, ys], [u1, -0.036, ys], ST.infill); f.ln([u0, -0.036, ye], [u1, -0.036, ye], ST.infill); f.ln([u0, -0.036, (ys + ye) / 2], [u1, -0.036, (ys + ye) / 2], ST.infill);
+          if (r() < 0.6) { const af = awFoot(u0 - 0.1, u1 + 0.1, ye + 0.15); if (free(...af)) { take(...af); awning(f, u0 - 0.1, u1 + 0.1, ye + 0.15, 0.5 + r() * 0.3, r, ST.attach); } }
+          done = o; break;
+        }
+        if (o === 'awning') {
+          const af = awFoot(u0 - 0.1, u1 + 0.1, ye + 0.15); if (!free(...af)) continue; take(...af);
+          awning(f, u0 - 0.1, u1 + 0.1, ye + 0.15, 0.5 + r() * 0.3, r, ST.attach); done = o; break;
+        }
+      }
+      take(...winFoot, 'win');
+    }
+    // outdoor AC units: try positions beside / under each window and keep the first one that is clear
+    const want = r() < 0.15 ? 2 : (r() < 0.62 ? 1 : 0);
+    for (let n = 0; n < want; n++) {
+      const cand = [];
+      for (const [u0, u1] of bays) for (const y of [yf + 0.4, yf + 0.8, yf + 1.25]) { cand.push(['split', u1 + 0.58, y], ['split', u0 - 0.62, y]); }
+      for (const [u0, u1] of bays) { cand.push(['split', (u0 + u1) / 2, yf + 0.14]); cand.push(['window', u0 - 0.44, ys + 0.2], ['window', u1 + 0.44, ys + 0.2]); }
+      for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+      for (const [kind, u, y] of cand) {
+        if (kind === 'split') {
+          const fp = [u - 0.44, u + 0.6, y - 0.44, y + 0.6]; if (!free(...fp)) continue; take(...fp);
+          ac(f, u, y, -0.05, ST.equip | ST.attach);
+        } else {
+          const fp = [u - 0.33, u + 0.33, y - 0.02, y + 0.46]; if (!free(...fp)) continue; take(...fp);
+          f.box(u - 0.3, -0.32, y, u + 0.3, 0.02, y + 0.42, C(0xe2e0d8), ST.equip | ST.infill); for (let yy = y + 0.06; yy < y + 0.38; yy += 0.05) f.ln([u - 0.26, -0.322, yy], [u + 0.26, -0.322, yy], ST.equip | ST.infill);
+        }
+        break;
+      }
+    }
+  }
+  // ---- roof
+  const rq = r();
+  let addV1 = 0, roofAt = () => htop;
+  if (rq < 0.55) {
+    const v0 = 1 + r() * 3.5, v1 = DEP - 0.3 - r() * 1.7, hg = 2.4 + r() * 0.6, wc = pick(r, SHEET), T = ST.occupy | ST.enclose;
+    addV1 = v1;
+    f.box(0.15, v0, htop, w - 0.15, v1, htop + hg, wc, T);
+    for (let u = 0.25; u < w - 0.2; u += 0.25) f.ln([u, v0 - 0.003, htop], [u, v0 - 0.003, htop + hg], T);
+    for (let u = 0.6; u < w - 1.0; u += 1.6) f.box(u, v0 - 0.03, htop + 1.0, u + 0.9, v0, htop + 2.0, K.glassL, T);
+    const rc = pick(r, SHEET);
+    if (r() < 0.55) { roofAt = v => htop + hg + 0.1 + Math.max(0, Math.min(1, (v - v0 + 0.5) / (v1 - v0 + 0.8))) * 0.5; f.quad([-0.1, v0 - 0.5, htop + hg + 0.1], [w + 0.1, v0 - 0.5, htop + hg + 0.1], [w + 0.1, v1 + 0.3, htop + hg + 0.6], [-0.1, v1 + 0.3, htop + hg + 0.6], rc, T, 1); for (let v = v0 - 0.3; v < v1 + 0.3; v += 0.3) { const y = htop + hg + 0.1 + (v - v0 + 0.5) / (v1 - v0 + 0.8) * 0.5; f.ln([-0.1, v, y + 0.003], [w + 0.1, v, y + 0.003], T); } }
+    else { const vm = (v0 + v1) / 2; roofAt = v => htop + hg + 1.1 * Math.max(0, 1 - Math.abs(v - vm) / (vm - v0 + 0.5)) + 0.08; f.quad([-0.1, v0 - 0.5, htop + hg], [w + 0.1, v0 - 0.5, htop + hg], [w + 0.1, vm, htop + hg + 1.1], [-0.1, vm, htop + hg + 1.1], rc, T, 1); f.quad([-0.1, vm, htop + hg + 1.1], [w + 0.1, vm, htop + hg + 1.1], [w + 0.1, v1 + 0.3, htop + hg], [-0.1, v1 + 0.3, htop + hg], rc.map(c => c * 0.9), T, 1); f.quad([0.15, v0, htop + hg], [0.15, vm, htop + hg + 1.05], [0.15, v1, htop + hg], [0.15, v0, htop + hg], wc, T); }
+    for (const u of [0.2, w - 0.2]) f.box(u - 0.05, v0 - 0.05, htop, u + 0.05, v0 + 0.05, htop + hg + 0.1, C(0x505256), T);
+    if (r() < 0.35) { f.quad([0.2, v0, htop + 2.3], [w - 0.2, v0, htop + 2.3], [w - 0.2, 0.4, htop + 2.05], [0.2, 0.4, htop + 2.05], pick(r, SHEET), ST.stack | ST.occupy, 1); for (const u of [0.25, w - 0.25]) f.box(u - 0.035, 0.4, htop, u + 0.035, 0.47, htop + 2.05, C(0x505256), ST.stack | ST.occupy); if (r() < 0.7) laundry(f, 0.4, w - 0.4, (v0 + 0.4) / 2 + 0.2, htop + 1.9, r, ST.occupy | ST.trans); }
+  } else {
+    if (rq < 0.8) { const T = ST.occupy | ST.span, v0 = 0.5 + r() * 2.5, v1 = DEP - 0.5; for (const [u, v] of [[0.3, v0], [w - 0.3, v0], [0.3, v1], [w - 0.3, v1]]) f.box(u - 0.04, v - 0.04, htop, u + 0.04, v + 0.04, htop + 2.4, C(0x505256), T); f.quad([0.1, v0 - 0.2, htop + 2.4], [w - 0.1, v0 - 0.2, htop + 2.4], [w - 0.1, v1, htop + 2.8], [0.1, v1, htop + 2.8], pick(r, SHEET), T, 1); laundry(f, 0.5, w - 0.5, v0 + 1, htop + 1.9, r, ST.occupy | ST.trans); }
+    plants(f, 0.3, w - 0.3, 0.6, htop, r, ST.occupy | ST.trans);
+  }
+  // water tank: on its own stand behind a rooftop addition when there is room, otherwise on top of the addition's roof
+  let tv = DEP - 1.0, ty = htop;
+  if (rq < 0.55) { if (addV1 <= DEP - 1.75) tv = (addV1 + DEP - 0.15) / 2; else ty = roofAt(tv) + 0.04; }
+  const tu = 1.0 + r() * Math.max(0.1, w - 2.0), tcol = r() < 0.6 ? C(0xc8ccd0) : C(0x3c6ebe);
+  for (const [du, dv] of [[-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4], [0.4, 0.4]]) f.box(tu + du - 0.03, tv + dv - 0.03, ty, tu + du + 0.03, tv + dv + 0.03, ty + 0.9, C(0x5a5c60), ST.equip | ST.occupy, 0);
+  f.cyl(tu, tv, ty + 0.9, ty + 2.1, 0.55, tcol, ST.equip | ST.occupy, 14);
+  if (rq >= 0.55 && r() < 0.5) ac(f, 0.85 + r() * Math.max(0.05, w - 2.0), htop + 0.05, DEP - 2.55, ST.equip | ST.occupy, false);   // only on an open roof
+  return { pr, htop };
+}
+function lotsFor(i, side) {
+  const r = rng(hash(SEED, 21, i, side.charCodeAt(0))), x0 = i * CH, out = [];
+  const laneAt = (hash(SEED, 22, i, side.charCodeAt(0)) % 3 === 0) ? (side === 'B' ? 0 : 10) : -1, lw = [6, 8, 4][hash(SEED, 23, i) % 3];
+  let x = x0;
+  while (x < x0 + CH - 0.01) {
+    if (laneAt >= 0 && Math.abs(x - (x0 + laneAt)) < 0.01) { out.push([x, lw, 'lane']); x += lw; continue; }
+    let w = pick(r, [3.6, 4.2, 4.5, 5.0, 6.0, 7.5]);
+    const lim = (laneAt >= 0 && x < x0 + laneAt) ? x0 + laneAt : x0 + CH;
+    if (x + w > lim - 2.4) w = lim - x;
+    out.push([x, w, 'lot']); x += w;
+  }
+  return out;
+}
+function buildStreet(i, walk) {
+  const b = new B(), x0 = i * CH, cutA = walk ? 0 : CUT;
+  b.box(x0, -0.05, -CURB, x0 + CH, 0, CURB, K.asphalt, 0, 0);
+  for (const z of [-0.1, 0.1]) b.box(x0, 0, z - 0.06, x0 + CH, 0.004, z + 0.06, K.yline, 0, 0);
+  for (const z of [-ROAD / 2, ROAD / 2]) b.box(x0, 0, z - 0.06, x0 + CH, 0.004, z + 0.06, K.line, 0, 0);
+  for (let x = x0 + 3; x < x0 + CH; x += 12) b.cyl(x, -2.6, 0.001, 0.006, 0.35, C(0x3c3e42), 0, 10, 1);
+  const sides = walk ? [['B', CURB, 1], ['A', -CURB, -1]] : [['B', CURB, 1], ['A', -CURB, -1], ['C', CURB + DEP + BL, 1]];
+  for (const [side, zf, s] of sides) {
+    const lots = lotsFor(i, side), info = [];
+    b.box(x0, -0.06, side === 'C' ? zf - BL : (s > 0 ? zf + DEP : zf - DEP - 6), x0 + CH, -0.01, side === 'C' ? zf : (s > 0 ? zf + DEP + BL : zf - DEP), C(0x5a5c62), 0, 0);
+    lots.forEach(([x, w, kind], j) => {
+      if (kind === 'lane') {
+        b.box(x, -0.04, Math.min(zf, zf + s * (DEP + 6)), x + w, -0.005, Math.max(zf, zf + s * (DEP + 6)), C(0x54565c), 0, 0);
+        if (side !== 'C') for (let xx = x + 0.4; xx < x + w - 0.4; xx += 0.9) b.box(xx, 0, Math.min(zf - s * 0.3, zf - s * 3.3), xx + 0.45, 0.005, Math.max(zf - s * 0.3, zf - s * 3.3), K.line, 0, 0);
+        const r = rng(hash(SEED, 24, i, j, side.charCodeAt(0)));
+        if (side === 'B' && r() < 0.75) { const T = ST.span | ST.attach, y = 3.3 + r() * 0.9, v0 = zf + 0.3 + r() * 1.7, v1 = zf + 4 + r() * 4; b.quad([x, y + 0.3, v0], [x + w, y, v0], [x + w, y, v1], [x, y + 0.3, v1], pick(r, SHEET), T, 1); for (let v = v0; v <= v1; v += 1.5) b.box(x, y - 0.08, v - 0.03, x + w, y, v + 0.03, C(0x585a5e), T, 0); }
+        if (side === 'B' && r() < 0.6) for (let n = 0; n < 2 + Math.floor(r() * 3); n++) { const v = zf + 0.5 + r() * 8.5, y = 4.5 + r() * 4.5; let pr = null; for (let t = 0; t <= 1.001; t += 1 / 6) { const p = [x + t * w, y - 0.35 * Math.sin(Math.PI * t), v]; if (pr) b.ln(pr, p, ST.span | ST.equip); pr = p; } }
+        info.push(null); return;
+      }
+      const r = rng(hash(SEED, 25, i, j, side.charCodeAt(0)));
+      const nxt = lots[j + 1] ? lots[j + 1][2] : 'lot';
+      const res = buildLot(b, s > 0 ? x : x, w, side, zf, s, side === 'A' ? cutA : 0, r, nxt === 'lane', side === 'B' && hash(SEED, 26, i, j) % 6 === 0);
+      info.push([x, w, res.htop]);
+      b.items.push({ type: 'lot', side, x0: x, x1: x + w, z0: Math.min(zf, zf + s * DEP), z1: Math.max(zf, zf + s * DEP), h: (side === 'A' && cutA) ? cutA : res.htop + 1, nf: res.pr.nf, shop: res.pr.shop, chunk: [i, 0] });
+      if (side === 'B' && nxt === 'lane' && !cutA) { const rr = rng(hash(SEED, 27, i, j)); for (let fl = 0; fl < res.pr.nf - 1; fl++) { const yf = Z2 + fl * FH; for (let z = zf + 2.2; z < zf + DEP - 1.2; z += 3.4) { b.box(x + w, yf + 0.9, z - 0.6, x + w + 0.03, yf + 2.2, z + 0.6, K.glass, 0, 1); if (rr() < 0.4) { const fr = Fr(b, 0, 0, 1); const dd = 0.4; const lc = { P: (u, v, y) => [x + w - v, y, z + u], b }; const F2 = Object.assign({}, fr, { P: lc.P, box: (u0, v0, y0, u1, v1, y1, col, t = 0, e = 1) => { const a = lc.P(u0, v0, y0), c = lc.P(u1, v1, y1); b.box(a[0], a[1], a[2], c[0], c[1], c[2], col, t, e); }, ln: (p, q, t = 0) => b.ln(lc.P(...p), lc.P(...q), t), quad: (p, q, rr2, w2, col, t = 0, e = 0) => b.quad(lc.P(...p), lc.P(...q), lc.P(...rr2), lc.P(...w2), col, t, e), cyl: (u, v, y0, y1, rad, col, t = 0, n = 12, e = 1) => { const a = lc.P(u, v, 0); b.cyl(a[0], a[2], y0, y1, rad, col, t, n, e); }, blob: (u, v, y, rx, ry, rz, col, t = 0) => { const a = lc.P(u, v, y); b.blob(a[0], a[1], a[2], rx, ry, rz, col, t); } }); cage(F2, -0.6, 0.6, yf + 0.75, yf + 2.32, dd, ironPick(rr), rr, ST.extend | ST.attach); } else if (rr() < 0.5) { b.box(x + w + 0.05, yf + 0.5, z + 0.8, x + w + 0.35, yf + 1.05, z + 1.6, C(0xececE8), ST.equip | ST.attach); } } } }
+    });
+    if (side === 'B' && !walk) for (let j = 0; j + 1 < info.length; j++) {
+      const a = info[j], c = info[j + 1]; if (!a || !c || Math.abs(a[2] - c[2]) < 2.5) continue; const r = rng(hash(SEED, 28, i, j)); if (r() > 0.45) continue;
+      const lo = a[2] < c[2] ? a : c, hi = a[2] < c[2] ? c : a, T = ST.span | ST.occupy | ST.stack, v0 = zf + 1.5, v1 = zf + DEP - 1, yt = lo[2] + 2.6;
+      b.quad([lo[0] + 0.1, yt, v0], [lo[0] + lo[1] - 0.1, yt, v0], [lo[0] + lo[1] - 0.1, yt + 0.3, v1], [lo[0] + 0.1, yt + 0.3, v1], pick(r, SHEET), T, 1);
+      const xp = lo === a ? lo[0] + 0.2 : lo[0] + lo[1] - 0.2, xw = lo === a ? lo[0] + lo[1] : lo[0];
+      for (const v of [v0, v1]) b.box(xp - 0.04, lo[2], v - 0.04, xp + 0.04, yt, v + 0.04, C(0x505256), T);
+      for (const v of [v0, (v0 + v1) / 2, v1]) b.box(Math.min(xp, xw), yt - 0.1, v - 0.03, Math.max(xp, xw), yt, v + 0.03, C(0x505256), T);
+    }
+    if (side === 'B') { const r = rng(hash(SEED, 29, i)); if (r() < 0.25) { const st = lots.findIndex(l => l[2] === 'lot'); if (st >= 0 && lots[st + 1] && lots[st + 1][2] === 'lot') { const xa = lots[st][0], xb = lots[st + 1][0] + lots[st + 1][1], dep = 1.5 + r() * (STRIP - 1.6), T = ST.span | ST.arcade | ST.attach; b.quad([xa, 3.45, zf + 0.02], [xb, 3.45, zf + 0.02], [xb, 3.1, zf - dep], [xa, 3.1, zf - dep], pick(r, SHEET), T, 1); for (let x = xa + 0.3; x < xb; x += 0.15) b.ln([x, 3.452, zf], [x, 3.102, zf - dep], T); for (const x of [xa + 0.1, (xa + xb) / 2, xb - 0.1]) b.box(x - 0.045, 0, zf - dep, x + 0.045, 3.1, zf - dep + 0.09, C(0x585a5e), T); } } }
+    if (side === 'B') for (const y of [3.6, 3.67, 3.74]) b.ln([x0, y, CURB - 0.14], [x0 + CH, y, CURB - 0.14], ST.equip | ST.span | ST.attach);
+  }
+  return b.build();
+}
+
+/* =============================================================== crowd templates */
+// tag 1 = shirt (tinted per instance); tag 0 = fixed colour
+function personTemplate() {
+  const b = new B();
+  b.box(-0.07, 0, -0.15, 0.05, 0.78, -0.02, C(0x2a2e3c), 0, 0); b.box(-0.07, 0, 0.02, 0.05, 0.78, 0.15, C(0x2a2e3c), 0, 0);
+  b.box(-0.09, 1.36, -0.09, 0.09, 1.6, 0.09, K.skin, 0, 0); b.box(-0.11, 1.5, -0.1, 0.08, 1.64, 0.1, C(0x2a2624), 0, 0);
+  b.box(-0.12, 0.74, -0.2, 0.12, 1.34, 0.2, [1, 1, 1], 1, 0); b.box(-0.06, 0.8, -0.27, 0.06, 1.3, -0.2, [1, 1, 1], 1, 0); b.box(-0.06, 0.8, 0.2, 0.06, 1.3, 0.27, [1, 1, 1], 1, 0);
+  return b.build().faces;
+}
+function riderTemplate() {
+  const b = new B();
+  scooterAt(b, 0, 0, 0, () => 0.99, 0);
+  b.box(-0.25, 0.62, -0.18, 0.05, 1.2, 0.18, [1, 1, 1], 1, 0); b.box(-0.18, 1.2, -0.13, 0.08, 1.45, 0.13, [1, 1, 1], 1, 0);
+  return b.build().faces;
+}
+
+/* =============================================================== reading lenses */
+const LENS = {
+  market: [['支撐與承載', '檯面高度跟著商品與操作姿勢走：水泥檯 75 cm、不鏽鋼檯、六格籃墊木板、折合桌。'],
+    ['吊掛與垂直展示', '吊管、S 鉤、吊肉橫桿、燈泡與塑膠袋，把展示與照明移到上方空間。'],
+    ['收納與堆疊', '六格籃、保麗龍箱、紙箱、藍桶：同時是運輸容器、基座與收納。'],
+    ['水電、排水與冷鏈', '吊管上的電線與延長線盒、排水管、水管與水桶、冰箱與冰床。'],
+    ['標示、包裝與交易', '手寫價格牌、電子秤、紅色淺盤與提袋，交易需要的資訊構件。']],
+  street: [['4-3-1 設備的外部化', '冷氣室外機、熱水器、水塔與管線裝到建築外，外牆成為設備的承載面。'],
+    ['4-3-2 立面外伸與擴張', '外掛鐵窗、外推封窗與雨遮由牆面向外延伸，增加可使用範圍。'],
+    ['4-3-3 公共空間長期使用', '頂樓加蓋、屋頂棚架、門前機車與三角錐占位，形成約定俗成的使用。'],
+    ['4-3-4 騎樓複合使用', '騎樓同時承擔通行、停車、擺攤與收納。'],
+    ['4-4-1 嵌入與填補', '鐵窗、鐵捲門、鐵門與窗型冷氣裝進既有門窗洞。'],
+    ['4-4-2 依附與外掛', '冷氣架、雨遮、招牌與管線錨定在牆、柱與陽台上。'],
+    ['4-4-3 跨接與共架', '跨兩窗的鐵窗、跨戶連續雨棚、跨巷雨棚與電線、高低屋頂間的棚架。'],
+    ['4-4-4 包覆與圍合', '鐵皮加蓋外牆與外推玻璃箱，把開放空間包起來。'],
+    ['4-4-5 疊加與增生', '鐵窗上再放冷氣、鐵窗頂再加雨遮、加蓋前再搭棚。'],
+    ['4-4-6 轉化與延續', '鐵窗變花架與曬衣架，屋頂成為曬衣與種植的地方。']]
+};
+// [label, source case, what is observed / taken from the tables, what is assumed]
+const STALL_INFO = {
+  pork: ['豬肉攤', 'L01', '水泥檯面 75 cm、吊肉 185 cm（攤位總表）；紅色展示墊、圓木墩、電子秤', '吊肉橫桿以鐵線吊在上方鐵管（未設立柱）'],
+  offal: ['豬內臟攤', 'L02', '不鏽鋼櫃＋紅色淺盤分區、藍白帆布背板', '檯面 86 cm；櫃內構造未推定'],
+  veg: ['蔬菜攤', 'L03', '六格籃 T-06 620×430×320 當基座、上鋪木板；紙箱層架、吊掛提袋', '前後層數與層架高度'],
+  fish: ['魚攤', 'L04', '斜向冰床、保麗龍防濺圍邊', '檯面 80→98 cm 斜度'],
+  chicken: ['雞肉攤', 'L05', '不鏽鋼主檯、白板價格、冰箱', '檯面 88 cm'],
+  fruit: ['水果攤', 'L06', '紙箱展示前排、木作兩層檯、吊掛水果圖卡', '兩層高度 72／92 cm'],
+  frozen: ['冷凍食品攤', 'L07', '不鏽鋼台＋保麗龍箱格、直立冰箱', '保麗龍箱 600×400'],
+  pickle: ['醃菜攤', 'L08', '藍桶 80–100 cm、綠箱 35–60 cm（攤位總表）、紅磚墊高', '桶數與排列'],
+  grocery: ['雜貨攤', 'L12', '塑膠籃當桌腳＋長桌、後方層架', '長桌高度 67 cm'],
+  tarp: ['蔬菜攤（帆布）', 'L14', '綠帆布覆蓋檯面', '帆布下方支撐未觀察，以整體量體表示'],
+  bun: ['包子攤', 'L15', '折合桌 120×60×74（擺攤物件尺寸）、蒸籠、瓦斯桶', '蒸籠爐架尺寸']
+};
+const SHOP = { shutter: '鐵捲門店面', glass: '玻璃店面', door: '住宅入口', eatery: '小吃店', goods: '雜貨店', scooter: '機車停放' };
+const JOINT_ASSUMPTIONS = [
+  '豬肉攤吊肉橫桿：鐵線吊在上方鐵管，未設立柱',
+  '攤位上方鐵管架：吊在市場桁條上，未與柱接合',
+  '雨遮三角架、冷氣架、鐵窗與牆：壁鎖鎖板＋膨脹螺栓',
+  '頂樓加蓋輕鋼柱腳：柱腳鋼板＋錨栓固定於屋頂樓板',
+  '跨巷雨棚：兩端鎖在兩棟側牆，中間無柱',
+  '高低屋頂之間的棚架：低側立柱，高側以梁鎖在鄰棟側牆'
+];
+
+/* =============================================================== helpers used by the app and the tests */
+// which chunks cover a square of half-size `half` around (cx, cz)
+function chunkRange(world, cx, cz, half) {
+  const out = [];
+  if (world === 'market') {
+    for (let i = Math.floor((cx - half) / CH); i <= Math.floor((cx + half) / CH); i++)
+      for (let k = Math.floor((cz - half) / P); k <= Math.floor((cz + half) / P) + 1; k++)
+        out.push([i, k, Math.hypot((i + 0.5) * CH - cx, k * P - cz)]);
+  } else {
+    for (let i = Math.floor((cx - half * 1.3) / CH); i <= Math.floor((cx + half * 1.3) / CH); i++) out.push([i, 0, Math.abs((i + 0.5) * CH - cx)]);
+  }
+  return out.sort((a, b) => a[2] - b[2]);
+}
+// keep a walker in the aisles / arcades
+function collide(world, w) {
+  if (world === 'street') { w.z = Math.max(-CURB - ARC_A + 0.35, Math.min(CURB + ARC_B - 0.35, w.z)); return w; }
+  const lx = ((w.x % CH) + CH) % CH;
+  if (lx < CROSS - 0.3 && lx > 0.3) return w;                      // cross aisle at the start of every chunk
+  const lz = ((w.z + A) % P + P) % P;                               // 0..A aisle, A..P stall strips
+  if (lz > A - 0.35) { const k = Math.floor((w.z + A) / P), lo = k * P - 0.35, hi = (k + 1) * P - A + 0.35; w.z = (w.z - lo < hi - w.z) ? lo : hi; }
+  return w;
+}
+function inStall(world, x, z) {
+  if (world !== 'market') return false;
+  const lx = ((x % CH) + CH) % CH; if (lx < CROSS) return false;
+  const lz = ((z + A) % P + P) % P; return lz > A + 0.05 && lz < P - 0.05;
+}
+// joystick: 6 % dead zone, linear above it
+function stick(x, y) { let m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; m = 1; } const s = m < 0.06 ? 0 : (m - 0.06) / 0.94; return m ? [x / m * s, y / m * s] : [0, 0]; }
+
+G.World = {
+  setSeed(s) { SEED = (s >>> 0) || 1; }, get seed() { return SEED; },
+  hash, rng, C, SHIRTS,
+  buildMarket, buildStreet, personTemplate, riderTemplate,
+  chunkRange, collide, inStall, stick,
+  LENS, STALL_INFO, SHOP, JOINT_ASSUMPTIONS, MT, ST,
+  K: { D, A, P, CH, CROSS, FRAME, ROAD, CURB, STRIP, ARC_A, ARC_B, CLEAR, Z2, FH, DEP, CUT },
+  PAPER: 0xefe9de
+};
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* 三重・蘆洲 市場構築研究室 v4 — dependency-free WebGL2 renderer.
+   Faces: flat shading toward the viewer + hemisphere light, slight posterisation (drawing look).
+   Lines: 1 px ink edges drawn over polygon-offset faces.
+   Lens: a bit index; faces/lines without that bit fade toward the paper colour. */
+(function (G) {
+'use strict';
+const VS_FACE = `#version 300 es
+in vec3 aP; in vec3 aN; in vec3 aC; in float aT;
+uniform mat4 uVP;
+out vec3 vC; out vec3 vN; out float vT; out vec3 vP;
+void main(){ vP = aP; vC = aC; vN = aN; vT = aT; gl_Position = uVP * vec4(aP, 1.0); }`;
+const VS_INST = `#version 300 es
+in vec3 aP; in vec3 aN; in vec3 aC; in float aT; in vec4 aO; in vec3 aI;
+uniform mat4 uVP;
+out vec3 vC; out vec3 vN; out float vT; out vec3 vP;
+void main(){
+  float c = cos(aO.z), s = sin(aO.z);
+  vec3 p = vec3(c * aP.x + s * aP.z, aP.y + aO.w, -s * aP.x + c * aP.z) + vec3(aO.x, 0.0, aO.y);
+  vN = vec3(c * aN.x + s * aN.z, aN.y, -s * aN.x + c * aN.z);
+  vC = mix(aC, aI, aT); vT = -1.0; vP = p;
+  gl_Position = uVP * vec4(p, 1.0);
+}`;
+const FS_FACE = `#version 300 es
+precision highp float;
+in vec3 vC; in vec3 vN; in float vT; in vec3 vP;
+uniform vec3 uSun; uniform vec3 uEye; uniform vec3 uDir; uniform float uOrtho;
+uniform float uIdx; uniform float uFade; uniform vec3 uPaper; uniform vec2 uFog;
+out vec4 o;
+void main(){
+  vec3 c = vC;
+  if (dot(vN, vN) > 0.01) {
+    vec3 n = normalize(vN);
+    vec3 v = uOrtho > 0.5 ? -uDir : normalize(uEye - vP);
+    if (dot(n, v) < 0.0) n = -n;
+    float f = 0.56 + 0.18 * (n.y * 0.5 + 0.5) + 0.34 * max(dot(n, uSun), 0.0);
+    f = floor(f * 12.0 + 0.5) / 12.0;
+    c *= f;
+  }
+  if (uIdx >= 0.0) {
+    float on = vT < 0.0 ? 0.0 : mod(floor(vT / exp2(uIdx) + 0.001), 2.0);
+    if (on < 0.5) c = mix(c, uPaper, uFade);
+  }
+  float fg = clamp((distance(vP, uEye) - uFog.x) / (uFog.y - uFog.x), 0.0, 1.0);
+  o = vec4(mix(c, uPaper, fg), 1.0);
+}`;
+const VS_LINE = `#version 300 es
+in vec3 aP; in float aT;
+uniform mat4 uVP;
+out float vT; out vec3 vP;
+void main(){ vT = aT; vP = aP; gl_Position = uVP * vec4(aP, 1.0); }`;
+const FS_LINE = `#version 300 es
+precision highp float;
+in float vT; in vec3 vP;
+uniform vec4 uCol; uniform float uIdx; uniform float uFade; uniform vec3 uPaper; uniform vec3 uEye; uniform vec2 uFog;
+out vec4 o;
+void main(){
+  vec3 c = uCol.rgb; float a = uCol.a;
+  if (uIdx >= 0.0) { float on = mod(floor(vT / exp2(uIdx) + 0.001), 2.0); if (on < 0.5) c = mix(c, uPaper, uFade); }
+  float fg = clamp((distance(vP, uEye) - uFog.x) / (uFog.y - uFog.x), 0.0, 1.0);
+  o = vec4(mix(c, uPaper, fg), a);
+}`;
+
+function m4() { return new Float32Array(16); }
+function mul(o, a, b) { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
+function lookAt(o, e, t, u) {
+  let zx = e[0] - t[0], zy = e[1] - t[1], zz = e[2] - t[2], l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l;
+  let xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx; l = Math.hypot(xx, xy, xz); xx /= l; xy /= l; xz /= l;
+  const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+  o.set([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * e[0] + xy * e[1] + xz * e[2]), -(yx * e[0] + yy * e[1] + yz * e[2]), -(zx * e[0] + zy * e[1] + zz * e[2]), 1]); return o;
+}
+function ortho(o, l, r, b, t, n, f) { o.set([2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]); return o; }
+function persp(o, fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2); o.set([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); return o; }
+function invert(o, m) {
+  const a = m, b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4], b03 = a[1] * a[6] - a[2] * a[5], b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6],
+    b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12], b08 = a[8] * a[15] - a[11] * a[12], b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+  let d = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06; if (!d) return null; d = 1 / d;
+  o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d; o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+  o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d; o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+  o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d; o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+  o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d; o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d;
+  return o;
+}
+
+class LabRenderer {
+  constructor(canvas) {
+    const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: false });
+    if (!gl) throw new Error('需要 WebGL2');
+    this.canvas = canvas;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const prog = (v, f, names) => {
+      const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      const u = {}; for (const n of names) u[n] = gl.getUniformLocation(p, n); return { p, u, a: n => gl.getAttribLocation(p, n) };
+    };
+    const FU = ['uVP', 'uSun', 'uEye', 'uDir', 'uOrtho', 'uIdx', 'uFade', 'uPaper', 'uFog'];
+    this.face = prog(VS_FACE, FS_FACE, FU);
+    this.inst = prog(VS_INST, FS_FACE, FU);
+    this.line = prog(VS_LINE, FS_LINE, ['uVP', 'uCol', 'uIdx', 'uFade', 'uPaper', 'uEye', 'uFog']);
+    this.VP = m4(); this.V = m4(); this.Pm = m4(); this.iVP = m4();
+    this.eye = [0, 0, 0]; this.dir = [0, 0, -1]; this.isOrtho = true;
+    this.sun = (() => { const v = [-0.45, 0.8, -0.38], l = Math.hypot(...v); return v.map(x => x / l); })();
+    this.paper = [0xef / 255, 0xe9 / 255, 0xde / 255];
+    this.lens = -1; this.fog = [1e5, 2e5];
+    this.insts = [];
+    this.sel = this.lineVAO(new Float32Array(0)); this.selN = 0;
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  faceVAO(data, prog = this.face) {
+    const gl = this.gl, vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    [['aP', 3, 0], ['aN', 3, 12], ['aC', 3, 24], ['aT', 1, 36]].forEach(([n, s, o]) => { const l = prog.a(n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 40, o); });
+    gl.bindVertexArray(null); return { vao, buf, n: data.length / 10 };
+  }
+  lineVAO(data, dynamic) {
+    const gl = this.gl, vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+    const a = this.line.a('aP'), t = this.line.a('aT'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(t); gl.vertexAttribPointer(t, 1, gl.FLOAT, false, 16, 12);
+    gl.bindVertexArray(null); return { vao, buf, n: data.length / 4 };
+  }
+  // chunk = {faces, lines, light} typed arrays -> GPU object
+  upload(d) {
+    const light = new Float32Array(d.light.length / 3 * 4); for (let i = 0, j = 0; i < d.light.length; i += 3, j += 4) { light[j] = d.light[i]; light[j + 1] = d.light[i + 1]; light[j + 2] = d.light[i + 2]; }
+    return { f: this.faceVAO(d.faces), l: this.lineVAO(d.lines), l2: this.lineVAO(light) };
+  }
+  free(o) { const gl = this.gl; for (const k of ['f', 'l', 'l2']) { gl.deleteVertexArray(o[k].vao); gl.deleteBuffer(o[k].buf); } }
+  // instanced crowd layer: template faces + per-instance (x, z, angle, bob) + tint
+  addInstanced(template, max) {
+    const gl = this.gl, P = this.inst, o = this.faceVAO(template, P);
+    gl.bindVertexArray(o.vao);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferData(gl.ARRAY_BUFFER, max * 28, gl.DYNAMIC_DRAW);
+    const lo = P.a('aO'), li = P.a('aI');
+    gl.enableVertexAttribArray(lo); gl.vertexAttribPointer(lo, 4, gl.FLOAT, false, 28, 0); gl.vertexAttribDivisor(lo, 1);
+    gl.enableVertexAttribArray(li); gl.vertexAttribPointer(li, 3, gl.FLOAT, false, 28, 16); gl.vertexAttribDivisor(li, 1);
+    gl.bindVertexArray(null);
+    const L = { o, ib, data: new Float32Array(max * 7), count: 0, max }; this.insts.push(L); return L;
+  }
+  setSelection(box) {
+    const gl = this.gl;
+    if (!box) { this.selN = 0; return; }
+    const [x0, y0, z0, x1, y1, z1] = box, v = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], out = [];
+    for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) out.push(...v[a], 0, ...v[b], 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.sel.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW); this.selN = out.length / 4;
+  }
+  // camera
+  setOrtho(target, az, el, halfH, aspect) {
+    const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), D = 400;
+    this.dir = [sa * ce, -se, ca * ce];
+    this.eye = [target[0] - this.dir[0] * D, target[1] - this.dir[1] * D, target[2] - this.dir[2] * D];
+    const up = el > 1.5 ? [sa, 0, ca] : [0, 1, 0];
+    lookAt(this.V, this.eye, target, up); ortho(this.Pm, -halfH * aspect, halfH * aspect, -halfH, halfH, 1, 1200);
+    mul(this.VP, this.Pm, this.V); invert(this.iVP, this.VP); this.isOrtho = true;
+  }
+  setPersp(eye, yaw, pitch, fov, aspect) {
+    const cp = Math.cos(pitch); this.dir = [-Math.sin(yaw) * cp, Math.sin(pitch), -Math.cos(yaw) * cp];
+    this.eye = eye.slice();
+    lookAt(this.V, eye, [eye[0] + this.dir[0], eye[1] + this.dir[1], eye[2] + this.dir[2]], [0, 1, 0]); persp(this.Pm, fov, aspect, 0.1, 400);
+    mul(this.VP, this.Pm, this.V); invert(this.iVP, this.VP); this.isOrtho = false;
+  }
+  // screen (css px) -> world ray
+  ray(x, y, w, h) {
+    const nx = x / w * 2 - 1, ny = 1 - y / h * 2, m = this.iVP;
+    const un = (z) => { const v = [nx, ny, z, 1], o = [0, 0, 0, 0]; for (let i = 0; i < 4; i++) o[i] = m[i] * v[0] + m[4 + i] * v[1] + m[8 + i] * v[2] + m[12 + i] * v[3]; return [o[0] / o[3], o[1] / o[3], o[2] / o[3]]; };
+    const a = un(-1), b = un(1), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d);
+    return { o: a, d: d.map(v => v / l) };
+  }
+  common(P) {
+    const gl = this.gl, u = P.u; gl.useProgram(P.p);
+    gl.uniformMatrix4fv(u.uVP, false, this.VP);
+    if (u.uSun) { gl.uniform3fv(u.uSun, this.sun); gl.uniform3fv(u.uDir, this.dir); gl.uniform1f(u.uOrtho, this.isOrtho ? 1 : 0); }
+    gl.uniform3fv(u.uEye, this.eye); gl.uniform1f(u.uIdx, this.lens); gl.uniform3fv(u.uPaper, this.paper); gl.uniform2fv(u.uFog, this.fog);
+  }
+  render(chunks, W, H) {
+    const gl = this.gl; gl.viewport(0, 0, W, H);
+    gl.clearColor(this.paper[0], this.paper[1], this.paper[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+    this.common(this.face); gl.uniform1f(this.face.u.uFade, 0.66);
+    for (const c of chunks) { gl.bindVertexArray(c.f.vao); gl.drawArrays(gl.TRIANGLES, 0, c.f.n); }
+    this.common(this.inst); gl.uniform1f(this.inst.u.uFade, 0.66);
+    for (const L of this.insts) if (L.count) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, L.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, L.data, 0, L.count * 7);
+      gl.bindVertexArray(L.o.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, L.o.n, L.count);
+    }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    const P = this.line; this.common(P);
+    gl.uniform4f(P.u.uCol, 0.15, 0.135, 0.125, 1); gl.uniform1f(P.u.uFade, 0.78);
+    for (const c of chunks) { gl.bindVertexArray(c.l.vao); gl.drawArrays(gl.LINES, 0, c.l.n); }
+    gl.uniform4f(P.u.uCol, 0.43, 0.44, 0.46, 0.55); gl.uniform1f(P.u.uFade, 0.5);
+    gl.depthMask(false);
+    for (const c of chunks) { gl.bindVertexArray(c.l2.vao); gl.drawArrays(gl.LINES, 0, c.l2.n); }
+    gl.depthMask(true);
+    if (this.selN) { gl.disable(gl.DEPTH_TEST); gl.uniform1f(P.u.uIdx, -1); gl.uniform4f(P.u.uCol, 0.82, 0.23, 0.18, 1); gl.bindVertexArray(this.sel.vao); gl.drawArrays(gl.LINES, 0, this.selN); gl.enable(gl.DEPTH_TEST); }
+    gl.bindVertexArray(null);
+  }
+  // draw into an offscreen multisampled target and return RGBA rows (bottom-up)
+  renderOffscreen(chunks, W, H) {
+    const gl = this.gl, samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
+    const fbM = gl.createFramebuffer(), rbC = gl.createRenderbuffer(), rbD = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, rbC); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.RGBA8, W, H);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, rbD); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, W, H);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbM); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rbC); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rbD);
+    this.render(chunks, W, H);
+    const fb = gl.createFramebuffer(), tex = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, tex); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, W, H);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb); gl.framebufferRenderbuffer(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, tex);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fbM); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb);
+    const px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    [fbM, fb].forEach(f => gl.deleteFramebuffer(f)); [rbC, rbD, tex].forEach(r => gl.deleteRenderbuffer(r));
+    return px;
+  }
+}
+G.LabRenderer = LabRenderer;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* 三重・蘆洲 市場構築研究室 v4 — app: streaming, cameras, crowd, input, UI, export. */
+(function () {
+'use strict';
+const Wd = window.World, $ = id => document.getElementById(id), K = Wd.K;
+const canvas = $('world');
+let R;
+try { R = new window.LabRenderer(canvas); }
+catch (e) { $('err').hidden = false; $('err').textContent = '這個瀏覽器無法建立 WebGL2 畫面（' + e.message + '）。請用新版 Chrome、Edge 或 Safari 開啟。'; return; }
+
+const DEG = Math.PI / 180, HALF = 13;
+const S = {
+  world: 'market', view: 'iso', az: 40 * DEG, el: 42 * DEG, target: [4, 0, 2], zoom: 1,
+  walker: { x: 6, z: -K.A / 2, yaw: -Math.PI / 2, pitch: -0.05 }, fov: 62,
+  keys: {}, move: [0, 0], look: [0, 0], vel: [0, 0], lens: -1, started: false, tour: false,
+  quality: 1.5, crowd: 1, sel: null, frameMs: 16
+};
+const zmin = () => S.world === 'market' ? 0.6 : 0.4;
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+/* ---------------- chunk streaming ---------------- */
+const chunks = new Map();
+let built = 0;
+function key(i, k) { return S.world + (S.view === 'walk' ? 'W' : 'A') + ':' + i + ':' + k; }
+function wanted(aspect) {
+  aspect = aspect || innerWidth / innerHeight;
+  if (S.view === 'walk') {
+    const w = S.walker, R0 = 72;
+    return Wd.chunkRange(S.world, w.x, w.z, R0).filter(c => c[2] < R0 + 16);
+  }
+  const se = Math.max(0.3, Math.sin(S.el)), half = HALF / S.zoom * Math.max(1, aspect) / se + 10;
+  return Wd.chunkRange(S.world, S.target[0], S.target[2], half);
+}
+function updateChunks(ms, aspect) {
+  const want = wanted(aspect), keep = new Set(), t0 = performance.now();
+  for (const [i, k] of want) {
+    const kk = key(i, k); keep.add(kk);
+    if (!chunks.has(kk) && (performance.now() - t0 < ms || !chunks.size)) {
+      const walk = S.view === 'walk', d = S.world === 'market' ? Wd.buildMarket(i, k, walk) : Wd.buildStreet(i, walk);
+      chunks.set(kk, { gpu: R.upload(d), items: d.items, i, k }); built++;
+    }
+  }
+  for (const [kk, c] of chunks) if (!keep.has(kk)) { R.free(c.gpu); chunks.delete(kk); }
+}
+function clearChunks() { for (const [, c] of chunks) R.free(c.gpu); chunks.clear(); people.forEach(p => p.live = false); riders.forEach(p => p.live = false); setSel(null); }
+
+/* ---------------- crowd (instanced) ---------------- */
+const NP = 390, NS = 40;
+const LP = R.addInstanced(Wd.personTemplate(), NP), LS = R.addInstanced(Wd.riderTemplate(), NS);
+const people = [], riders = [], r0 = Wd.rng(99);
+for (let i = 0; i < NP; i++) people.push({ x: 0, z: 0, d: 1, sp: 0.8 + r0() * 0.6, ph: r0() * 6, ax: 'x', live: false, col: Wd.SHIRTS[Math.floor(r0() * Wd.SHIRTS.length)] });
+for (let i = 0; i < NS; i++) riders.push({ x: 0, z: 0, d: 1, sp: 6 + r0() * 5, live: false, col: Wd.SHIRTS[Math.floor(r0() * Wd.SHIRTS.length)] });
+const focus = () => S.view === 'iso' ? [S.target[0], S.target[2]] : [S.walker.x, S.walker.z];
+const crowdR = () => S.view === 'iso' ? HALF * 2 / S.zoom * 0.9 + 6 : 40;
+function spawn(p) {
+  const [fx, fz] = focus(), Rr = crowdR();
+  if (S.world === 'market') {
+    const k = Math.round((fz + (Math.random() - 0.5) * 2 * Rr) / K.P);
+    if (Math.random() < 0.82) { p.ax = 'x'; p.x = fx + (Math.random() - 0.5) * 2 * Rr; p.z = k * K.P - K.A / 2 + (Math.random() - 0.5) * 1.5; }
+    else { p.ax = 'z'; const i = Math.round((fx + (Math.random() - 0.5) * 2 * Rr) / K.CH); p.x = i * K.CH + 0.4 + Math.random() * 1.6; p.z = fz + (Math.random() - 0.5) * 2 * Rr; }
+  } else {
+    const q = Math.random(); p.ax = q < 0.9 ? 'x' : 'z'; p.x = fx + (Math.random() - 0.5) * 2 * Rr * 1.3;
+    p.z = q < 0.5 ? K.CURB + 1.7 + Math.random() * 1.3 : (q < 0.9 ? -K.CURB - 1.5 - Math.random() * 1.1 : (Math.random() - 0.5) * K.ROAD);
+  }
+  p.d = Math.random() < 0.5 ? 1 : -1;
+  if (S.view === 'walk' && Math.hypot(p.x - S.walker.x, p.z - S.walker.z) < 5) p.x += (p.x > S.walker.x ? 1 : -1) * (6 + Math.random() * 8);
+  p.live = true;
+}
+function stepCrowd(dt, t) {
+  const [fx, fz] = focus(), Rr = crowdR(), n = Math.round((S.world === 'market' ? 260 : 180) * S.crowd);
+  const D = LP.data; let c = 0;
+  for (let i = 0; i < Math.min(n, NP); i++) {
+    const p = people[i];
+    if (!p.live || Math.abs(p.x - fx) > Rr * (S.world === 'street' ? 1.4 : 1.1) || Math.abs(p.z - fz) > Rr * 1.1) spawn(p);
+    if (p.ax === 'x') p.x += p.d * p.sp * dt; else p.z += p.d * p.sp * dt;
+    const ang = p.ax === 'x' ? (p.d > 0 ? 0 : Math.PI) : (p.d > 0 ? -Math.PI / 2 : Math.PI / 2), j = c * 7;
+    D[j] = p.x; D[j + 1] = p.z; D[j + 2] = ang; D[j + 3] = Math.abs(Math.sin(t * 7 + p.ph)) * 0.035; D[j + 4] = p.col[0]; D[j + 5] = p.col[1]; D[j + 6] = p.col[2]; c++;
+  }
+  LP.count = c;
+  const E = LS.data; c = 0;
+  if (S.world === 'street') for (const s of riders) {
+    if (!s.live || Math.abs(s.x - fx) > Rr * 1.5) { s.d = Math.random() < 0.5 ? 1 : -1; s.z = (s.d > 0 ? -1 : 1) * (1.2 + Math.random() * 1.2); s.x = fx - s.d * Rr * (0.8 + Math.random() * 0.7); s.live = true; }
+    s.x += s.d * s.sp * dt; const j = c * 7;
+    E[j] = s.x; E[j + 1] = s.z; E[j + 2] = s.d > 0 ? 0 : Math.PI; E[j + 3] = 0; E[j + 4] = s.col[0]; E[j + 5] = s.col[1]; E[j + 6] = s.col[2]; c++;
+  }
+  LS.count = c;
+}
+
+/* ---------------- camera ---------------- */
+function placeCamera(W, H) {
+  const asp = W / H;
+  if (S.view === 'walk') { R.setPersp([S.walker.x, 1.6, S.walker.z], S.walker.yaw, S.walker.pitch, S.fov * DEG, asp); R.fog = [25, 75]; }
+  else { R.setOrtho(S.target, S.az, S.el, HALF / S.zoom, asp); R.fog = [1e5, 2e5]; }
+}
+
+/* ---------------- UI ---------------- */
+const DEF = {
+  market: '力行市場：攤位帶與走道往四方延伸，畫面只是其中一塊。點選構築方法，對應構件保留顏色；點攤位看它的來源與假設。',
+  street: '長安街：主街 12.2 m、車道 8.25 m、騎樓 2.9／3.3 m，往兩端延伸；對向一排在 2.4 m 剖切。點選第四章的分類來讀這條街。'
+};
+function renderChips() {
+  $('chips').innerHTML = Wd.LENS[S.world].map((l, i) => `<button class="chip" data-i="${i}" aria-pressed="${S.lens === i}">${(i + 1) % 10} ${l[0]}</button>`).join('');
+  $('desc').textContent = S.lens >= 0 ? Wd.LENS[S.world][S.lens][1] : DEF[S.world];
+  R.lens = S.lens; requestAnimationFrame(barH);
+}
+function setLens(i) { S.lens = (S.lens === i || i < 0) ? -1 : i; renderChips(); }
+function setWorld(w, push = true) {
+  if (w !== 'market' && w !== 'street') w = 'market';
+  S.world = w; S.lens = -1; S.zoom = Math.max(S.zoom, zmin()); clearChunks();
+  if (w === 'market') { S.target = [4, 0, 2]; S.walker = { x: 6, z: -K.A / 2, yaw: -Math.PI / 2, pitch: -0.05 }; }
+  else { S.target = [0, 3, 5]; S.walker = { x: 9, z: K.CURB + 2.2, yaw: -Math.PI / 2, pitch: 0.05 }; }
+  document.querySelectorAll('#wseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
+  if (push && location.hash !== '#' + w) try { history.replaceState(null, '', '#' + w); } catch (e) { }
+  renderChips(); updateChunks(80);
+}
+function setView(v, el) {
+  S.view = v; S.el = el || (v === 'iso' ? (S.el > 1.5 ? S.el : 42 * DEG) : S.el); clearChunks();
+  document.body.classList.toggle('walk', v === 'walk');
+  document.querySelectorAll('#vseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  $('bIso').classList.toggle('on', v === 'iso' && S.el < 1.5); $('bTop').classList.toggle('on', v === 'iso' && S.el > 1.5); $('bWalk').classList.toggle('on', v === 'walk');
+  $('hint').textContent = v === 'iso' ? '拖曳或 WASD 平移・滾輪縮放・Q／E 旋轉・點攤位看來源' : 'WASD 或左搖桿前進・拖曳或右搖桿轉頭・Shift 加速';
+  updateChunks(80);
+}
+$('wseg').onclick = e => { const b = e.target.closest('button'); if (b) setWorld(b.dataset.w); };
+$('vseg').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.v, b.dataset.v === 'iso' ? 42 * DEG : 0); };
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (b) setLens(+b.dataset.i); };
+$('bIso').onclick = () => setView('iso', 42 * DEG);
+$('bTop').onclick = () => setView('iso', 89.5 * DEG);
+$('bWalk').onclick = () => setView('walk');
+$('bTour').onclick = () => { S.tour = !S.tour; $('bTour').classList.toggle('on', S.tour); $('bTour').textContent = S.tour ? '停止漫遊' : '自動漫遊'; };
+function togglePanel(force) { const p = $('panel'), open = force === undefined ? p.hidden : force; p.hidden = !open; $('menu').setAttribute('aria-expanded', open); }
+$('menu').onclick = () => togglePanel();
+$('seed').onchange = () => { Wd.setSeed(Math.max(1, Math.floor(+$('seed').value) || 1115)); clearChunks(); updateChunks(80); };
+$('generate').onclick = () => { $('seed').value = (+$('seed').value || 1115) + 1; $('seed').onchange(); };
+$('crowd').oninput = () => { S.crowd = +$('crowd').value / 100; $('crowdOut').value = $('crowd').value + '%'; };
+document.querySelectorAll('[data-quality]').forEach(b => b.onclick = () => { S.quality = +b.dataset.quality; document.querySelectorAll('[data-quality]').forEach(x => x.classList.toggle('active', x === b)); resize(); });
+document.querySelectorAll('[data-enter]').forEach(b => b.onclick = () => { S.started = true; document.body.classList.add('started'); setWorld(b.dataset.enter); requestAnimationFrame(barH); });
+$('srcList').innerHTML = [
+  '攤位總表_論文圖鑑母表：豬肉攤檯面 75 cm、吊掛 185 cm；醃菜攤藍桶 80–100 cm、綠箱 35–60 cm',
+  '擺攤物件尺寸（每類 20 家）：六格籃 T-06 外徑 620×430×320 mm；折合桌 120×60×74 cm',
+  '長安街 CAD（第四章 V2 模型讀取）：主街路緣 12.20 m、車道 8.25 m、騎樓 2.90／3.30 m、淨高 3.50 m、路緣 0.15 m',
+  '0918 鐵窗構件：主框 38 方管、立柵 Ø19、底盤扁鐵 32×4、L 30×30 斜撐、鎖板 80×80×5＋M10；0923 型錄 A／B／C 三款'
+].map(s => `<li>${s}</li>`).join('');
+$('jointList').innerHTML = Wd.JOINT_ASSUMPTIONS.map(s => `<li>${s}</li>`).join('');
+if (inFrame) { $('exportRow').hidden = true; $('exportNote').hidden = false; }
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if ((h === 'market' || h === 'street') && h !== S.world) setWorld(h, false); });
+
+/* ---------------- selection card ---------------- */
+function setSel(it) {
+  S.sel = it;
+  if (!it) { $('card').hidden = true; R.setSelection(null); return; }
+  let html;
+  if (it.type === 'stall') {
+    const [label, src, obs, asm] = Wd.STALL_INFO[it.kind];
+    html = `<strong>${label}</strong><br>來源照片 ${src}｜寬 ${(it.x1 - it.x0).toFixed(1)} m × 深 ${(it.z1 - it.z0).toFixed(1)} m<br>依據：${obs}<br>估算：${asm}`;
+  } else {
+    html = `<strong>${it.side === 'B' ? '北側' : it.side === 'A' ? '南側（剖切）' : '後排'}建築｜${it.nf} 層</strong><br>面寬 ${(it.x1 - it.x0).toFixed(1)} m｜一樓：${Wd.SHOP[it.shop] || it.shop}<br>依據：主街斷面依 CAD；鐵窗依 0918 規則<br>估算：樓高 3.0 m、進深 13 m、附加構件組合為規則生成`;
+  }
+  $('cardBody').innerHTML = html; $('card').hidden = false;
+  R.setSelection([it.x0, 0, it.z0, it.x1, it.h, it.z1]);
+}
+$('cardClose').onclick = () => setSel(null);
+function pick(x, y) {
+  const r = R.ray(x, y, innerWidth, innerHeight); let best = null, bt = Infinity;
+  for (const [, c] of chunks) for (const it of c.items) {
+    const lo = [it.x0, 0, it.z0], hi = [it.x1, it.h, it.z1]; let t0 = -Infinity, t1 = Infinity, ok = true;
+    for (let a = 0; a < 3 && ok; a++) {
+      if (Math.abs(r.d[a]) < 1e-9) { if (r.o[a] < lo[a] || r.o[a] > hi[a]) ok = false; continue; }
+      let ta = (lo[a] - r.o[a]) / r.d[a], tb = (hi[a] - r.o[a]) / r.d[a]; if (ta > tb) [ta, tb] = [tb, ta];
+      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) ok = false;
+    }
+    if (ok && t1 > 0 && t0 < bt) { bt = t0; best = it; }
+  }
+  setSel(best);
+}
+
+/* ---------------- input ---------------- */
+const ptr = new Map(); let pinch0 = 0, zoom0 = 1, fov0 = 62, down = null;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); canvas.classList.add('drag');
+  down = ptr.size === 1 ? [e.clientX, e.clientY, performance.now()] : null;
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); zoom0 = S.zoom; fov0 = S.fov; }
+});
+canvas.addEventListener('pointermove', e => {
+  const p = ptr.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY;
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0 > 0) { if (S.view === 'iso') S.zoom = Math.min(4, Math.max(zmin(), zoom0 * d / pinch0)); else S.fov = Math.min(80, Math.max(35, fov0 * pinch0 / d)); } return; }
+  if (S.view === 'iso') {
+    const upp = HALF * 2 / S.zoom / innerHeight, se = Math.max(0.3, Math.sin(S.el)), ca = Math.cos(S.az), sa = Math.sin(S.az);
+    S.target[0] += ca * dx * upp + sa * dy * upp / se; S.target[2] += -sa * dx * upp + ca * dy * upp / se;
+  } else { S.walker.yaw -= dx * 0.005; S.walker.pitch = Math.max(-1.1, Math.min(1.1, S.walker.pitch - dy * 0.004)); }
+});
+const up = e => {
+  ptr.delete(e.pointerId); if (!ptr.size) canvas.classList.remove('drag'); pinch0 = 0;
+  if (down && e.type === 'pointerup' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6 && performance.now() - down[2] < 500 && S.started) pick(e.clientX, e.clientY);
+  down = null;
+};
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  if (S.view === 'iso') S.zoom = Math.min(4, Math.max(zmin(), S.zoom * Math.exp(-e.deltaY * 0.0012)));
+  else { const f = -e.deltaY * 0.004, w = S.walker; w.x += -Math.sin(w.yaw) * f; w.z += -Math.cos(w.yaw) * f; Wd.collide(S.world, w); }
+}, { passive: false });
+function zoomBy(f) { if (S.view === 'iso') S.zoom = Math.min(4, Math.max(zmin(), S.zoom * f)); else S.fov = Math.min(80, Math.max(35, S.fov / f)); }
+$('zoomPlus').onclick = () => zoomBy(1.2); $('zoomMinus').onclick = () => zoomBy(1 / 1.2);
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase(); S.keys[k] = true;
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+  if (!S.started) return;
+  const n = '1234567890'.indexOf(e.key); if (n >= 0 && n < Wd.LENS[S.world].length) setLens(n);
+  if (k === 'escape') { if (!$('card').hidden) setSel(null); else togglePanel(); }
+  if (k === 'i') setView('iso', 42 * DEG); if (k === 't') setView('iso', 89.5 * DEG); if (k === 'v') setView('walk');
+  if (k === '+' || k === '=') zoomBy(1.2); if (k === '-' || k === '_') zoomBy(1 / 1.2);
+});
+addEventListener('keyup', e => { S.keys[e.key.toLowerCase()] = false; });
+addEventListener('blur', () => { S.keys = {}; S.move = [0, 0]; S.look = [0, 0]; S.vel = [0, 0]; });
+function joystick(id, look) {
+  const pad = $(id), knob = pad.querySelector('i'); let active = null;
+  const apply = e => { const r = pad.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width * 0.34), y = (e.clientY - r.top - r.height / 2) / (r.height * 0.34); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } knob.style.transform = `translate(${x * 34}px,${y * 34}px)`; const s = Wd.stick(x, y); if (look) S.look = s; else S.move = [s[0], -s[1]]; };
+  pad.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); if (active !== null) return; active = e.pointerId; pad.setPointerCapture(active); apply(e); };
+  pad.onpointermove = e => { if (active === e.pointerId) { e.preventDefault(); apply(e); } };
+  pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = e => { if (active === e.pointerId) { active = null; knob.style.transform = ''; if (look) S.look = [0, 0]; else S.move = [0, 0]; } };
+}
+joystick('moveJoystick', false); joystick('lookJoystick', true);
+
+/* ---------------- motion ---------------- */
+function stepMotion(dt) {
+  const k = S.keys, fast = k.shift ? 2 : 1;
+  let f = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + S.move[1], s = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0) + S.move[0];
+  if (S.tour && !f && !s) f = S.view === 'walk' ? 0.7 : 0, s = S.view === 'iso' ? 0.25 : 0;
+  const l = Math.max(1, Math.hypot(f, s)), ease = 1 - Math.exp(-dt * 10);
+  if (S.view === 'walk') {
+    const w = S.walker, max = 2.4 * fast;
+    if (S.tour && !(k.w || k.s || k.a || k.d || S.move[0] || S.move[1])) w.yaw += (-Math.PI / 2 - w.yaw) * dt * 0.8;
+    S.vel[0] += (s / l * max - S.vel[0]) * ease; S.vel[1] += (f / l * max - S.vel[1]) * ease;
+    const fx = -Math.sin(w.yaw), fz = -Math.cos(w.yaw), rx = Math.cos(w.yaw), rz = -Math.sin(w.yaw);
+    w.x += (fx * S.vel[1] + rx * S.vel[0]) * dt; w.z += (fz * S.vel[1] + rz * S.vel[0]) * dt; Wd.collide(S.world, w);
+    if (S.look[0] || S.look[1]) { w.yaw -= S.look[0] * dt * 1.8; w.pitch = Math.max(-1.1, Math.min(1.1, w.pitch - S.look[1] * dt * 1.3)); }
+  } else {
+    const sp = 12 * fast / S.zoom, ca = Math.cos(S.az), sa = Math.sin(S.az);
+    S.vel[0] += (s / l * sp - S.vel[0]) * ease; S.vel[1] += (f / l * sp - S.vel[1]) * ease;
+    S.target[0] += (-ca * S.vel[0] + sa * S.vel[1]) * dt; S.target[2] += (sa * S.vel[0] + ca * S.vel[1]) * dt;
+    if (k.q) S.az -= dt * 0.9; if (k.e) S.az += dt * 0.9;
+  }
+  if (!S.started) S.target[0] += dt * 0.8;
+}
+
+/* ---------------- minimap ---------------- */
+const mm = $('minimap'), mg = mm.getContext('2d');
+const KCOL = { pork: '#cd5660', offal: '#c47068', veg: '#4ea434', tarp: '#2c9642', fish: '#7aa6c4', chicken: '#e8c79e', fruit: '#f08c1e', frozen: '#5a82c8', pickle: '#1e5cc4', grocery: '#c8965a', bun: '#d6d0c0' };
+function drawMap() {
+  if (!mm.getClientRects().length || getComputedStyle(mm).display === 'none') return;
+  const w = mm.width, h = mm.height, [fx, fz] = focus(), sc = S.world === 'market' ? 2.2 : 1.6;
+  mg.fillStyle = '#faf8f0'; mg.fillRect(0, 0, w, h);
+  for (const [, c] of chunks) for (const it of c.items) {
+    const x = w / 2 + (it.x0 - fx) * sc, y = h / 2 + (it.z0 - fz) * sc;
+    if (x > w || y > h || x + (it.x1 - it.x0) * sc < 0 || y + (it.z1 - it.z0) * sc < 0) continue;
+    mg.fillStyle = it.type === 'stall' ? (KCOL[it.kind] || '#999') : (it === S.sel ? '#d23a2f' : '#b5ad9a');
+    mg.fillRect(x, y, Math.max(1, (it.x1 - it.x0) * sc - 0.6), Math.max(1, (it.z1 - it.z0) * sc - 0.6));
+  }
+  mg.fillStyle = '#d23a2f'; mg.beginPath(); mg.arc(w / 2, h / 2, 3.5, 0, Math.PI * 2); mg.fill();
+  const a = S.view === 'walk' ? S.walker.yaw : S.az + Math.PI;
+  mg.strokeStyle = '#d23a2f'; mg.lineWidth = 2; mg.beginPath(); mg.moveTo(w / 2, h / 2); mg.lineTo(w / 2 - Math.sin(a) * 14, h / 2 - Math.cos(a) * 14); mg.stroke();
+}
+
+/* ---------------- export ---------------- */
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+$('export').onclick = () => {
+  const W = 3840, H = 2160; updateChunks(5000, W / H); placeCamera(W, H); stepCrowd(0, performance.now() / 1000);
+  const px = R.renderOffscreen([...chunks.values()].map(c => c.gpu), W, H);
+  const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const g = c2.getContext('2d'), img = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) img.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+  g.putImageData(img, 0, 0);
+  c2.toBlob(b => download(b, `market-lab-v4-${S.world}-${Wd.seed}-${S.view}-3840x2160.png`), 'image/png');
+};
+$('trace').onclick = () => {
+  const items = []; for (const [, c] of chunks) for (const it of c.items) items.push(it);
+  const out = {
+    version: 'market-lab-4', status: 'design_experiment_not_site_reconstruction', seed: Wd.seed, world: S.world, view: S.view,
+    camera: S.view === 'walk' ? { walker: S.walker, fov: S.fov } : { target: S.target, azimuth_deg: S.az / DEG, elevation_deg: S.el / DEG, zoom: S.zoom },
+    lens: S.lens >= 0 ? Wd.LENS[S.world][S.lens][0] : null, loaded_chunks: [...chunks.values()].map(c => [c.i, c.k]),
+    constants_m: K, stall_info: Wd.STALL_INFO, joint_assumptions: Wd.JOINT_ASSUMPTIONS, items
+  };
+  download(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }), `market-lab-v4-${S.world}-${Wd.seed}-trace.json`);
+};
+
+/* ---------------- loop ---------------- */
+function barH() { document.documentElement.style.setProperty('--barH', ($('bar').offsetHeight || 140) + 'px'); }
+function resize() { canvas.width = Math.round(innerWidth * S.quality); canvas.height = Math.round(innerHeight * S.quality); barH(); }
+addEventListener('resize', resize);
+let last = performance.now(), statT = 0;
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; S.frameMs += ((dt * 1000) - S.frameMs) * 0.05;
+  stepMotion(dt);
+  updateChunks(S.view === 'walk' ? 7 : 9);
+  stepCrowd(dt, now / 1000);
+  placeCamera(canvas.width, canvas.height);
+  R.render([...chunks.values()].map(c => c.gpu), canvas.width, canvas.height);
+  if (now - statT > 250) {
+    statT = now; drawMap();
+    let st = 0; for (const [, c] of chunks) st += c.items.length;
+    $('streamStatus').textContent = `方案 ${Wd.seed} · ${chunks.size} 區塊 · ${st} ${S.world === 'market' ? '攤位' : '棟'} · ${Math.round(1000 / S.frameMs)} fps`;
+  }
+  requestAnimationFrame(tick);
+}
+resize();
+setView('iso', 42 * DEG);
+const h0 = location.hash.slice(1);
+setWorld(h0 === 'street' ? 'street' : 'market', false);
+requestAnimationFrame(tick);
+window.__lab = { S, chunks, pick, setWorld, setView, setLens };
+})();
+
+</script>
+</body>
+</html>
