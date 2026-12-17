@@ -29,3 +29,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #
   [data-lab-painted] .lab-caption-live, .lab-caption button { display:none !important; }
   [data-lab-painted] .lab-caption-static { display:inline; }
 }
+
+/* Keep the homepage headline balanced when a narrow screen wraps it. */
+.lab-intro-copy h2 { text-wrap: balance; }
