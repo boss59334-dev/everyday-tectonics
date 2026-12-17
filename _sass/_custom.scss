@@ -23,3 +23,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #
 .lab-caption button { flex-shrink:0; }
 @media (min-width:768px) { .lab-intro { grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr); } }
 @media print { .lab-stage canvas { display:none !important; } }
+.lab-caption-live, [data-lab-painted] .lab-caption-static { display:none; }
+[data-lab-painted] .lab-caption-live { display:inline; }
+@media print {
+  [data-lab-painted] .lab-caption-live, .lab-caption button { display:none !important; }
+  [data-lab-painted] .lab-caption-static { display:inline; }
+}
