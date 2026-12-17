@@ -22,7 +22,7 @@ source-code: https://github.com/CollectionBuilder/collectionbuilder-gh
 # title of site appears in banner
 title: 非建築天地
 # tagline, a short phrase that will appear throughout the site in the top banner
-tagline: 傳統市場攤位的構築圖鑑
+tagline:
 # description appears in meta tags and other locations
 # this description might appear in search result lists, keep around 160 characters max
 description: "邱之杉碩士論文研究的資料，整理三重、蘆洲傳統市場的攤位構築圖鑑。"
