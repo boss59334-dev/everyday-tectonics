@@ -46,3 +46,6 @@ em, i { font-family: inherit; }
 /* Lab page: the site nav on top, the lab fills the rest of the screen. */
 .lab-page { overflow:hidden; }
 .lab-frame { flex:1 1 auto; width:100%; min-height:0; border:0; display:block; }
+
+/* Browse: item count sits small at the bottom of the page. */
+.browse-count { font-size:12px; }
