@@ -3,27 +3,28 @@ layout: page
 title: 首頁
 ---
 
-<section class="archive-intro lab-intro mb-4" aria-labelledby="archive-intro-heading">
-    <div class="lab-intro-copy">
-        <p class="small text-uppercase mb-2">新北市・三重與蘆洲</p>
-        <h2 class="display-6" id="archive-intro-heading">從攤位看市場怎麼搭起來</h2>
-        <p class="mb-3">{{ site.description | escape }}</p>
-        <a class="btn btn-dark me-2 my-1" href="{{ '/browse.html' | relative_url }}">瀏覽全部圖鑑</a>
-        <a class="btn btn-outline-dark my-1" href="{{ '/about.html' | relative_url }}">認識這項研究</a>
+<section class="home-hero mb-4" aria-labelledby="archive-intro-heading">
+    <iframe class="home-hero-bg" data-src="{{ '/lab/play.html?bg=1' | relative_url }}" title="構築實驗室動態背景" aria-hidden="true" tabindex="-1"></iframe>
+    <div class="home-hero-wash"></div>
+    <div class="home-hero-copy">
+        <p class="home-eyebrow mb-2">新北市・三重與蘆洲</p>
+        <h2 class="display-5" id="archive-intro-heading">從攤位看<br><span class="home-gold">市場怎麼搭起來</span></h2>
+        <p class="home-lead mb-3">{{ site.description | escape }}</p>
+        <a class="btn btn-gold me-2 my-1" href="{{ '/browse.html' | relative_url }}">瀏覽全部圖鑑</a>
+        <a class="btn btn-outline-gold me-2 my-1" href="{{ '/lab/' | relative_url }}">進入構築實驗室</a>
+        <a class="btn btn-link home-link my-1" href="{{ '/about.html' | relative_url }}">認識這項研究</a>
+        <p class="home-note mt-3 mb-0">背景為構築實驗室即時生成的畫面，屬研究原型，並非現地復原。</p>
     </div>
-    <figure class="lab-figure" data-lab-cover>
-        <div class="lab-stage">
-            <img src="{{ '/objects/atlas-001.jpg' | relative_url }}" alt="肉圓意麵攤構築圖鑑" decoding="async">
-            <canvas role="img" aria-label="市場構築 Lab 等角動畫" hidden></canvas>
-        </div>
-        <figcaption class="lab-caption">
-            <span class="lab-caption-static">肉圓意麵攤圖鑑｜邱之杉，AI 輔助繪製。</span>
-            <span class="lab-caption-live">市場構築 Lab 模型｜抽象生成，並非現地測繪。</span>
-            <button class="btn btn-sm btn-outline-dark" type="button" hidden>播放動畫</button>
-        </figcaption>
-    </figure>
 </section>
-<script defer src="{{ '/assets/js/lab-cover.js' | relative_url }}"></script>
+<script>
+(function () {
+  var f = document.querySelector('.home-hero-bg');
+  if (!f || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (!document.createElement('canvas').getContext('webgl2')) return; } catch (e) { return; }
+  f.src = f.dataset.src;
+  f.addEventListener('load', function () { f.classList.add('is-on'); });
+})();
+</script>
 
 <section class="archive-set" aria-labelledby="featured-title">
     <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">

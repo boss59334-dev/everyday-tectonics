@@ -14,21 +14,35 @@
 a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #22644b; outline-offset:3px; }
 .navbar a:focus-visible, .navbar button:focus-visible { outline-color:#a7d3ae; }
 
-/* Fixed space for the optional cover keeps the archive actions and cards still. */
-.lab-intro { display:grid; gap:clamp(1rem, 3vw, 2rem); align-items:center; }
-.lab-figure { margin:0; min-width:0; }
-.lab-stage { position:relative; aspect-ratio: 16/10; width:100%; overflow:hidden; border-radius:.5rem; background:#20342e; }
-.lab-stage img, .lab-stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-.lab-caption { display:flex; gap:.25rem .75rem; align-items:center; justify-content:space-between; min-height:3.5rem; font-size:.85rem; }
-.lab-caption button { flex-shrink:0; }
-@media (min-width:768px) { .lab-intro { grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr); } }
-@media print { .lab-stage canvas { display:none !important; } }
-.lab-caption-live, [data-lab-painted] .lab-caption-static { display:none; }
-[data-lab-painted] .lab-caption-live { display:inline; }
-@media print {
-  [data-lab-painted] .lab-caption-live, .lab-caption button { display:none !important; }
-  [data-lab-painted] .lab-caption-static { display:inline; }
-}
-
 /* Keep the homepage headline balanced when a narrow screen wraps it. */
-.lab-intro-copy h2 { text-wrap: balance; }
+.home-hero-copy h2 { text-wrap: balance; }
+
+/* One look across the site: the lab's palette and a sans-serif face everywhere. */
+:root { --lab-ink:#172328; --lab-gold:#d5b988; }
+h1, h2, h3, h4, h5, h6, .display-5, .display-6, .navbar, .btn, input, button { font-family: inherit; }
+em, i { font-family: inherit; }
+.navbar.bg-dark { background-color: var(--lab-ink) !important; }
+
+/* Homepage hero: the lab's live scene behind a dark wash, as on the lab's own intro. */
+.home-hero { position:relative; overflow:hidden; border-radius:.75rem; background:var(--lab-ink); color:#f5f1e5; min-height:clamp(420px, 68vh, 700px); display:flex; align-items:center; }
+.home-hero-bg { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; opacity:0; transition:opacity .8s; }
+.home-hero-bg.is-on { opacity:1; }
+.home-hero-wash { position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, #142023e6, #142023a0 55%, #14202330); }
+.home-hero-copy { position:relative; max-width:620px; padding:clamp(1.5rem, 5vw, 4rem); }
+.home-eyebrow { font-size:.8rem; letter-spacing:.2em; color:var(--lab-gold); }
+.home-hero h2 { font-weight:500; line-height:1.18; letter-spacing:-.02em; }
+.home-gold { color:var(--lab-gold); }
+.home-lead { color:#d6dcdb; line-height:1.85; }
+.home-note { font-size:.8rem; color:#9caba8; }
+.btn-gold { background:var(--lab-gold); color:#202a2c; border-color:var(--lab-gold); min-height:44px; }
+.btn-gold:hover, .btn-gold:focus-visible { background:#e3cda4; color:#202a2c; }
+.btn-outline-gold { color:var(--lab-gold); border-color:var(--lab-gold); min-height:44px; }
+.btn-outline-gold:hover, .btn-outline-gold:focus-visible { background:var(--lab-gold); color:#202a2c; }
+.home-link { color:#d6dcdb; min-height:44px; }
+.home-link:hover { color:#fff; }
+.home-hero a:focus-visible { outline-color:var(--lab-gold); }
+@media (max-width:576px) { .home-hero { min-height:78vh; } .home-hero-wash { background:#142023c4; } }
+
+/* Lab page: the site nav on top, the lab fills the rest of the screen. */
+.lab-page { overflow:hidden; }
+.lab-frame { flex:1 1 auto; width:100%; min-height:0; border:0; display:block; }
