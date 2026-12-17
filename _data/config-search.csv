@@ -1,0 +1,7 @@
+field,index,display
+title,true,true
+date,true,true
+category,true,true
+subject,true,true
+location,true,true
+description,true,false

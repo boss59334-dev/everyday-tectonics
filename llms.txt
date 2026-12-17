@@ -1,0 +1,5 @@
+---
+---
+# {{ site.title }}
+
+- [全部資料 JSON]({{ '/assets/data/metadata.json' | absolute_url }})

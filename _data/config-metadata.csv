@@ -1,0 +1,10 @@
+field,display_name,browse_link,external_link
+title,名稱,,
+date,日期,,
+category,分類,true,
+subject,關鍵詞,true,
+location,地點,true,
+description,說明,,
+related,關聯編號,true,
+manual,說明頁,,true
+rights,版權,,

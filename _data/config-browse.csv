@@ -1,0 +1,7 @@
+field,display_name,btn,hidden,sort_name
+date,日期,,,日期
+category,,true
+subject,,true
+location,,true
+description,,,true
+related,,,true
