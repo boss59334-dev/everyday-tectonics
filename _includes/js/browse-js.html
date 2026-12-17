@@ -189,7 +189,8 @@ function submitFilter() {
 function resetFilter() {
     query = "";
     filterTextBox.value = query;
-    window.location.hash = encodeURIComponent(query);
+    if (location.hash) window.location.hash = "";
+    filterItems(items, query);
 }
 
 /* filter if hash changes */ 
@@ -224,8 +225,7 @@ sortOptions.forEach((button) => {
     // get the sort field
     var field = button.dataset.filter;
     var display_name = button.textContent;
-    // get current filter
-    var query = filterTextBox.value;
+    // Preserve the applied filter instead of accidentally applying unsubmitted input.
     // switch active sort option
     sortOptions.forEach((option) => { option.classList.remove("active"); } );
     button.classList.add("active");
