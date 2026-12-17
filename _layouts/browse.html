@@ -10,12 +10,12 @@ custom-foot: js/browse-js.html
     <div class="col-md-8 text-center">
         <form role="search" id="browseFilter" onsubmit="submitFilter(); return false;">
             <div class="input-group input-group-lg">
-                <input type="text" class="form-control" id="filterTextBox" placeholder="輸入關鍵字…" aria-label="Search"> 
+                <input type="text" class="form-control" id="filterTextBox" placeholder="例如：衣服、不鏽鋼" aria-label="搜尋圖鑑"> 
                 <button class="btn btn-success" type="submit" title="篩選" id="filterButton" >搜尋</button>
-                <button class="btn btn-outline-secondary filter" onclick="resetFilter(); return false;" data-filter="">清除</button>
+                <button class="btn btn-outline-secondary filter" type="button" onclick="resetFilter(); return false;" data-filter="">清除</button>
             </div>
         </form>
-        <div class="h2" id="numberOf"></div>
+        <div class="h2" id="numberOf" role="status"></div>
     </div>
     <div class="col-md-2">
         <div class="dropdown">
@@ -35,7 +35,7 @@ custom-foot: js/browse-js.html
 </div>
 
 <div id="loadingIcon" class="text-center">
-    <div class="spinner-border text-dark" role="status"><span class="visually-hidden">Loading...</span></div>
+    <div class="spinner-border text-dark" role="status"><span class="visually-hidden">正在讀取圖鑑…</span></div>
 </div>
 
 <div class="row" id="browseItems"></div>
