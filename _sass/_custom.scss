@@ -2,3 +2,14 @@
     Put your custom SCSS here! 
     This allows you to override any CollectionBuilder or Bootstrap CSS without modifying the base theme files directly.
 */
+
+/* Homepage archive: never crop the technical drawings. */
+.archive-intro { padding: clamp(1.25rem, 4vw, 3.5rem); color: #14382e; background: #eff4ed; border: 1px solid #d6e3d7; border-radius: .75rem; }
+.archive-intro .btn, .archive-set .btn, .navbar-toggler { min-height: 44px; }
+.archive-card { display:flex; flex-direction:column; height:100%; text-decoration:none; color:inherit; overflow:hidden; transition:border-color .15s ease; }
+.archive-card:hover, .archive-card:focus-visible { border-color:#254c3d; color:#254c3d; }
+.archive-card img { width:100%; aspect-ratio:4/3; object-fit:contain; background:#f4f5f3; }
+.archive-photo { min-width:0; }
+.navbar .nav-link { display:flex; align-items:center; min-height:44px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #22644b; outline-offset:3px; }
+.navbar a:focus-visible, .navbar button:focus-visible { outline-color:#a7d3ae; }
