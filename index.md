@@ -17,7 +17,8 @@ title: 首頁
             <canvas role="img" aria-label="市場構築 Lab 等角動畫" hidden></canvas>
         </div>
         <figcaption class="lab-caption">
-            <span data-lab-caption>肉圓意麵攤圖鑑｜邱之杉，AI 輔助繪製。</span>
+            <span class="lab-caption-static">肉圓意麵攤圖鑑｜邱之杉，AI 輔助繪製。</span>
+            <span class="lab-caption-live">市場構築 Lab 模型｜抽象生成，並非現地測繪。</span>
             <button class="btn btn-sm btn-outline-dark" type="button" hidden>播放動畫</button>
         </figcaption>
     </figure>
