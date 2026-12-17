@@ -45,7 +45,7 @@ function makeCard(obj) {
     var card = '<div class="item col-lg-4 col-md-6 col-sm-12 mb-2"><div class="card">';
     // top image for photos
     if(imgSrc) {
-        card += '<a href="' + itemHref + '"> <img class="card-img-top lazyload" data-src="' + imgSrc + '" alt="Image of ' + obj.title + '"></a>';
+        card += '<a href="' + itemHref + '"> <img class="card-img-top lazyload" data-src="' + imgSrc + '" alt=""></a>';
     }
     // title
     card += '<div class="card-body text-center"> <h3 class="card-title h4"><a href="' + itemHref + '" class="text-dark">' + obj.title + '</a></h3>';
@@ -92,7 +92,7 @@ function makeCard(obj) {
         card += '"></span></a></small></p>';
     }
     // view button
-    card += '<hr><a href="' + itemHref + '" class="btn btn-sm btn-light" title="link to ' + obj.title + '">查看完整資料</a>';
+    card += '<hr><a href="' + itemHref + '" class="btn btn-sm btn-light" >查看完整資料</a>';
     // close divs
     card += '</div></div></div>';
     // send back big string
@@ -101,13 +101,14 @@ function makeCard(obj) {
 
 /* filter items function */
 function filterItems(arr,q) {
+    q = q.trim().normalize("NFKC");
     // show loading icon
     loadingIcon.classList.remove("d-none");
     // dont filter if no q 
     if (q=="") { 
         var filteredItems = arr; 
     } else {
-        q = q.trim().toUpperCase(); 
+        var terms = q.toUpperCase().split(/\s+/); 
         // js indexOf filter
         var filteredItems = [];
         for (var i = 0, len = arr.length; i < len; i++) {
@@ -115,7 +116,8 @@ function filterItems(arr,q) {
             for (var k in arr[i]) { 
                 if (k != "img") { val += arr[i][k] + " "; }
             }
-            if(val.toUpperCase().indexOf(q) != -1){
+            var haystack = val.normalize("NFKC").toUpperCase();
+            if(terms.every(term => haystack.includes(term))){
                 filteredItems.push(arr[i]);
             }
         }
@@ -128,12 +130,9 @@ function filterItems(arr,q) {
     for (var i = 0, len = filteredItems.length; i < len; i++) {
         cards += makeCard(filteredItems[i]);
     }
-    browseItemsDiv.innerHTML = cards;
+    browseItemsDiv.innerHTML = cards || '<p class="col-12 text-center">沒有符合的圖鑑，請換個關鍵詞或清除搜尋。</p>';
 
     // finish
-    if (q != "") {
-        filterTextBox.focus();
-    }
     loadingIcon.classList.add("d-none");
 };
 
@@ -161,9 +160,12 @@ var filterButton = document.querySelector("#filterButton");
 var browseItemsDiv = document.querySelector("#browseItems");
 
 /* filter if hash in initial URL */
+function readFilterHash(){
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (_) { return ""; }
+}
 var query = "";
 if(window.location.hash) {
-    var hashValue = decodeURIComponent(location.hash.substr(1));
+    var hashValue = readFilterHash();
     if (hashValue != 'maincontent') { 
         query = hashValue;
     } else {
@@ -178,8 +180,9 @@ if(window.location.hash) {
 
 /* filter form */
 function submitFilter() {
-    query = filterTextBox.value;
-    window.location.hash = encodeURIComponent(query);
+    query = filterTextBox.value.trim();
+    if (query === readFilterHash()) filterItems(items, query);
+    else window.location.hash = encodeURIComponent(query);
 }
 /* reset filters */ 
 function resetFilter() {
@@ -191,7 +194,7 @@ function resetFilter() {
 /* filter if hash changes */ 
 window.addEventListener("hashchange", function() {
     // read hash
-    var hashValue = decodeURIComponent(location.hash.substr(1));
+    var hashValue = readFilterHash();
     if (hashValue != 'maincontent') { 
         query = hashValue;
         filterTextBox.value = query;
