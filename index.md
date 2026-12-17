@@ -3,13 +3,26 @@ layout: page
 title: 首頁
 ---
 
-<section class="archive-intro mb-4" aria-labelledby="archive-intro-heading">
-    <p class="small text-uppercase mb-2">新北市・三重與蘆洲</p>
-    <h2 class="display-6" id="archive-intro-heading">從攤位看市場怎麼搭起來</h2>
-    <p class="mb-3">{{ site.description | escape }}</p>
-    <a class="btn btn-dark me-2 my-1" href="{{ '/browse.html' | relative_url }}">瀏覽全部圖鑑</a>
-    <a class="btn btn-outline-dark my-1" href="{{ '/about.html' | relative_url }}">認識這項研究</a>
+<section class="archive-intro lab-intro mb-4" aria-labelledby="archive-intro-heading">
+    <div class="lab-intro-copy">
+        <p class="small text-uppercase mb-2">新北市・三重與蘆洲</p>
+        <h2 class="display-6" id="archive-intro-heading">從攤位看市場怎麼搭起來</h2>
+        <p class="mb-3">{{ site.description | escape }}</p>
+        <a class="btn btn-dark me-2 my-1" href="{{ '/browse.html' | relative_url }}">瀏覽全部圖鑑</a>
+        <a class="btn btn-outline-dark my-1" href="{{ '/about.html' | relative_url }}">認識這項研究</a>
+    </div>
+    <figure class="lab-figure" data-lab-cover>
+        <div class="lab-stage">
+            <img src="{{ '/objects/atlas-001.jpg' | relative_url }}" alt="肉圓意麵攤構築圖鑑" decoding="async">
+            <canvas role="img" aria-label="市場構築 Lab 等角動畫" hidden></canvas>
+        </div>
+        <figcaption class="lab-caption">
+            <span data-lab-caption>肉圓意麵攤圖鑑｜邱之杉，AI 輔助繪製。</span>
+            <button class="btn btn-sm btn-outline-dark" type="button" hidden>播放動畫</button>
+        </figcaption>
+    </figure>
 </section>
+<script defer src="{{ '/assets/js/lab-cover.js' | relative_url }}"></script>
 
 <section class="archive-set" aria-labelledby="featured-title">
     <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
