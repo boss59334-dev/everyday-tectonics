@@ -7,7 +7,7 @@ if (!stage || !('ResizeObserver' in window) || !('IntersectionObserver' in windo
 const canvas = stage.querySelector('canvas');
 const toggle = stage.querySelector('button');
 const stageImage = stage.querySelector('.lab-stage');
-const caption = stage.querySelector('[data-lab-caption]');
+const fallback = stageImage.querySelector('img');
 const ctx = canvas.getContext('2d', {alpha:false});
 if (!ctx) return;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,9 +49,12 @@ function render() {
   for (let i=1;i<4;i++)ctx.lineTo(pts[i][0],pts[i][1]);
   ctx.closePath();ctx.fillStyle=color;ctx.fill();
  }
- canvas.hidden=false;
- painted=true;
- caption.textContent='市場構築 Lab 動態模型，抽象生成，並非現地測繪。';
+ if (!painted) {
+  canvas.hidden=false;
+  fallback.setAttribute('aria-hidden','true');
+  stage.dataset.labPainted='true';
+  painted=true;
+ }
 }
 function stop() { if(frame) cancelAnimationFrame(frame); frame=0; last=0; }
 function start() { if (!frame && active && visible && !document.hidden) frame=requestAnimationFrame(tick); }
@@ -73,7 +76,7 @@ toggle.addEventListener('click',()=>setActive(!active));
 reduce.addEventListener('change',e=>{if(e.matches)setActive(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 new ResizeObserver(()=>{if(painted && visible)render()}).observe(stageImage);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){if(painted)render();start();}else stop();}).observe(stageImage);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){render();start();}else stop();}).observe(stageImage);
 setActive(active);
 toggle.hidden=false;
 })();
