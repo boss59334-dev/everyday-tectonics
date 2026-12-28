@@ -111,7 +111,7 @@ body.walk #card{bottom:calc(var(--barH,140px) + 170px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 html.embed .brand{visibility:hidden}
 html.bg header,html.bg #intro,html.bg #wash,html.bg aside,html.bg #bar,html.bg #card,html.bg #minimap,html.bg #zoomButtons,html.bg #touch{display:none!important}
-html.bg canvas#world{cursor:default;pointer-events:none}
+html.bg canvas#world{cursor:default;pointer-events:none;width:100%;height:100%;inset:0} html.bg,html.bg body{height:100%;overflow:hidden}
 
 </style>
 </head>
@@ -837,7 +837,7 @@ function invert(o, m) {
 
 class LabRenderer {
   constructor(canvas) {
-    const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: false });
+    const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: document.documentElement.classList.contains('bg') });
     if (!gl) throw new Error('需要 WebGL2');
     this.canvas = canvas;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
@@ -975,6 +975,8 @@ G.LabRenderer = LabRenderer;
 'use strict';
 const Wd = window.World, $ = id => document.getElementById(id), K = Wd.K;
 const canvas = $('world');
+const HOME_BG = document.documentElement.classList.contains('bg');
+let homeActive=true, homeContextLost=false;
 let R;
 try { R = new window.LabRenderer(canvas); }
 catch (e) { fallbackDemo(); return; }
@@ -983,15 +985,19 @@ function fallbackDemo(){
   document.querySelectorAll('header,#intro,#wash,#bar,#touch,#minimap,#zoomButtons,#panel,#card').forEach(e=>e.style.display='none');
   const c=document.createElement('canvas'); c.setAttribute('aria-label','虛構資料等角構築示範'); c.style.cssText='position:fixed;inset:0;width:100%;height:100%;background:#e5dfd0;'; canvas.replaceWith(c);
   const ctx=c.getContext('2d'); if(!ctx){return;}
-  let mode='market',moving=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0;
+  let mode='market',moving=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0, last=0, painted=false, dirty=true;
+  if(bg)window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.type==='ET_SCENE_ACTIVE'&&typeof e.data.active==='boolean'){moving=e.data.active;dirty=true;}});
+  window.addEventListener('resize',()=>{dirty=true});
   const ctl=document.createElement('div'); ctl.style.cssText='position:fixed;left:12px;right:12px;top:12px;background:#24382ff2;color:#f5f2eb;padding:10px 12px;z-index:5;border-radius:4px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap';
   ctl.innerHTML='<span>虛構資料 · 輕量等角動畫</span><button id="fMarket">市場</button><button id="fStreet">街道</button><button id="fPause">暫停</button>';
   if(!bg){document.body.append(ctl);ctl.querySelector('#fMarket').onclick=()=>{mode='market';draw()};ctl.querySelector('#fStreet').onclick=()=>{mode='street';draw()};ctl.querySelector('#fPause').onclick=e=>{moving=!moving;e.target.textContent=moving?'暫停':'繼續';};}
   const palette=['#d7ac61','#8ba785','#aa746d','#b7c5ca','#d0c5ab','#7b9696'];
   const poly=(points,color)=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#33423766';ctx.lineWidth=.65;ctx.stroke()};
   function draw(){
-    const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
-    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const w=c.clientWidth,h=c.clientHeight,dpr=bg?1:Math.min(devicePixelRatio||1,2);
+    if(w<2||h<2)return false;
+    const dw=Math.round(w*dpr),dh=Math.round(h*dpr);
+    if(c.width!==dw)c.width=dw;if(c.height!==dh)c.height=dh;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#e9e3d6';ctx.fillRect(0,0,w,h);
     const s=Math.max(10,Math.min(w/23,h/15)), off=Math.sin(t)*1.8;
     const P=(x,z,y=0)=>[w*.5+(x-z+off)*s,h*.52+(x+z-13)*s*.48-y*s];
@@ -1002,9 +1008,9 @@ function fallbackDemo(){
       else{if(k>13)continue;let y=2.6+(k%4)*.9;box(x,z,0,1.8,1.6,y,palette[k%6]);for(let i=1;i<y;i+=.85)for(let j=0;j<2;j++)box(x+.2+j*.8,z-.12,i,.56,.14,.37,'#698d93');box(x-.13,z-.45,.9,1.9,.46,.06,palette[(k+2)%6]);}
     }
     ctx.fillStyle='#384e40';for(let j=0;j<19;j++){let x=((j*2.13+t*.9)%14),z=2.9+Math.floor(j/7)*4.7;const p=P(x,z);ctx.fillRect(p[0]-2,p[1]-6,4,6);ctx.beginPath();ctx.arc(p[0],p[1]-8,2.2,0,Math.PI*2);ctx.fill();}
+    return true;
   }
-  function tick(){if(moving)t+=.012;draw();requestAnimationFrame(tick)} tick();
-  window.parent.postMessage({type:'ET_PREVIEW_READY'},'*');
+  function tick(now){const elapsed=last?now-last:0;if(dirty||!painted||(moving&&elapsed>32)){last=now;if(moving)t+=Math.min(.05,elapsed/1000)*.55;if(draw()){dirty=false;if(!painted){painted=true;window.parent.postMessage({type:'ET_PREVIEW_READY'},'*')}}}requestAnimationFrame(tick)} requestAnimationFrame(tick);
 }
 
 
@@ -1013,7 +1019,7 @@ const S = {
   world: 'market', view: 'iso', az: 40 * DEG, el: 42 * DEG, target: [4, 0, 2], zoom: 1,
   walker: { x: 6, z: -K.A / 2, yaw: -Math.PI / 2, pitch: -0.05 }, fov: 62,
   keys: {}, move: [0, 0], look: [0, 0], vel: [0, 0], lens: -1, started: false, tour: false,
-  quality: document.documentElement.classList.contains('bg') ? 1 : 1.5, crowd: 1, sel: null, frameMs: 16
+  quality: HOME_BG ? (innerWidth < 760 ? .75 : 1) : 1.5, crowd: 1, sel: null, frameMs: 16
 };
 const zmin = () => S.world === 'market' ? 0.6 : 0.4;
 const inFrame = (() => { try { return window.self !== window.top && window.top.location.host !== location.host; } catch (e) { return true; } })();
@@ -1285,14 +1291,31 @@ $('trace').onclick = () => {
 
 /* ---------------- loop ---------------- */
 function barH() { document.documentElement.style.setProperty('--barH', ($('bar').offsetHeight || 140) + 'px'); }
-function resize() { canvas.width = Math.round(innerWidth * S.quality); canvas.height = Math.round(innerHeight * S.quality); barH(); }
-addEventListener('resize', resize);
-let last = performance.now(), statT = 0, previewStarted = false;
+let resizePending=true,resizeAt=0;
+function resize(){resizePending=true;resizeAt=performance.now();barH()}
+function applyCanvasSize(){
+ const cw=canvas.clientWidth,ch=canvas.clientHeight;
+ if(cw<2||ch<2)return false;
+ const w=Math.max(2,Math.round(cw*S.quality)),h=Math.max(2,Math.round(ch*S.quality));
+ if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
+ resizePending=false;return true
+}
+if(HOME_BG){
+ window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.type==='ET_SCENE_ACTIVE'&&typeof e.data.active==='boolean'){homeActive=e.data.active}});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!homeContextLost){homeContextLost=true;fallbackDemo()}},{once:true})
+}
+addEventListener('resize',resize);
+let last = performance.now(), statT = 0, previewStarted = false,sceneTime=0;
 function tick(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; S.frameMs += ((dt * 1000) - S.frameMs) * 0.05;
-  stepMotion(dt);
-  updateChunks(S.view === 'walk' ? 7 : 9);
-  stepCrowd(dt, now / 1000);
+ if(homeContextLost)return;
+ const dt = Math.min(0.05, (now - last) / 1000); last = now; S.frameMs += ((dt * 1000) - S.frameMs) * 0.05;
+ if(canvas.clientWidth<2||canvas.clientHeight<2){requestAnimationFrame(tick);return}
+ const applySize=resizePending&&(!previewStarted||!HOME_BG||now-resizeAt>180);
+ if(HOME_BG&&!homeActive&&previewStarted&&!applySize){requestAnimationFrame(tick);return}
+ if(applySize&&!applyCanvasSize()){requestAnimationFrame(tick);return}
+ if(!HOME_BG||homeActive){stepMotion(dt);sceneTime+=dt;}
+ updateChunks(S.view === 'walk' ? 7 : 9);
+ stepCrowd(HOME_BG&&!homeActive?0:dt, HOME_BG?sceneTime:now/1000);
   placeCamera(canvas.width, canvas.height);
   R.render([...chunks.values()].map(c => c.gpu), canvas.width, canvas.height); if (!previewStarted && chunks.size) { previewStarted = true; window.parent.postMessage({type: "ET_PREVIEW_READY"}, "*"); }
   if (now - statT > 250) {
@@ -1302,7 +1325,7 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
-resize();
+resize();applyCanvasSize();
 setView('iso', 42 * DEG);
 const h0 = location.hash.slice(1);
 setWorld(h0 === 'street' ? 'street' : 'market', false);
