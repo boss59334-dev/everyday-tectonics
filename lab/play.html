@@ -274,7 +274,7 @@ function crate(f, u, v, y, col, fill, rr, w = 0.5, d = 0.4, h = 0.3, tag = MT.st
   const dk = col.map(c => c * 0.55);
   for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) {
     const a = u + 0.05 + i * (w - 0.1) / 4 + 0.015, b = a + (w - 0.1) / 4 - 0.03, z0 = y + 0.05 + k * (h - 0.1) / 2 + 0.015, z1 = z0 + (h - 0.1) / 2 - 0.03;
-    f.quad([a, v - 0.004, z0], [b, v - 0.004, z0], [b, v - 0.004, z1], [a, v - 0.004, z1], dk, tag);
+    f.quad([a, v - 0.012, z0], [b, v - 0.012, z0], [b, v - 0.012, z1], [a, v - 0.012, z1], dk, tag);
   }
   if (fill) pile(f, u + 0.04, v + 0.04, u + w - 0.04, v + d - 0.04, y + h - 0.06, fill.r, fill.c, rr, 1, fill.k || 'b');
 }
@@ -282,19 +282,19 @@ function styro(f, u, v, y, w = 0.6, d = 0.4, h = 0.28, fill, rr, tag = MT.sto) {
   f.box(u, v, y, u + w, v + d, y + h, K.styro, tag);
   if (fill) pile(f, u + 0.04, v + 0.04, u + w - 0.04, v + d - 0.04, y + h - 0.04, fill.r, fill.c, rr, 1, fill.k || 'b');
 }
-function cardbox(f, u, v, y, w, d, h, rr, tag = MT.sto) { f.box(u, v, y, u + w, v + d, y + h, jit(K.card, rr, 0.03), tag); f.quad([u, v + d / 2 - 0.025, y + h + 0.003], [u + w, v + d / 2 - 0.025, y + h + 0.003], [u + w, v + d / 2 + 0.025, y + h + 0.003], [u, v + d / 2 + 0.025, y + h + 0.003], C(0xd6be8c), tag); }
+function cardbox(f, u, v, y, w, d, h, rr, tag = MT.sto) { f.box(u, v, y, u + w, v + d, y + h, jit(K.card, rr, 0.03), tag); f.quad([u, v + d / 2 - 0.025, y + h + 0.012], [u + w, v + d / 2 - 0.025, y + h + 0.012], [u + w, v + d / 2 + 0.025, y + h + 0.012], [u, v + d / 2 + 0.025, y + h + 0.012], C(0xd6be8c), tag); }
 function scale(f, u, v, y) { f.box(u, v, y, u + 0.3, v + 0.32, y + 0.09, C(0xe4e4e0), MT.sign); f.box(u + 0.02, v + 0.06, y + 0.09, u + 0.28, v + 0.3, y + 0.11, K.steel, MT.sign); }
 function bulb(f, u, v, y) { f.ln([u, v, FRAME], [u, v, y + 0.06], MT.hang | MT.util); f.glow(u - 0.045, v - 0.045, y - 0.05, u + 0.045, v + 0.045, y + 0.06, K.bulb); }
 function board(f, u, v, y, w, h, bg, rr) {
   f.quad([u, v, y], [u + w, v, y], [u + w, v + 0.05, y + h], [u, v + 0.05, y + h], bg, MT.sign, 1);
-  for (let i = 0; i < 3; i++) { const a = u + 0.05 + i * (w - 0.1) / 3, b = a + (w - 0.1) / 3 * 0.7; f.quad([a, v - 0.003, y + h * 0.3], [b, v - 0.003, y + h * 0.3], [b, v + 0.03, y + h * 0.75], [a, v + 0.03, y + h * 0.75], C(0x1e1e3c), MT.sign); }
+  for (let i = 0; i < 3; i++) { const a = u + 0.05 + i * (w - 0.1) / 3, b = a + (w - 0.1) / 3 * 0.7; f.quad([a, v - 0.012, y + h * 0.3], [b, v - 0.012, y + h * 0.3], [b, v + 0.022, y + h * 0.75], [a, v + 0.022, y + h * 0.75], C(0x1e1e3c), MT.sign); }
 }
 function figure(f, u, v, rr, face) {
   const sh = pick(rr, SHIRTS), pa = pick(rr, [0x2e3450, 0x1e1e22, 0x6e7076, 0x46505e].map(C));
-  f.box(u - 0.15, v - 0.08, 0, u - 0.02, v + 0.06, 0.78, pa, 0, 1); f.box(u + 0.02, v - 0.08, 0, u + 0.15, v + 0.06, 0.78, pa, 0, 1);
-  f.box(u - 0.2, v - 0.12, 0.74, u + 0.2, v + 0.12, 1.34, sh, 0, 1);
+  f.box(u - 0.15, v - 0.08, 0, u - 0.02, v + 0.06, 0.78, pa, 0, 0); f.box(u + 0.02, v - 0.08, 0, u + 0.15, v + 0.06, 0.78, pa, 0, 0);
+  f.box(u - 0.2, v - 0.12, 0.74, u + 0.2, v + 0.12, 1.34, sh, 0, 0);
   f.box(u - 0.17, v - 0.13, 0.62, u + 0.17, v + 0.13 * face, 1.0, pick(rr, [0x963028, 0x283c78, 0x3c3c3c, 0x2e6e50].map(C)), 0, 0);
-  f.box(u - 0.09, v - 0.09, 1.36, u + 0.09, v + 0.09, 1.6, K.skin, 0, 1); f.box(u - 0.1, v - 0.07, 1.52, u + 0.1, v + 0.1, 1.64, C(0x2a2624), 0, 0);
+  f.box(u - 0.09, v - 0.09, 1.36, u + 0.09, v + 0.09, 1.6, K.skin, 0, 0); f.box(u - 0.1, v - 0.07, 1.52, u + 0.1, v + 0.1, 1.64, C(0x2a2624), 0, 0);
 }
 function frame(f, W) {
   const fy = 0.12, by = D - 0.35;
@@ -313,12 +313,12 @@ function drain(f, W, rr) {
 function demoStall(f,W,r,kind) {
   const c = {pork:K.red,offal:K.steel,veg:K.green,fish:K.styro,chicken:K.steel,fruit:K.orange,frozen:K.fridge,pickle:K.barrel,grocery:K.woodD,tarp:K.tarp,bun:K.card}[kind] || K.steel;
   let h = 0.83 + r()*0.18, depth=1.15+r()*0.25, left=0.18, right=W-0.18;
-  for(const x of [0.1,W-0.1]) for(const y of [0.28,2.2]) f.box(x-0.04,y-0.04,0,x+0.04,y+0.04,2.35,C(0x656b66),MT.sup);
+  for(const x of [0.1,W-0.1]) for(const y of [0.28,2.2]) f.box(x-0.04,y-0.04,0,x+0.04,y+0.04,2.35,C(0x656b66),MT.sup,0);
   f.ln([0.1,0.28,2.35],[W-0.1,0.28,2.35],MT.hang);
   f.ln([0.1,2.2,2.35],[W-0.1,2.2,2.35],MT.hang);
-  for(const x of [left+0.1,right-0.1]) for(const y of [0.4,depth]) f.box(x-0.045,y-0.045,0,x+0.045,y+0.045,h,c,MT.sup);
+  for(const x of [left+0.1,right-0.1]) for(const y of [0.4,depth]) f.box(x-0.045,y-0.045,0,x+0.045,y+0.045,h,c,MT.sup,0);
   f.box(left,0.32,h,right,depth,h+0.05,c,MT.sup);
-  if(kind==='tarp') f.box(left,0.32,0.1,right,depth,h+0.01,c,MT.sup);
+  if(kind==='tarp') f.box(left+0.015,0.335,0.1,right-0.015,depth-0.015,h-0.005,c,MT.sup);
   const colors = kind==='fruit'?FRUIT:kind==='veg'||kind==='tarp'?VEG:kind==='pork'||kind==='offal'||kind==='chicken'?[K.meat,K.meatD]:[C(0xd5c7a9),C(0x9caa89),C(0xe0b789)];
   if(kind==='fish'||kind==='frozen') {
     for(let x=left+0.06; x<right-0.45; x+=0.55) styro(f,x,0.38,h+0.05,0.48,0.55,0.17,{r:0.05,c:[C(0xa4b5b8),C(0xced0c8)]},r);
@@ -333,8 +333,9 @@ function demoStall(f,W,r,kind) {
       f.blob(x,0.28,1.99,0.09,0.14,0.06,pick(r,colors),MT.hang);
     }
   }
-  for(let x=left;x<right-0.45;x+=0.52) crate(f,x,1.67,0,pick(r,[K.crateR,K.green,K.yellow]),null,r);
-  if(kind==='frozen'||kind==='fish'||kind==='chicken') f.box(right-0.7,1.55,0,right,2.15,1.8,K.fridge,MT.util);
+  const hasFridge = kind==='frozen'||kind==='fish'||kind==='chicken';
+  for(let x=left;x<(hasFridge?right-0.75:right-0.45);x+=0.52) crate(f,x,1.67,0,pick(r,[K.crateR,K.green,K.yellow]),null,r);
+  if(hasFridge) f.box(right-0.7,1.55,0,right,2.15,1.8,K.fridge,MT.util);
   else { for(let x=left;x<right-0.5;x+=0.58) cardbox(f,x,1.85,0.34,0.43,0.38,0.3+r()*0.2,r); }
   if(kind==='tarp'||r()<0.35) f.quad([left,0.1,2.35],[right,0.1,2.35],[right,1.4,2.5],[left,1.4,2.5],pick(r,SHEET),MT.hang,1);
   for(let x=left+0.45;x<right-0.05;x+=0.9) f.glow(x-0.045,0.62,2.17,x+0.045,0.72,2.25,K.bulb);
@@ -350,10 +351,10 @@ const SPLITS = [[3, 3.2, 2.8, 3.4, 2.6, 3.6, 3], [3.2, 2.8, 3, 3, 3.4, 2.6, 3.6]
 function buildMarket(i, k, walk) {
   const b = new B(), r = rng(hash(SEED, 11, i, k)), x0 = i * CH, zA = k * P - A;
   b.box(x0, -0.05, zA, x0 + CH, 0, zA + P, K.floor, 0, 0);
-  for (let n = 0; n < 4; n++) { const cx = x0 + r() * CH, cz = zA + A / 2 + (r() - 0.5) * 1.4, rr = 0.3 + r() * 0.7; const pts = []; for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2; pts.push([cx + rr * Math.cos(a) * (0.8 + r() * 0.4), 0.002, cz + rr * 0.5 * Math.sin(a)]); } for (let j = 1; j < 7; j++) b.tri(pts[0], pts[j], pts[j + 1], K.wet, 0); }
+  for (let n = 0; n < 4; n++) { const cx = x0 + r() * CH, cz = zA + A / 2 + (r() - 0.5) * 1.4, rr = 0.3 + r() * 0.7, py = 0.008 + n * 0.002; const pts = []; for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2; pts.push([cx + rr * Math.cos(a) * (0.8 + r() * 0.4), py, cz + rr * 0.5 * Math.sin(a)]); } for (let j = 1; j < 7; j++) b.tri(pts[0], pts[j], pts[j + 1], K.wet, 0); }
   for (const [g0, g1] of [[k * P - 0.3, k * P - 0.02], [k * P + 2 * D + 0.02, k * P + 2 * D + 0.3]]) {
-    b.box(x0 + CROSS, -0.01, g0, x0 + CH, 0.003, g1, K.gutter, MT.util, 0);
-    for (let x = x0 + CROSS; x < x0 + CH; x += 0.14) b.ln([x, 0.006, g0 + 0.02], [x, 0.006, g1 - 0.02], MT.util);
+    b.box(x0 + CROSS, -0.01, g0, x0 + CH, 0.018, g1, K.gutter, MT.util, 0);
+    for (let x = x0 + CROSS; x < x0 + CH; x += 0.28) b.ln([x, 0.026, g0 + 0.02], [x, 0.026, g1 - 0.02], MT.util);
   }
   for (let row = 0; row < 2; row++) {
     const zf = row ? k * P + 2 * D : k * P, s = row ? -1 : 1, split = SPLITS[Math.floor(r() * SPLITS.length)];
@@ -837,7 +838,8 @@ function invert(o, m) {
 
 class LabRenderer {
   constructor(canvas) {
-    const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: document.documentElement.classList.contains('bg') });
+    this.isBg = document.documentElement.classList.contains('bg');
+    const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: false });
     if (!gl) throw new Error('需要 WebGL2');
     this.canvas = canvas;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
@@ -898,11 +900,11 @@ class LabRenderer {
   }
   // camera
   setOrtho(target, az, el, halfH, aspect) {
-    const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), D = 400;
+    const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), D = this.isBg ? 80 : 160, far = this.isBg ? 144 : 304;
     this.dir = [sa * ce, -se, ca * ce];
     this.eye = [target[0] - this.dir[0] * D, target[1] - this.dir[1] * D, target[2] - this.dir[2] * D];
     const up = el > 1.5 ? [sa, 0, ca] : [0, 1, 0];
-    lookAt(this.V, this.eye, target, up); ortho(this.Pm, -halfH * aspect, halfH * aspect, -halfH, halfH, 1, 1200);
+    lookAt(this.V, this.eye, target, up); ortho(this.Pm, -halfH * aspect, halfH * aspect, -halfH, halfH, 16, far);
     mul(this.VP, this.Pm, this.V); invert(this.iVP, this.VP); this.isOrtho = true;
   }
   setPersp(eye, yaw, pitch, fov, aspect) {
@@ -927,7 +929,7 @@ class LabRenderer {
   render(chunks, W, H) {
     const gl = this.gl; gl.viewport(0, 0, W, H);
     gl.clearColor(this.paper[0], this.paper[1], this.paper[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4);
     this.common(this.face); gl.uniform1f(this.face.u.uFade, 0.66);
     for (const c of chunks) { gl.bindVertexArray(c.f.vao); gl.drawArrays(gl.TRIANGLES, 0, c.f.n); }
     this.common(this.inst); gl.uniform1f(this.inst.u.uFade, 0.66);
@@ -937,9 +939,10 @@ class LabRenderer {
     }
     gl.disable(gl.POLYGON_OFFSET_FILL);
     const P = this.line; this.common(P);
-    gl.uniform4f(P.u.uCol, 0.15, 0.135, 0.125, 1); gl.uniform1f(P.u.uFade, 0.78);
+    if (this.isBg) gl.depthMask(false);
+    gl.uniform4f(P.u.uCol, 0.15, 0.135, 0.125, this.isBg ? 0.52 : 1); gl.uniform1f(P.u.uFade, 0.78);
     for (const c of chunks) { gl.bindVertexArray(c.l.vao); gl.drawArrays(gl.LINES, 0, c.l.n); }
-    gl.uniform4f(P.u.uCol, 0.43, 0.44, 0.46, 0.55); gl.uniform1f(P.u.uFade, 0.5);
+    gl.uniform4f(P.u.uCol, 0.43, 0.44, 0.46, this.isBg ? 0.28 : 0.55); gl.uniform1f(P.u.uFade, 0.5);
     gl.depthMask(false);
     for (const c of chunks) { gl.bindVertexArray(c.l2.vao); gl.drawArrays(gl.LINES, 0, c.l2.n); }
     gl.depthMask(true);
@@ -1015,11 +1018,16 @@ function fallbackDemo(){
 
 
 const DEG = Math.PI / 180, HALF = 13;
+const bgQuality = () => {
+  const dpr = window.devicePixelRatio || 1;
+  if (innerWidth < 760) return dpr >= 2.5 ? dpr * 0.5 : Math.min(dpr, 2);
+  return Math.min(dpr, 1.5);
+};
 const S = {
-  world: 'market', view: 'iso', az: 40 * DEG, el: 42 * DEG, target: [4, 0, 2], zoom: 1,
+  world: 'market', view: 'iso', az: 40 * DEG, el: 42 * DEG, target: [4, 0, 2], zoom: HOME_BG && innerWidth < 760 ? 1.28 : 1,
   walker: { x: 6, z: -K.A / 2, yaw: -Math.PI / 2, pitch: -0.05 }, fov: 62,
   keys: {}, move: [0, 0], look: [0, 0], vel: [0, 0], lens: -1, started: false, tour: false,
-  quality: HOME_BG ? (innerWidth < 760 ? .75 : 1) : 1.5, crowd: 1, sel: null, frameMs: 16
+  quality: HOME_BG ? bgQuality() : 1.5, crowd: 1, sel: null, frameMs: 16
 };
 const zmin = () => S.world === 'market' ? 0.6 : 0.4;
 const inFrame = (() => { try { return window.self !== window.top && window.top.location.host !== location.host; } catch (e) { return true; } })();
@@ -1119,13 +1127,13 @@ function setWorld(w, push = true) {
   if (push && location.hash !== '#' + w) try { history.replaceState(null, '', '#' + w); } catch (e) { }
   renderChips(); updateChunks(80);
 }
-function setView(v, el) {
+function setView(v, el, skipBuild) {
   S.view = v; S.el = el || (v === 'iso' ? (S.el > 1.5 ? S.el : 42 * DEG) : S.el); clearChunks();
   document.body.classList.toggle('walk', v === 'walk');
   document.querySelectorAll('#vseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   $('bIso').classList.toggle('on', v === 'iso' && S.el < 1.5); $('bTop').classList.toggle('on', v === 'iso' && S.el > 1.5); $('bWalk').classList.toggle('on', v === 'walk');
   $('hint').textContent = v === 'iso' ? '拖曳或 WASD 平移・滾輪縮放・Q／E 旋轉・點攤位看示範' : 'WASD 或左搖桿前進・拖曳或右搖桿轉頭・Shift 加速';
-  updateChunks(80);
+  if (!skipBuild) updateChunks(80);
 }
 $('wseg').onclick = e => { const b = e.target.closest('button'); if (b) setWorld(b.dataset.w); };
 $('vseg').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.v, b.dataset.v === 'iso' ? 42 * DEG : 0); };
@@ -1247,7 +1255,7 @@ function stepMotion(dt) {
     S.target[0] += (-ca * S.vel[0] + sa * S.vel[1]) * dt; S.target[2] += (sa * S.vel[0] + ca * S.vel[1]) * dt;
     if (k.q) S.az -= dt * 0.9; if (k.e) S.az += dt * 0.9;
   }
-  if (!S.started) S.target[0] += dt * 0.8;
+  if (!S.started) S.target[0] += dt * (HOME_BG ? 0.45 : 0.8);
 }
 
 /* ---------------- minimap ---------------- */
@@ -1291,17 +1299,19 @@ $('trace').onclick = () => {
 
 /* ---------------- loop ---------------- */
 function barH() { document.documentElement.style.setProperty('--barH', ($('bar').offsetHeight || 140) + 'px'); }
-let resizePending=true,resizeAt=0;
+let resizePending=true,resizeAt=0,needRedraw=true;
 function resize(){resizePending=true;resizeAt=performance.now();barH()}
 function applyCanvasSize(){
  const cw=canvas.clientWidth,ch=canvas.clientHeight;
  if(cw<2||ch<2)return false;
+ if(HOME_BG)S.quality=bgQuality();
  const w=Math.max(2,Math.round(cw*S.quality)),h=Math.max(2,Math.round(ch*S.quality));
  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
- resizePending=false;return true
+ resizePending=false;needRedraw=true;return true
 }
 if(HOME_BG){
- window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.type==='ET_SCENE_ACTIVE'&&typeof e.data.active==='boolean'){homeActive=e.data.active}});
+ window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.type==='ET_SCENE_ACTIVE'&&typeof e.data.active==='boolean'){homeActive=e.data.active;if(!homeActive)needRedraw=true}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)needRedraw=true});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!homeContextLost){homeContextLost=true;fallbackDemo()}},{once:true})
 }
 addEventListener('resize',resize);
@@ -1311,13 +1321,13 @@ function tick(now) {
  const dt = Math.min(0.05, (now - last) / 1000); last = now; S.frameMs += ((dt * 1000) - S.frameMs) * 0.05;
  if(canvas.clientWidth<2||canvas.clientHeight<2){requestAnimationFrame(tick);return}
  const applySize=resizePending&&(!previewStarted||!HOME_BG||now-resizeAt>180);
- if(HOME_BG&&!homeActive&&previewStarted&&!applySize){requestAnimationFrame(tick);return}
+ if(HOME_BG&&!homeActive&&previewStarted&&!applySize&&!needRedraw){requestAnimationFrame(tick);return}
  if(applySize&&!applyCanvasSize()){requestAnimationFrame(tick);return}
  if(!HOME_BG||homeActive){stepMotion(dt);sceneTime+=dt;}
  updateChunks(S.view === 'walk' ? 7 : 9);
  stepCrowd(HOME_BG&&!homeActive?0:dt, HOME_BG?sceneTime:now/1000);
   placeCamera(canvas.width, canvas.height);
-  R.render([...chunks.values()].map(c => c.gpu), canvas.width, canvas.height); if (!previewStarted && chunks.size) { previewStarted = true; window.parent.postMessage({type: "ET_PREVIEW_READY"}, "*"); }
+  R.render([...chunks.values()].map(c => c.gpu), canvas.width, canvas.height); needRedraw=false; if (!previewStarted && chunks.size) { previewStarted = true; window.parent.postMessage({type: "ET_PREVIEW_READY"}, "*"); }
   if (now - statT > 250) {
     statT = now; drawMap();
     let st = 0; for (const [, c] of chunks) st += c.items.length;
@@ -1326,7 +1336,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 resize();applyCanvasSize();
-setView('iso', 42 * DEG);
+setView('iso', 42 * DEG, true);
 const h0 = location.hash.slice(1);
 setWorld(h0 === 'street' ? 'street' : 'market', false);
 requestAnimationFrame(tick);
