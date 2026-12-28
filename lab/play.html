@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>構築實驗室 | 非建築天地</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<title>構築實驗室｜虛構資料示範</title><meta name="robots" content="noindex,nofollow">
+
 <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement;if(q.has("bg"))r.classList.add("bg");try{if(window.self!==window.top&&window.top.location.host===location.host)r.classList.add("embed")}catch(e){}})();</script>
 <style>
 /* v4 keeps the v3 intro (dark wash over the running scene, gold accent) and adds the drawing-paper working UI. */
@@ -118,36 +118,36 @@ html.bg canvas#world{cursor:default;pointer-events:none}
 <body>
 <canvas id="world" aria-label="可平移、縮放、步行的市場與街道構築模型"></canvas>
 <div id="wash"></div>
-<header><span class="brand">三重・蘆洲 常民構築研究室</span><button id="menu" aria-label="設定與來源" aria-expanded="false">⚙</button></header>
+<header><span class="brand">常民構築｜示範實驗室</span><button id="menu" aria-label="設定與示範資料" aria-expanded="false">⚙</button></header>
 
 <section id="intro" class="overlay">
   <div class="intro-inner">
-    <p class="eyebrow">三重・蘆洲 / PROCEDURAL FIELD LAB v4</p>
+    <p class="eyebrow">SYNTHETIC DEMO / 示範模型</p>
     <h1>在攤位之間<br><em>看見構築。</em></h1>
-    <p class="lead">把田野照片整理出的構件規則交給程式，即時長出一片沒有邊界的市場與街道。每次回到同一處，都會得到同一個攤位。</p>
+    <p class="lead">以虛構的構件與參數，即時生成市場及街道場景。相同方案編號會重現同一個示範場景。</p>
     <div class="enter">
-      <button class="primary" data-enter="market">進入力行市場 <span>↗</span></button>
-      <button class="primary ghost" data-enter="street">進入長安街 <span>↗</span></button>
+      <button class="primary" data-enter="market">進入示範市場 <span>↗</span></button>
+      <button class="primary ghost" data-enter="street">進入示範街道 <span>↗</span></button>
     </div>
     <div class="quality"><span>解析度</span><button data-quality="1">低</button><button data-quality="1.5" class="active">中</button><button data-quality="2">高</button></div>
     <p class="controls">拖曳平移 · 滾輪／雙指縮放 · WASD 移動 · Q／E 旋轉<br>I 軸測 · V 步行 · T 俯視 · 數字鍵 1–0 切換構築分類 · Esc 設定</p>
-    <p class="disclaimer">研究原型，不是現場復原。攤位種類、排列與多數尺寸為依田野規則生成的估算；有出處的尺寸與接合假設列在設定面板。</p>
+    <p class="disclaimer">純示範：全部幾何、尺寸、排列與接合均為虛構模型，非實測、非現地復原，也不作為論文證據。</p>
   </div>
 </section>
 
 <aside id="panel" hidden>
-  <h2>生成與來源</h2>
+  <h2>生成與示範設定</h2>
   <p id="streamStatus" class="stream-status"></p>
   <label>方案編號 <input id="seed" type="number" min="1" max="999999" value="1115"></label>
   <button id="generate" class="primary small">換一個方案 ↗</button>
   <label>人流密度 <output id="crowdOut">100%</output><input id="crowd" type="range" min="0" max="150" step="10" value="100"></label>
   <div class="buttonrow"><button id="bIso">軸測</button><button id="bWalk">步行</button><button id="bTop">俯視</button><button id="bTour">自動漫遊</button></div>
-  <div class="buttonrow" id="exportRow"><button id="export">匯出 4K PNG</button><button id="trace">追溯 JSON</button></div>
-  <p id="exportNote" class="note" hidden>在預覽視窗中無法下載檔案；用本機版本（dist/index.html）可匯出 4K PNG 與追溯 JSON。</p>
-  <details open><summary>有出處的尺寸</summary><ul id="srcList"></ul></details>
-  <details><summary>接合假設（待確認）</summary><ul id="jointList"></ul></details>
+  <div class="buttonrow" id="exportRow"><button id="export">匯出 4K PNG</button><button id="trace">示範模型 JSON</button></div>
+  <p id="exportNote" class="note" hidden>在預覽視窗中無法下載檔案；用本機版本（dist/index.html）可匯出 4K PNG 與示範模型 JSON。</p>
+  <details open><summary>示範資料說明</summary><ul id="srcList"></ul></details>
+  <details><summary>構築示意與限制</summary><ul id="jointList"></ul></details>
   <details><summary>限制</summary>
-    <p>攤位種類依權重隨機排列，相鄰不重複，不代表力行市場實際分區；長安街建築、店種與附加構件為規則組合，不是特定門牌。樓高 3.0 m、建築進深 13 m、窗洞、鐵窗外凸深度、頂樓加蓋高度為照片推讀，需要丈量。</p>
+    <p>所有場景為虛構的程序生成結果，沒有對應現實攤位、地址或調查圖面。數字只用於示意比例，不表示實測值。</p>
     <p>步行碰撞只避免穿過攤位帶與建築，不代表通道寬度或結構安全驗證。人物與機車為方塊示意。</p>
     <p>介面概念參考 Noniv 的 <a href="https://github.com/Noniv/abyssal-garden" target="_blank" rel="noopener">Abyssal Garden</a>（MIT）；程式為原創，未複製其程式、圖像或音效。</p>
   </details>
@@ -160,7 +160,7 @@ html.bg canvas#world{cursor:default;pointer-events:none}
 
 <nav id="bar">
   <div class="row">
-    <div class="seg" id="wseg"><button data-w="market" aria-pressed="true">力行市場</button><button data-w="street" aria-pressed="false">長安街</button></div>
+    <div class="seg" id="wseg"><button data-w="market" aria-pressed="true">示範市場</button><button data-w="street" aria-pressed="false">示範街道</button></div>
     <div class="seg" id="vseg"><button data-v="iso" aria-pressed="true">軸測</button><button data-v="walk" aria-pressed="false">步行</button></div>
     <span class="hint" id="hint"></span>
   </div>
@@ -169,10 +169,9 @@ html.bg canvas#world{cursor:default;pointer-events:none}
 </nav>
 <div id="err" hidden></div>
 <script>
-/* 三重・蘆洲 市場構築研究室 v4 — world generator (no DOM, no dependencies).
+/* Synthetic Market and Street Lab — world generator (no DOM, no dependencies).
    Everything is generated from (seed, chunk coordinates) so a chunk is rebuilt identically when you come back.
-   Units: metres. y is up. Market aisles run along x; Chang'an Street runs along x with curbs at z = ±6.1.
-   Dimensions: see README "Evidence and limits". */
+   Model units are illustrative. y is up; no survey dimensions or location mapping. */
 (function (G) {
 'use strict';
 let SEED = 1115;
@@ -254,7 +253,7 @@ const FRUIT = [0xd6a834, 0x2e6834, 0xf08c1e, 0xce282e, 0x60346e, 0xf6a0aa, 0xe23
 const PICK = [0x96963c, 0xd6b850, 0x8c5c32, 0xc84628, 0x6e7832].map(C);
 
 /* =============================================================== MARKET */
-const D = 2.6, A = 2.5, P = 2 * D + A, CH = 24, CROSS = 2.4, FRAME = 2.45, PURL = 4.86;
+const D = 2.6, A = 2.8, P = 2 * D + A, CH = 24, CROSS = 2.4, FRAME = 2.6, PURL = 4.9;
 // tags: 0 支撐承載 1 吊掛垂直 2 收納堆疊 3 水電冷鏈 4 標示交易
 const MT = { sup: 1, hang: 2, sto: 4, util: 8, sign: 16 };
 
@@ -270,7 +269,7 @@ function pile(f, u0, v0, u1, v1, y, r, cols, rr, layers = 1, kind = 'b') {
     }
   }
 }
-function crate(f, u, v, y, col, fill, rr, w = 0.62, d = 0.43, h = 0.32, tag = MT.sto) {
+function crate(f, u, v, y, col, fill, rr, w = 0.5, d = 0.4, h = 0.3, tag = MT.sto) {
   f.box(u, v, y, u + w, v + d, y + h, col, tag);
   const dk = col.map(c => c * 0.55);
   for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) {
@@ -310,133 +309,40 @@ function drain(f, W, rr) {
   f.cyl(W - 0.5, 1.9, 0, 0.3, 0.14, rr() < .5 ? C(0xe23c32) : C(0x3c6ec8), MT.util, 10);
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, b = (i + 1) / 6 * Math.PI * 2; f.ln([W - 0.9 + 0.2 * Math.cos(a), 1.9 + 0.15 * Math.sin(a), 0.03], [W - 0.9 + 0.2 * Math.cos(b), 1.9 + 0.15 * Math.sin(b), 0.03], MT.util); }
 }
-const STALL = {
-  pork(f, W, rr) { // L01 固定式水泥檯 75 cm、紅墊、吊肉橫桿 185 cm
-    frame(f, W); const x0 = 0.15, x1 = W - 0.15;
-    f.box(x0, 0.22, 0, x1, 1.35, 0.75, K.concrete, MT.sup); f.box(x0 + 0.03, 0.24, 0.75, x1 - 0.03, 1.32, 0.765, K.red, MT.sup);
-    for (let u = x0 + 0.1; u < x1 - 0.1; u += 0.14) for (const v of [0.4, 0.62]) f.box(u, v - 0.04, 0.765, u + 0.11, v + 0.05, 0.8, jit(pick(rr, [K.meat, K.meatD]), rr), 0, 0);
-    f.cyl(x1 - 0.45, 1.05, 0.765, 0.95, 0.22, C(0x96683e), MT.sup, 14); scale(f, (x0 + x1) / 2 - 0.15, 1.0, 0.765);
-    f.ln([x0 + 0.05, 0.8, 1.95], [x1 - 0.05, 0.8, 1.95], MT.hang); f.ln([x0 + 0.05, 0.8, 1.95], [x0 + 0.05, 0.8, FRAME], MT.hang); f.ln([x1 - 0.05, 0.8, 1.95], [x1 - 0.05, 0.8, FRAME], MT.hang);
-    for (let u = x0 + 0.12; u < x1 - 0.1; u += 0.13) { if (rr() < 0.15) continue; f.ln([u, 0.8, 1.95], [u, 0.8, 1.83], MT.hang); const l = 0.2 + rr() * 0.12; f.blob(u, 0.8, 1.83 - l, 0.07, l, 0.04, jit(K.meat, rr), MT.hang); }
-    f.glow(W / 2 - 0.5, 0.52, 2.36, W / 2 + 0.5, 0.58, 2.38, K.tube); bulb(f, x0 + 0.3, 0.4, 2.05);
-    styro(f, 0.02, -0.2, 0, 0.6, 0.38, 0.3, { r: 0.06, c: [K.meat, C(0xecbeb0)] }, rr); crate(f, W - 0.68, -0.22, 0, K.orange, null, rr);
-    f.box(0.2, 1.75, 0, W - 0.2, 2.35, 0.85, K.steel, MT.sup); for (let u = 0.3; u < W - 0.7; u += 0.65) styro(f, u, 1.85, 0.85, 0.6, 0.4, 0.22, null, rr);
-    drain(f, W, rr); figure(f, W / 2, 1.55, rr, 1);
-  },
-  offal(f, W, rr) { // L02 不鏽鋼櫃 86 cm、紅色淺盤
-    frame(f, W); const x0 = 0.12, x1 = W - 0.12;
-    f.box(x0, 0.22, 0, x1, 1.4, 0.86, K.steel, MT.sup | MT.sto); f.box(x0 + 0.03, 0.24, 0.86, x1 - 0.03, 1.37, 0.872, K.red, MT.sup);
-    for (let u = x0 + 0.05; u < x1 - 0.1; u += (x1 - x0 - 0.1) / 3) f.ln([u, 0.215, 0.08], [u, 0.215, 0.72], MT.sto);
-    const of = [0xc47068, 0x80383a, 0xe8cab6, 0xd6968c].map(C);
-    for (let u = x0 + 0.06; u < x1 - 0.45; u += 0.46) for (const v of [0.3, 0.68]) { f.box(u, v, 0.872, u + 0.42, v + 0.32, 0.93, K.crateR, MT.sto | MT.sign, 1); pile(f, u + 0.04, v + 0.04, u + 0.38, v + 0.28, 0.9, 0.035, [pick(rr, of)], rr); }
-    scale(f, x0 + 0.1, 1.0, 0.872);
-    for (let i = 0; i < W / 0.25; i++) { const a = 0.1 + i * 0.25, b = Math.min(W - 0.1, a + 0.25); if (a < W - 0.1) f.quad([a, 2.3, 0.9], [b, 2.3, 0.9], [b, 2.32, 2.05], [a, 2.32, 2.05], i % 2 ? C(0xecf0f6) : C(0x466ebe), MT.sto); }
-    for (let k = 0; k < 3; k++) crate(f, W - 0.55, 1.6, k * 0.32, K.yellow, null, rr, 0.43, 0.62);
-    for (let x = 0.5; x < W - 0.3; x += 1.2) bulb(f, x, 0.6, 2.1);
-    drain(f, W, rr); figure(f, W * 0.45, 1.75, rr, 1);
-  },
-  veg(f, W, rr) { // L03 塑膠籃當基座、上鋪木板、紙板價格牌
-    frame(f, W);
-    const fills = [{ r: 0.035, c: [VEG[0]] }, { r: 0.045, c: [VEG[1]] }, { r: 0.03, c: [VEG[2]] }, { r: 0.03, c: [VEG[3]], k: 'k' }, { r: 0.025, c: [VEG[9]] }];
-    for (let u = 0.08; u < W - 0.7; u += 0.64) crate(f, u, 0.03, 0, pick(rr, [K.blue, K.green]), pick(rr, fills), rr);
-    for (let u = 0.08; u < W - 0.6; u += 0.66) for (let k = 0; k < 2; k++) crate(f, u, 0.52, k * 0.32, k ? K.green : K.blue, null, rr, 0.62, 0.43, 0.32, MT.sup | MT.sto);
-    f.box(0.05, 0.5, 0.64, W - 0.05, 1.38, 0.675, jit(K.wood, rr), MT.sup);
-    for (let u = 0.1; u < W - 0.4;) { const w = 0.35 + rr() * 0.25; pile(f, u, 0.55, u + w, 0.98, 0.675, rr() < .5 ? 0.05 : 0.03, [pick(rr, VEG), pick(rr, VEG)], rr, 2); pile(f, u, 1.0, u + w, 1.33, 0.675, 0.04, [pick(rr, VEG)], rr); u += w + 0.04; }
-    scale(f, W * 0.55, 1.02, 0.675);
-    f.box(0.7, 2.15, 1.2, W - 0.1, 2.5, 1.23, K.woodD, MT.sto); f.box(0.7, 2.15, 1.85, W - 0.1, 2.5, 1.88, K.woodD, MT.sto);
-    for (let u = 0.75; u < W - 0.55; u += 0.46) for (const y of [1.23, 1.88]) if (rr() < .85) cardbox(f, u, 2.18, y, 0.42, 0.3, 0.25 + rr() * 0.15, rr);
-    for (let x = 0.3; x < W - 0.2; x += 0.5) { f.ln([x, 0.14, FRAME], [x, 0.14, 2.2], MT.hang); f.blob(x, 0.14, 2.08, 0.09, 0.13, 0.06, pick(rr, [C(0xfaa0be), C(0xf6f6f6), C(0x4678dc)]), MT.hang); }
-    board(f, 0.15, 0.25, 0.95, 0.3, 0.26, C(0xfafaf6), rr); board(f, W - 0.55, 0.3, 0.95, 0.36, 0.3, C(0xcaa878), rr);
-    bulb(f, W * 0.3, 0.35, 2.1); bulb(f, W * 0.75, 0.35, 2.1); figure(f, W * 0.55, 1.75, rr, 1);
-  },
-  fish(f, W, rr) { // L04 斜向冰床
-    frame(f, W); const x0 = 0.1, x1 = W - 0.1, y0 = 0.22, y1 = 1.55;
-    f.box(x0, y0, 0, x1, y1, 0.8, K.steel, MT.sup | MT.util);
-    f.quad([x0, y0, 0.8], [x1, y0, 0.8], [x1, y1, 0.98], [x0, y1, 0.98], K.ice, MT.util, 1);
-    for (let u = x0 + 0.08; u < x1 - 0.1; u += 0.085) { const col = pick(rr, [0xbac2ca, 0x96a0ac, 0x606878, 0xe26454].map(C)); for (let v = y0 + 0.2; v < y1 - 0.4; v += 0.3) f.blob(u, v, 0.83 + (v - y0) / (y1 - y0) * 0.18, 0.035, 0.022, 0.14, jit(col, rr)); }
-    f.box(x0, y1 - 0.06, 0.96, x1, y1, 1.23, K.styro, MT.sto | MT.util);
-    for (let u = 0.2; u < W * 0.55; u += 0.01) { f.box(0.2, 1.85, 0, W * 0.55, 2.4, 0.86, K.steel, MT.sup); break; }
-    for (let i = 0; i < 2; i++) { styro(f, W * 0.6 + i * 0.62, 1.95, 0, 0.6, 0.42, 0.3, null, rr); styro(f, W * 0.6 + i * 0.62, 1.95, 0.3, 0.6, 0.42, 0.3, null, rr); }
-    f.quad([x0 + 0.5, y0 - 0.004, 0.32], [x0 + 0.78, y0 - 0.004, 0.32], [x0 + 0.78, y0 - 0.004, 0.72], [x0 + 0.5, y0 - 0.004, 0.72], K.red, MT.sign);
-    for (let x = 0.5; x < W - 0.3; x += 1.0) bulb(f, x, 0.75, 1.95);
-    drain(f, W, rr); figure(f, W * 0.3, 1.7, rr, 1);
-  },
-  chicken(f, W, rr) { // L05
-    frame(f, W); const x0 = 0.1, x1 = W - 0.1;
-    f.box(x0, 0.22, 0, x1, 1.3, 0.88, K.steel, MT.sup); f.box(x0, 0.22, 0.88, x1, 0.27, 0.95, K.steelD, MT.sup);
-    pile(f, x0 + 0.08, 0.32, x1 - 0.55, 0.95, 0.89, 0.06, [C(0xf2ccb0), C(0xe2b092)], rr, 2);
-    [0xdc3c32, 0xf0c828, 0x3cb478].forEach((c, i) => f.cyl(x1 - 0.45 + (i % 2) * 0.2, 0.45 + i * 0.22, 0.89, 0.97, 0.09, C(c), MT.sto, 10));
-    scale(f, x1 - 0.5, 1.0, 0.89); board(f, x0 + 0.08, 0.3, 0.95, 0.42, 0.3, C(0xfafaf6), rr);
-    f.box(0.2, 1.85, 0, Math.min(1.45, W - 0.2), 2.55, 1.95, K.fridge, MT.util);
-    for (const x of [W * 0.3, W * 0.55]) bulb(f, x, 0.6, 2.0);
-    drain(f, W, rr); figure(f, W * 0.45, 1.55, rr, 1);
-  },
-  fruit(f, W, rr) { // L06 紙箱展示、木作兩層
-    frame(f, W);
-    for (let u = 0.1; u < W - 0.55; u += 0.53) { cardbox(f, u, 0.03, 0, 0.5, 0.42, 0.42, rr, MT.sto | MT.sup); pile(f, u + 0.03, 0.06, u + 0.47, 0.42, 0.4, 0.045, [pick(rr, FRUIT)], rr); }
-    f.box(0.08, 0.5, 0, W - 0.08, 1.3, 0.72, jit(K.wood, rr), MT.sup); f.box(0.08, 1.3, 0, W - 0.08, 1.75, 0.92, jit(K.woodD, rr), MT.sup);
-    for (let u = 0.12; u < W - 0.3;) { const w = 0.35 + rr() * 0.2; const fc = pick(rr, FRUIT); pile(f, u, 0.55, u + w, 1.25, 0.72, fc === FRUIT[1] ? 0.1 : 0.045, [fc], rr, 2); pile(f, u, 1.34, u + w, 1.7, 0.92, 0.045, [pick(rr, FRUIT)], rr); u += w + 0.03; }
-    scale(f, W - 0.5, 1.4, 0.92);
-    f.ln([0.05, 0.3, 2.3], [W - 0.05, 0.3, 2.3], MT.hang);
-    for (let x = 0.2; x < W - 0.2; x += 0.32) { f.quad([x, 0.3, 2.28], [x + 0.22, 0.3, 2.28], [x + 0.22, 0.3, 2.0], [x, 0.3, 2.0], C(0xf6f6f0), MT.sign | MT.hang, 1); f.blob(x + 0.11, 0.297, 2.15, 0.06, 0.06, 0.004, pick(rr, FRUIT), MT.sign); }
-    for (const x of [W * 0.25, W * 0.8]) bulb(f, x, 0.75, 2.1);
-    figure(f, W * 0.6, 1.95, rr, 1);
-  },
-  frozen(f, W, rr) { // L07 不鏽鋼台＋保麗龍箱、直立冰箱
-    frame(f, W); const x0 = 0.1, x1 = W - 0.1;
-    f.box(x0, 0.22, 0.72, x1, 1.45, 0.78, K.steel, MT.sup); f.box(x0, 0.22, 0.12, x1, 1.45, 0.15, K.steelD, MT.sup);
-    for (const u of [x0, x1 - 0.04]) for (const v of [0.22, 1.41]) f.box(u, v, 0, u + 0.04, v + 0.04, 0.72, K.steelD, MT.sup);
-    const pk = [0xdc3232, 0x325ac8, 0xf0d23c, 0x46a05a, 0xf5f5f5, 0xf0782a].map(C);
-    for (let u = x0 + 0.02; u < x1 - 0.55; u += 0.6) for (const v of [0.25, 0.84]) styro(f, u, v, 0.78, 0.57, 0.56, 0.17, { r: 0.04, c: [pick(rr, pk), pick(rr, pk)], k: 'k' }, rr, MT.sto | MT.util);
-    for (let u = x0 + 0.05; u < x1 - 0.6; u += 0.64) styro(f, u, 0.42, 0.15, 0.6, 0.4, 0.28, null, rr);
-    for (let x = 0.15; x < W - 1.1; x += 1.08) { f.box(x, 1.8, 0, x + 1.0, 2.55, 2.0, K.fridge, MT.util); f.ln([x + 0.5, 1.796, 0.1], [x + 0.5, 1.796, 1.9], MT.util); }
-    for (let x = 0.4; x < W - 0.3; x += 1.0) bulb(f, x, 0.6, 2.1);
-    figure(f, W * 0.5, 1.62, rr, 1);
-  },
-  pickle(f, W, rr) { // L08 藍桶 80–100 cm、綠色塑膠箱墊磚
-    frame(f, W); const n = Math.max(3, Math.floor((W - 0.2) / 0.62));
-    for (let i = 0; i < n; i++) { const u = 0.38 + i * (W - 0.76) / (n - 1), h = 0.82 + rr() * 0.16; f.cyl(u, 1.45, 0, h, 0.28, K.barrel, MT.sto | MT.sup, 16); pile(f, u - 0.18, 1.3, u + 0.18, 1.6, h - 0.02, 0.04, [pick(rr, PICK)], rr); }
-    for (let i = 0; i < n - 1; i++) { const u = 0.7 + i * (W - 1.4) / Math.max(1, n - 2), h = 0.72 + rr() * 0.12; f.box(u - 0.18, 0.75, 0, u + 0.18, 0.95, 0.08, C(0xa0503c), MT.sup); f.cyl(u, 0.85, 0.08, 0.08 + h, 0.28, K.barrel, MT.sto | MT.sup, 16); pile(f, u - 0.18, 0.7, u + 0.18, 1.0, 0.06 + h, 0.04, [pick(rr, PICK)], rr); }
-    for (let u = 0.1; u < W - 0.5; u += 0.52) { f.box(u + 0.05, 0.08, 0, u + 0.4, 0.3, 0.06, C(0xa4543e), MT.sup); f.box(u, 0.02, 0.06, u + 0.48, 0.38, 0.4, K.lime, MT.sup | MT.sto); cardbox(f, u + 0.02, 0.04, 0.4, 0.44, 0.32, 0.1, rr); pile(f, u + 0.06, 0.08, u + 0.42, 0.32, 0.48, 0.03, [pick(rr, PICK)], rr); }
-    for (let k = 0; k < 4; k++) crate(f, W - 0.5, 2.0, k * 0.32, K.yellow, null, rr, 0.43, 0.62);
-    for (const x of [W * 0.35, W * 0.7]) bulb(f, x, 1.0, 2.15);
-    drain(f, W, rr); figure(f, W * 0.5, 1.95, rr, 1);
-  },
-  grocery(f, W, rr) { // L12 塑膠籃當桌腳＋長桌
-    frame(f, W);
-    for (let u = 0.1; u < W - 0.5; u += 0.66) for (const v of [0.3, 0.9]) for (let k = 0; k < 2; k++) crate(f, u, v, k * 0.32, pick(rr, [K.crateR, K.orange]), null, rr, 0.62, 0.43, 0.32, MT.sup | MT.sto);
-    f.box(0.05, 0.22, 0.64, W - 0.05, 1.42, 0.67, C(0xc8c4ba), MT.sup);
-    const goods = [0xecdebe, 0xf6f6f0, 0xc8965a, 0xe6c878, 0xb47846].map(C);
-    pile(f, 0.1, 0.26, W - 0.1, 1.38, 0.67, 0.05, goods, rr, 2, 'k');
-    for (const y of [0, 0.7, 1.4]) f.box(0.1, 1.95, y, W - 0.1, 2.5, y + 0.03, K.woodD, MT.sto);
-    for (let u = 0.15; u < W - 0.5; u += 0.5) for (const y of [0.03, 0.73, 1.43]) if (rr() < .8) cardbox(f, u, 2.0, y, 0.45, 0.45, 0.3 + rr() * 0.3, rr);
-    for (let x = 0.3; x < W - 0.2; x += 0.45) { f.ln([x, 0.14, FRAME], [x, 0.14, 2.2], MT.hang); f.blob(x, 0.14, 2.06, 0.1, 0.15, 0.07, pick(rr, [C(0xf0e4c4), C(0xfadcb4)]), MT.hang); }
-    f.box(W * 0.15, 0.11, 2.45, W * 0.75, 0.13, 2.75, C(0xf0ecdc), MT.sign);
-    for (const x of [W * 0.3, W * 0.7]) bulb(f, x, 0.75, 2.05);
-    figure(f, W * 0.35, 1.7, rr, 1);
-  },
-  tarp(f, W, rr) { // L14 綠帆布覆蓋
-    frame(f, W); f.box(0.06, 0.18, 0.02, W - 0.06, 1.45, 0.7, jit(K.tarp, rr), MT.sup);
-    const vg = [[0.11, [C(0xbedc8c)]], [0.09, [C(0xf4f0de)]], [0.05, [VEG[4], VEG[5]]], [0.035, [C(0xf08228)]]];
-    for (let u = 0.1; u < W - 0.25;) { const w = 0.35 + rr() * 0.3, s = pick(rr, vg); pile(f, u, 0.24, u + w, 1.4, 0.7, s[0], s[1], rr, s[0] < 0.1 ? 2 : 1); u += w + 0.02; }
-    for (let k = 0; k < 3; k++) { crate(f, 0.15, 1.8, k * 0.32, K.green, null, rr); crate(f, 0.85, 1.8, k * 0.32, K.green, null, rr); }
-    f.box(W - 0.9, 1.75, 0, W - 0.2, 2.3, 0.8, K.steel, MT.sup); scale(f, W - 0.75, 1.85, 0.8);
-    for (const x of [W * 0.3, W * 0.7]) bulb(f, x, 0.75, 2.1);
-    figure(f, W * 0.55, 1.65, rr, 1);
-  },
-  bun(f, W, rr) { // L15 折合桌 120×60×74、蒸籠
-    frame(f, W); f.box(0.15, 0.35, 0.71, 1.35, 0.95, 0.74, C(0xd6dade), MT.sup);
-    f.ln([0.2, 0.4, 0], [1.3, 0.9, 0.71], MT.sup); f.ln([0.2, 0.9, 0], [1.3, 0.4, 0.71], MT.sup); f.ln([0.2, 0.4, 0], [0.2, 0.9, 0.71], MT.sup); f.ln([1.3, 0.9, 0], [1.3, 0.4, 0.71], MT.sup);
-    pile(f, 0.19, 0.39, 1.31, 0.91, 0.74, 0.05, [C(0xfafaf4), C(0xf0e8d2)], rr, 2, 'k');
-    f.cyl(0.5, 0.75, 0, 0.62, 0.15, C(0x5a6e82), MT.util, 12);
-    f.box(1.47, 0.42, 0, 2.03, 0.98, 0.3, C(0x3c3c40), MT.sup);
-    for (let k = 0; k < 3; k++) f.cyl(1.75, 0.7, 0.36 + k * 0.12, 0.47 + k * 0.12, 0.33, C(0xced2d6), MT.sto, 18);
-    f.box(W - 0.75, 1.15, 0.7, W - 0.1, 1.6, 0.73, C(0xc8c8c4), MT.sup);
-    for (let i = 0; i < 3; i++) f.blob(W - 0.6 + i * 0.18, 1.38, 0.86, 0.12, 0.13, 0.12, C(0xf6b4c4), MT.sign);
-    f.box(0.2, 1.85, 0, 1.2, 2.55, 1.95, K.fridge, MT.util); f.box(1.4, 1.95, 0, 2.2, 2.45, 0.55, K.tarp, MT.sto);
-    bulb(f, 0.8, 0.5, 2.0); figure(f, 0.75, 1.3, rr, 1);
+// Fictional stall archetypes: dimensions and color combinations are intentionally illustrative.
+function demoStall(f,W,r,kind) {
+  const c = {pork:K.red,offal:K.steel,veg:K.green,fish:K.styro,chicken:K.steel,fruit:K.orange,frozen:K.fridge,pickle:K.barrel,grocery:K.woodD,tarp:K.tarp,bun:K.card}[kind] || K.steel;
+  let h = 0.83 + r()*0.18, depth=1.15+r()*0.25, left=0.18, right=W-0.18;
+  for(const x of [0.1,W-0.1]) for(const y of [0.28,2.2]) f.box(x-0.04,y-0.04,0,x+0.04,y+0.04,2.35,C(0x656b66),MT.sup);
+  f.ln([0.1,0.28,2.35],[W-0.1,0.28,2.35],MT.hang);
+  f.ln([0.1,2.2,2.35],[W-0.1,2.2,2.35],MT.hang);
+  for(const x of [left+0.1,right-0.1]) for(const y of [0.4,depth]) f.box(x-0.045,y-0.045,0,x+0.045,y+0.045,h,c,MT.sup);
+  f.box(left,0.32,h,right,depth,h+0.05,c,MT.sup);
+  if(kind==='tarp') f.box(left,0.32,0.1,right,depth,h+0.01,c,MT.sup);
+  const colors = kind==='fruit'?FRUIT:kind==='veg'||kind==='tarp'?VEG:kind==='pork'||kind==='offal'||kind==='chicken'?[K.meat,K.meatD]:[C(0xd5c7a9),C(0x9caa89),C(0xe0b789)];
+  if(kind==='fish'||kind==='frozen') {
+    for(let x=left+0.06; x<right-0.45; x+=0.55) styro(f,x,0.38,h+0.05,0.48,0.55,0.17,{r:0.05,c:[C(0xa4b5b8),C(0xced0c8)]},r);
+  } else if(kind==='pickle') {
+    for(let x=left+0.25; x<right-0.15; x+=0.48) f.cyl(x,0.65,h+0.05,h+0.35+r()*0.15,0.18,c,MT.sto,12);
+  } else {
+    for(let x=left+0.05;x<right-0.42;x+=0.48) pile(f,x,0.37,x+0.39,depth-0.05,h+0.05,0.058,colors,r,1,kind==='grocery'?'k':'b');
   }
-};
+  if(kind==='pork'||kind==='chicken') {
+    for(let x=left+0.2; x<right-0.1;x+=0.32) {
+      f.ln([x,0.28,2.35],[x,0.28,2.13],MT.hang);
+      f.blob(x,0.28,1.99,0.09,0.14,0.06,pick(r,colors),MT.hang);
+    }
+  }
+  for(let x=left;x<right-0.45;x+=0.52) crate(f,x,1.67,0,pick(r,[K.crateR,K.green,K.yellow]),null,r);
+  if(kind==='frozen'||kind==='fish'||kind==='chicken') f.box(right-0.7,1.55,0,right,2.15,1.8,K.fridge,MT.util);
+  else { for(let x=left;x<right-0.5;x+=0.58) cardbox(f,x,1.85,0.34,0.43,0.38,0.3+r()*0.2,r); }
+  if(kind==='tarp'||r()<0.35) f.quad([left,0.1,2.35],[right,0.1,2.35],[right,1.4,2.5],[left,1.4,2.5],pick(r,SHEET),MT.hang,1);
+  for(let x=left+0.45;x<right-0.05;x+=0.9) f.glow(x-0.045,0.62,2.17,x+0.045,0.72,2.25,K.bulb);
+  board(f,left+0.2,0.14,2.15,0.6,0.22,C(0xece5c9),r);
+  scale(f,right-0.35,depth-0.32,h+0.05);
+  figure(f,W*0.53,1.55,r,1);
+}
+const STALL = Object.fromEntries(['pork','offal','veg','fish','chicken','fruit','frozen','pickle','grocery','tarp','bun'].map(kind=>[kind,(f,W,r)=>demoStall(f,W,r,kind)]));
 const STALL_W = [['veg', .14], ['tarp', .11], ['pork', .10], ['offal', .07], ['chicken', .08], ['fish', .10], ['fruit', .10], ['frozen', .08], ['pickle', .06], ['grocery', .09], ['bun', .07]];
 function pickStall(r, prev) { for (;;) { let x = r() * 0.999, s = 0; for (const [k, w] of STALL_W) { s += w; if (x < s) { if (k !== prev) return k; break; } } } }
 const SPLITS = [[3, 3.2, 2.8, 3.4, 2.6, 3.6, 3], [3.2, 2.8, 3, 3, 3.4, 2.6, 3.6], [2.8, 3.4, 3, 3.2, 3, 3.2, 3], [3.6, 3, 2.6, 3.2, 3, 3.4, 2.8]];
@@ -466,7 +372,7 @@ function buildMarket(i, k, walk) {
 }
 
 /* =============================================================== STREET */
-const ROAD = 8.25, CURB = 6.1, STRIP = CURB - ROAD / 2, ARC_B = 3.3, ARC_A = 2.9, CLEAR = 3.5, Z2 = 3.8, FH = 3.0, DEP = 13, CUT = 2.4, BL = 3.5;
+const ROAD = 7.6, CURB = 5.9, STRIP = CURB - ROAD / 2, ARC_B = 3.1, ARC_A = 2.7, CLEAR = 3.25, Z2 = 3.6, FH = 3.2, DEP = 12, CUT = 2.2, BL = 3.7;
 // tags: 0 equip 1 extend 2 occupy 3 arcade 4 infill 5 attach 6 span 7 enclose 8 stack 9 transform
 const ST = { equip: 1, extend: 2, occupy: 4, arcade: 8, infill: 16, attach: 32, span: 64, enclose: 128, stack: 256, trans: 512 };
 const TILES = [0xd6c4aa, 0xa8785c, 0x96624c, 0xe2ded2, 0xcec8be, 0xdeccc4, 0xc4baac, 0xece8de, 0xb8967a].map(C);
@@ -477,16 +383,16 @@ const ironPick = r => { let x = r(), s = 0; for (const [c, p] of IRON) { s += p;
 
 function cage(f, u0, u1, yb, yt, d, col, r, tag) {
   const T = tag;
-  const tb = (a, b) => { const lo = [Math.min(a[0], b[0]) - 0.019, Math.min(a[1], b[1]) - 0.019, Math.min(a[2], b[2]) - 0.019], hi = [Math.max(a[0], b[0]) + 0.019, Math.max(a[1], b[1]) + 0.019, Math.max(a[2], b[2]) + 0.019]; f.box(lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], col, T, 0); f.ln(a, b, T); };
+  const tb = (a, b) => { const lo = [Math.min(a[0], b[0]) - 0.025, Math.min(a[1], b[1]) - 0.025, Math.min(a[2], b[2]) - 0.025], hi = [Math.max(a[0], b[0]) + 0.025, Math.max(a[1], b[1]) + 0.025, Math.max(a[2], b[2]) + 0.025]; f.box(lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], col, T, 0); f.ln(a, b, T); };
   const v0 = -d;
   for (const v of [v0, -0.02]) { tb([u0, v, yb], [u1, v, yb]); tb([u0, v, yt], [u1, v, yt]); tb([u0, v, yb], [u0, v, yt]); tb([u1, v, yb], [u1, v, yt]); }
   for (const u of [u0, u1]) for (const y of [yb, yt]) tb([u, v0, y], [u, -0.02, y]);
   const n = Math.max(2, Math.floor((u1 - u0) / 0.12));
-  for (let i = 1; i < n; i++) { const u = u0 + i * (u1 - u0) / n; f.quad([u - 0.0095, v0 - 0.01, yb], [u + 0.0095, v0 - 0.01, yb], [u + 0.0095, v0 - 0.01, yt], [u - 0.0095, v0 - 0.01, yt], col, T); }
-  for (const u of [u0, u1]) for (let v = v0 + 0.12; v < -0.05; v += 0.12) f.quad([u, v - 0.0095, yb], [u, v + 0.0095, yb], [u, v + 0.0095, yt], [u, v - 0.0095, yt], col, T);
+  for (let i = 1; i < n; i++) { const u = u0 + i * (u1 - u0) / n; f.quad([u - 0.012, v0 - 0.01, yb], [u + 0.012, v0 - 0.01, yb], [u + 0.012, v0 - 0.01, yt], [u - 0.012, v0 - 0.01, yt], col, T); }
+  for (const u of [u0, u1]) for (let v = v0 + 0.12; v < -0.05; v += 0.12) f.quad([u, v - 0.012, yb], [u, v + 0.012, yb], [u, v + 0.012, yt], [u, v - 0.012, yt], col, T);
   for (const y of [yb + 0.18, yt - 0.16]) f.box(u0, v0 - 0.012, y - 0.012, u1, v0 + 0.012, y + 0.012, col, T, 0);
   if (r() < 0.6) { const na = Math.max(2, Math.floor((u1 - u0) / 0.32)), aw = (u1 - u0) / na; for (let i = 0; i < na; i++) { const cu = u0 + (i + 0.5) * aw, rr = aw * 0.42, yc = yt - 0.2; let pr = null; for (let j = 0; j <= 6; j++) { const a = j / 6 * Math.PI, p = [cu + rr * Math.cos(a), v0 - 0.012, yc + rr * Math.sin(a)]; if (pr) f.ln(pr, p, T); pr = p; } } }
-  for (let u = u0 + 0.15; u < u1; u += 0.3) f.box(u - 0.016, v0, yb - 0.004, u + 0.016, -0.02, yb + 0.002, col, T, 0);
+  for (let u = u0 + 0.15; u < u1; u += 0.3) f.box(u - 0.02, v0, yb - 0.004, u + 0.02, -0.02, yb + 0.002, col, T, 0);
   const br = (u1 - u0) < 2.2 ? [u0 + 0.06, u1 - 0.06] : [u0 + 0.06, (u0 + u1) / 2, u1 - 0.06];
   for (const u of br) { f.ln([u, -0.01, yb - Math.min(0.55, d * 1.1)], [u, v0 + 0.03, yb - 0.01], T); f.box(u - 0.04, -0.013, yb - Math.min(0.55, d * 1.1) - 0.04, u + 0.04, 0, yb - Math.min(0.55, d * 1.1) + 0.04, C(0xaaaaac), T, 0); }
   if (r() < 0.75) { const sc = pick(r, SHEET), o = 0.12; f.quad([u0 - o, 0, yt + 0.28], [u1 + o, 0, yt + 0.28], [u1 + o, v0 - o, yt + 0.03], [u0 - o, v0 - o, yt + 0.03], sc, T, 1); for (let u = u0; u < u1 + o; u += 0.15) f.ln([u, -0.005, yt + 0.285], [u, v0 - o, yt + 0.035], T); return true; }
@@ -766,44 +672,41 @@ function riderTemplate() {
 
 /* =============================================================== reading lenses */
 const LENS = {
-  market: [['支撐與承載', '檯面高度跟著商品與操作姿勢走：水泥檯 75 cm、不鏽鋼檯、六格籃墊木板、折合桌。'],
+  market: [['支撐與承載', '示範桌面、支架及容器承載物件。'],
     ['吊掛與垂直展示', '吊管、S 鉤、吊肉橫桿、燈泡與塑膠袋，把展示與照明移到上方空間。'],
     ['收納與堆疊', '六格籃、保麗龍箱、紙箱、藍桶：同時是運輸容器、基座與收納。'],
     ['水電、排水與冷鏈', '吊管上的電線與延長線盒、排水管、水管與水桶、冰箱與冰床。'],
     ['標示、包裝與交易', '手寫價格牌、電子秤、紅色淺盤與提袋，交易需要的資訊構件。']],
-  street: [['4-3-1 設備的外部化', '冷氣室外機、熱水器、水塔與管線裝到建築外，外牆成為設備的承載面。'],
-    ['4-3-2 立面外伸與擴張', '外掛鐵窗、外推封窗與雨遮由牆面向外延伸，增加可使用範圍。'],
-    ['4-3-3 公共空間長期使用', '頂樓加蓋、屋頂棚架、門前機車與三角錐占位，形成約定俗成的使用。'],
-    ['4-3-4 騎樓複合使用', '騎樓同時承擔通行、停車、擺攤與收納。'],
-    ['4-4-1 嵌入與填補', '鐵窗、鐵捲門、鐵門與窗型冷氣裝進既有門窗洞。'],
-    ['4-4-2 依附與外掛', '冷氣架、雨遮、招牌與管線錨定在牆、柱與陽台上。'],
-    ['4-4-3 跨接與共架', '跨兩窗的鐵窗、跨戶連續雨棚、跨巷雨棚與電線、高低屋頂間的棚架。'],
-    ['4-4-4 包覆與圍合', '鐵皮加蓋外牆與外推玻璃箱，把開放空間包起來。'],
-    ['4-4-5 疊加與增生', '鐵窗上再放冷氣、鐵窗頂再加雨遮、加蓋前再搭棚。'],
-    ['4-4-6 轉化與延續', '鐵窗變花架與曬衣架，屋頂成為曬衣與種植的地方。']]
+  street: [['設備的外部化', '冷氣室外機、熱水器、水塔與管線裝到建築外，外牆成為設備的承載面。'],
+    ['立面外伸與擴張', '外掛鐵窗、外推封窗與雨遮由牆面向外延伸，增加可使用範圍。'],
+    ['公共空間長期使用', '頂樓加蓋、屋頂棚架、門前機車與三角錐占位，形成約定俗成的使用。'],
+    ['騎樓複合使用', '騎樓同時承擔通行、停車、擺攤與收納。'],
+    ['嵌入與填補', '鐵窗、鐵捲門、鐵門與窗型冷氣裝進既有門窗洞。'],
+    ['依附與外掛', '示意設備、遮罩與主體的相對位置，不呈現真實錨定細節。'],
+    ['跨接與共架', '跨兩窗的鐵窗、跨戶連續雨棚、跨巷雨棚與電線、高低屋頂間的棚架。'],
+    ['包覆與圍合', '鐵皮加蓋外牆與外推玻璃箱，把開放空間包起來。'],
+    ['疊加與增生', '鐵窗上再放冷氣、鐵窗頂再加雨遮、加蓋前再搭棚。'],
+    ['轉化與延續', '鐵窗變花架與曬衣架，屋頂成為曬衣與種植的地方。']]
 };
-// [label, source case, what is observed / taken from the tables, what is assumed]
+// All entries are fictional archetypes, not field case identifiers or observations.
 const STALL_INFO = {
-  pork: ['豬肉攤', 'L01', '水泥檯面 75 cm、吊肉 185 cm（攤位總表）；紅色展示墊、圓木墩、電子秤', '吊肉橫桿以鐵線吊在上方鐵管（未設立柱）'],
-  offal: ['豬內臟攤', 'L02', '不鏽鋼櫃＋紅色淺盤分區、藍白帆布背板', '檯面 86 cm；櫃內構造未推定'],
-  veg: ['蔬菜攤', 'L03', '六格籃 T-06 620×430×320 當基座、上鋪木板；紙箱層架、吊掛提袋', '前後層數與層架高度'],
-  fish: ['魚攤', 'L04', '斜向冰床、保麗龍防濺圍邊', '檯面 80→98 cm 斜度'],
-  chicken: ['雞肉攤', 'L05', '不鏽鋼主檯、白板價格、冰箱', '檯面 88 cm'],
-  fruit: ['水果攤', 'L06', '紙箱展示前排、木作兩層檯、吊掛水果圖卡', '兩層高度 72／92 cm'],
-  frozen: ['冷凍食品攤', 'L07', '不鏽鋼台＋保麗龍箱格、直立冰箱', '保麗龍箱 600×400'],
-  pickle: ['醃菜攤', 'L08', '藍桶 80–100 cm、綠箱 35–60 cm（攤位總表）、紅磚墊高', '桶數與排列'],
-  grocery: ['雜貨攤', 'L12', '塑膠籃當桌腳＋長桌、後方層架', '長桌高度 67 cm'],
-  tarp: ['蔬菜攤（帆布）', 'L14', '綠帆布覆蓋檯面', '帆布下方支撐未觀察，以整體量體表示'],
-  bun: ['包子攤', 'L15', '折合桌 120×60×74（擺攤物件尺寸）、蒸籠、瓦斯桶', '蒸籠爐架尺寸']
+  pork: ['肉品示範攤','DEMO-A','桌面、示意吊掛與容器','連接只表現相對位置'],
+  offal: ['食品示範攤','DEMO-B','展示容器與支架','不推定實際工法'],
+  veg: ['蔬菜示範攤','DEMO-C','桌面與收納容器','尺寸為虛構'],
+  fish: ['冷藏示範攤','DEMO-D','示意冷藏容器','不推定排水構造'],
+  chicken: ['肉品示範攤','DEMO-E','展示台與設備量體','尺寸為虛構'],
+  fruit: ['水果示範攤','DEMO-F','平台與商品量體','排列為虛構'],
+  frozen: ['冷凍示範攤','DEMO-G','容器與設備量體','排列為虛構'],
+  pickle: ['容器示範攤','DEMO-H','容器與桌面','比例為虛構'],
+  grocery: ['雜貨示範攤','DEMO-I','桌面及收納量體','組合為虛構'],
+  tarp: ['棚架示範攤','DEMO-J','棚布與支架量體','不推定真實接點'],
+  bun: ['熟食示範攤','DEMO-K','展示台與商品量體','比例為虛構']
 };
 const SHOP = { shutter: '鐵捲門店面', glass: '玻璃店面', door: '住宅入口', eatery: '小吃店', goods: '雜貨店', scooter: '機車停放' };
 const JOINT_ASSUMPTIONS = [
-  '豬肉攤吊肉橫桿：鐵線吊在上方鐵管，未設立柱',
-  '攤位上方鐵管架：吊在市場桁條上，未與柱接合',
-  '雨遮三角架、冷氣架、鐵窗與牆：壁鎖鎖板＋膨脹螺栓',
-  '頂樓加蓋輕鋼柱腳：柱腳鋼板＋錨栓固定於屋頂樓板',
-  '跨巷雨棚：兩端鎖在兩棟側牆，中間無柱',
-  '高低屋頂之間的棚架：低側立柱，高側以梁鎖在鄰棟側牆'
+  '支撐、吊掛、跨接只表現空間關係；未模擬真實接點、受力或施工順序。',
+  '所有模型參數皆為人工設定的虛構示意值，不代表任何調查個案。',
+  '不提供螺絲、錨栓或施工尺寸，不供施工、測量或學術引證。'
 ];
 
 /* =============================================================== helpers used by the app and the tests */
@@ -849,7 +752,7 @@ G.World = {
 
 </script>
 <script>
-/* 三重・蘆洲 市場構築研究室 v4 — dependency-free WebGL2 renderer.
+/* Synthetic Market and Street Lab — dependency-free WebGL2 renderer.
    Faces: flat shading toward the viewer + hemisphere light, slight posterisation (drawing look).
    Lines: 1 px ink edges drawn over polygon-offset faces.
    Lens: a bit index; faces/lines without that bit fade toward the paper colour. */
@@ -1067,14 +970,43 @@ G.LabRenderer = LabRenderer;
 
 </script>
 <script>
-/* 三重・蘆洲 市場構築研究室 v4 — app: streaming, cameras, crowd, input, UI, export. */
+/* Synthetic Market and Street Lab — app: streaming, cameras, crowd, input, UI, export. */
 (function () {
 'use strict';
 const Wd = window.World, $ = id => document.getElementById(id), K = Wd.K;
 const canvas = $('world');
 let R;
 try { R = new window.LabRenderer(canvas); }
-catch (e) { $('err').hidden = false; $('err').textContent = '這個瀏覽器無法建立 WebGL2 畫面（' + e.message + '）。請用新版 Chrome、Edge 或 Safari 開啟。'; return; }
+catch (e) { fallbackDemo(); return; }
+function fallbackDemo(){
+  const bg=document.documentElement.classList.contains('bg');
+  document.querySelectorAll('header,#intro,#wash,#bar,#touch,#minimap,#zoomButtons,#panel,#card').forEach(e=>e.style.display='none');
+  const c=document.createElement('canvas'); c.setAttribute('aria-label','虛構資料等角構築示範'); c.style.cssText='position:fixed;inset:0;width:100%;height:100%;background:#e5dfd0;'; canvas.replaceWith(c);
+  const ctx=c.getContext('2d'); if(!ctx){return;}
+  let mode='market',moving=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0;
+  const ctl=document.createElement('div'); ctl.style.cssText='position:fixed;left:12px;right:12px;top:12px;background:#24382ff2;color:#f5f2eb;padding:10px 12px;z-index:5;border-radius:4px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+  ctl.innerHTML='<span>虛構資料 · 輕量等角動畫</span><button id="fMarket">市場</button><button id="fStreet">街道</button><button id="fPause">暫停</button>';
+  if(!bg){document.body.append(ctl);ctl.querySelector('#fMarket').onclick=()=>{mode='market';draw()};ctl.querySelector('#fStreet').onclick=()=>{mode='street';draw()};ctl.querySelector('#fPause').onclick=e=>{moving=!moving;e.target.textContent=moving?'暫停':'繼續';};}
+  const palette=['#d7ac61','#8ba785','#aa746d','#b7c5ca','#d0c5ab','#7b9696'];
+  const poly=(points,color)=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#33423766';ctx.lineWidth=.65;ctx.stroke()};
+  function draw(){
+    const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#e9e3d6';ctx.fillRect(0,0,w,h);
+    const s=Math.max(10,Math.min(w/23,h/15)), off=Math.sin(t)*1.8;
+    const P=(x,z,y=0)=>[w*.5+(x-z+off)*s,h*.52+(x+z-13)*s*.48-y*s];
+    const box=(x,z,y,a,b,d,col)=>{poly([P(x,z,y),P(x+a,z,y),P(x+a,z,y+d),P(x,z,y+d)],'#a6a293');poly([P(x+a,z,y),P(x+a,z+b,y),P(x+a,z+b,y+d),P(x+a,z,y+d)],'#777f75');poly([P(x,z,y+d),P(x+a,z,y+d),P(x+a,z+b,y+d),P(x,z+b,y+d)],col)};
+    for(let sum=0;sum<26;sum++)for(let x=0;x<13;x++){let z=sum-x;if(z<0||z>12)continue;poly([P(x*1.2,z*1.2),P(x*1.2+1.2,z*1.2),P(x*1.2+1.2,z*1.2+1.2),P(x*1.2,z*1.2+1.2)],z%3===1?'#c5c4b8':'#ded7c5');}
+    for(let k=0;k<21;k++){let x=k%7*2.05,z=Math.floor(k/7)*4.7+.25;
+      if(mode==='market'){box(x,z,0,1.65,1.28,.82,palette[k%6]);for(let j=0;j<3;j++)box(x+.1+j*.45,z+.23,.82,.32,.48,.16,palette[(k+j+2)%6]);for(let a of [0,1.57])for(let b of [0,1.18])box(x+a,z+b,0,.06,.06,2.1,'#74766a');box(x-.06,z-.08,2.1,1.82,1.44,.06,palette[(k+3)%6]);}
+      else{if(k>13)continue;let y=2.6+(k%4)*.9;box(x,z,0,1.8,1.6,y,palette[k%6]);for(let i=1;i<y;i+=.85)for(let j=0;j<2;j++)box(x+.2+j*.8,z-.12,i,.56,.14,.37,'#698d93');box(x-.13,z-.45,.9,1.9,.46,.06,palette[(k+2)%6]);}
+    }
+    ctx.fillStyle='#384e40';for(let j=0;j<19;j++){let x=((j*2.13+t*.9)%14),z=2.9+Math.floor(j/7)*4.7;const p=P(x,z);ctx.fillRect(p[0]-2,p[1]-6,4,6);ctx.beginPath();ctx.arc(p[0],p[1]-8,2.2,0,Math.PI*2);ctx.fill();}
+  }
+  function tick(){if(moving)t+=.012;draw();requestAnimationFrame(tick)} tick();
+  window.parent.postMessage({type:'ET_PREVIEW_READY'},'*');
+}
+
 
 const DEG = Math.PI / 180, HALF = 13;
 const S = {
@@ -1163,8 +1095,8 @@ function placeCamera(W, H) {
 
 /* ---------------- UI ---------------- */
 const DEF = {
-  market: '力行市場：攤位帶與走道往四方延伸，畫面只是其中一塊。點選構築方法，對應構件保留顏色；點攤位看它的來源與假設。',
-  street: '長安街：主街 12.2 m、車道 8.25 m、騎樓 2.9／3.3 m，往兩端延伸；對向一排在 2.4 m 剖切。點選第四章的分類來讀這條街。'
+  market: '示範市場：虛構攤位與走道。選取構築分類，或點取個別模型查看示意說明。',
+  street: '示範街道：虛構建築及附加構件。選取構築分類，觀察組合方式；不對應任何實際街道。'
 };
 function renderChips() {
   $('chips').innerHTML = Wd.LENS[S.world].map((l, i) => `<button class="chip" data-i="${i}" aria-pressed="${S.lens === i}">${(i + 1) % 10} ${l[0]}</button>`).join('');
@@ -1186,7 +1118,7 @@ function setView(v, el) {
   document.body.classList.toggle('walk', v === 'walk');
   document.querySelectorAll('#vseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   $('bIso').classList.toggle('on', v === 'iso' && S.el < 1.5); $('bTop').classList.toggle('on', v === 'iso' && S.el > 1.5); $('bWalk').classList.toggle('on', v === 'walk');
-  $('hint').textContent = v === 'iso' ? '拖曳或 WASD 平移・滾輪縮放・Q／E 旋轉・點攤位看來源' : 'WASD 或左搖桿前進・拖曳或右搖桿轉頭・Shift 加速';
+  $('hint').textContent = v === 'iso' ? '拖曳或 WASD 平移・滾輪縮放・Q／E 旋轉・點攤位看示範' : 'WASD 或左搖桿前進・拖曳或右搖桿轉頭・Shift 加速';
   updateChunks(80);
 }
 $('wseg').onclick = e => { const b = e.target.closest('button'); if (b) setWorld(b.dataset.w); };
@@ -1204,10 +1136,8 @@ $('crowd').oninput = () => { S.crowd = +$('crowd').value / 100; $('crowdOut').va
 document.querySelectorAll('[data-quality]').forEach(b => b.onclick = () => { S.quality = +b.dataset.quality; document.querySelectorAll('[data-quality]').forEach(x => x.classList.toggle('active', x === b)); resize(); });
 document.querySelectorAll('[data-enter]').forEach(b => b.onclick = () => { S.started = true; document.body.classList.add('started'); setWorld(b.dataset.enter); requestAnimationFrame(barH); });
 $('srcList').innerHTML = [
-  '攤位總表_論文圖鑑母表：豬肉攤檯面 75 cm、吊掛 185 cm；醃菜攤藍桶 80–100 cm、綠箱 35–60 cm',
-  '擺攤物件尺寸（每類 20 家）：六格籃 T-06 外徑 620×430×320 mm；折合桌 120×60×74 cm',
-  '長安街 CAD（第四章 V2 模型讀取）：主街路緣 12.20 m、車道 8.25 m、騎樓 2.90／3.30 m、淨高 3.50 m、路緣 0.15 m',
-  '0918 鐵窗構件：主框 38 方管、立柵 Ø19、底盤扁鐵 32×4、L 30×30 斜撐、鎖板 80×80×5＋M10；0923 型錄 A／B／C 三款'
+  '資料來源：獨立設定的示範幾何及隨機排列，不讀取田野調查表、CAD 或未定稿論文。',
+  '模型尺寸只代表示意比例；沒有對應現實地址或個案。'
 ].map(s => `<li>${s}</li>`).join('');
 $('jointList').innerHTML = Wd.JOINT_ASSUMPTIONS.map(s => `<li>${s}</li>`).join('');
 if (inFrame) { $('exportRow').hidden = true; $('exportNote').hidden = false; }
@@ -1220,9 +1150,9 @@ function setSel(it) {
   let html;
   if (it.type === 'stall') {
     const [label, src, obs, asm] = Wd.STALL_INFO[it.kind];
-    html = `<strong>${label}</strong><br>來源照片 ${src}｜寬 ${(it.x1 - it.x0).toFixed(1)} m × 深 ${(it.z1 - it.z0).toFixed(1)} m<br>依據：${obs}<br>估算：${asm}`;
+    html = `<strong>${label}</strong><br>示範編號 ${src}<br>構件：${obs}<br>限制：${asm}`;
   } else {
-    html = `<strong>${it.side === 'B' ? '北側' : it.side === 'A' ? '南側（剖切）' : '後排'}建築｜${it.nf} 層</strong><br>面寬 ${(it.x1 - it.x0).toFixed(1)} m｜一樓：${Wd.SHOP[it.shop] || it.shop}<br>依據：主街斷面依 CAD；鐵窗依 0918 規則<br>估算：樓高 3.0 m、進深 13 m、附加構件組合為規則生成`;
+    html = `<strong>${it.side === 'B' ? '北側' : it.side === 'A' ? '南側（剖切）' : '後排'}建築｜${it.nf} 層</strong><br>一樓：${Wd.SHOP[it.shop] || it.shop}<br>程序生成的虛構場景；不對應真實地址、尺寸或接合方式。`;
   }
   $('cardBody').innerHTML = html; $('card').hidden = false;
   R.setSelection([it.x0, 0, it.z0, it.x1, it.h, it.z1]);
@@ -1345,10 +1275,10 @@ $('export').onclick = () => {
 $('trace').onclick = () => {
   const items = []; for (const [, c] of chunks) for (const it of c.items) items.push(it);
   const out = {
-    version: 'market-lab-4', status: 'design_experiment_not_site_reconstruction', seed: Wd.seed, world: S.world, view: S.view,
+    version: 'market-lab-4', status: 'synthetic_demo_no_field_evidence', seed: Wd.seed, world: S.world, view: S.view,
     camera: S.view === 'walk' ? { walker: S.walker, fov: S.fov } : { target: S.target, azimuth_deg: S.az / DEG, elevation_deg: S.el / DEG, zoom: S.zoom },
     lens: S.lens >= 0 ? Wd.LENS[S.world][S.lens][0] : null, loaded_chunks: [...chunks.values()].map(c => [c.i, c.k]),
-    constants_m: K, stall_info: Wd.STALL_INFO, joint_assumptions: Wd.JOINT_ASSUMPTIONS, items
+    illustrative_model_units: K, stall_info: Wd.STALL_INFO, demo_limitations: Wd.JOINT_ASSUMPTIONS, items
   };
   download(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }), `market-lab-v4-${S.world}-${Wd.seed}-trace.json`);
 };
@@ -1357,14 +1287,14 @@ $('trace').onclick = () => {
 function barH() { document.documentElement.style.setProperty('--barH', ($('bar').offsetHeight || 140) + 'px'); }
 function resize() { canvas.width = Math.round(innerWidth * S.quality); canvas.height = Math.round(innerHeight * S.quality); barH(); }
 addEventListener('resize', resize);
-let last = performance.now(), statT = 0;
+let last = performance.now(), statT = 0, previewStarted = false;
 function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; S.frameMs += ((dt * 1000) - S.frameMs) * 0.05;
   stepMotion(dt);
   updateChunks(S.view === 'walk' ? 7 : 9);
   stepCrowd(dt, now / 1000);
   placeCamera(canvas.width, canvas.height);
-  R.render([...chunks.values()].map(c => c.gpu), canvas.width, canvas.height);
+  R.render([...chunks.values()].map(c => c.gpu), canvas.width, canvas.height); if (!previewStarted && chunks.size) { previewStarted = true; window.parent.postMessage({type: "ET_PREVIEW_READY"}, "*"); }
   if (now - statT > 250) {
     statT = now; drawMap();
     let st = 0; for (const [, c] of chunks) st += c.items.length;
