@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>構築圖鑑 ｜ 版面校樣</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f2b;background:#e3e8e1;font:15px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 20px;background:#192f2b;color:white}
+button,a{font:inherit;color:inherit}button{min-height:42px;border:1px solid #869990;background:transparent;padding:3px 12px;cursor:pointer}
+button[aria-pressed=true]{color:#192f2b;background:#f8f7f2}header a{margin-left:auto}
+main{display:flex;align-items:start;gap:30px;margin:22px auto;padding:0 20px;max-width:1480px;overflow:auto}
+iframe{border:none;flex:none;box-shadow:0 2px 16px #192f2b22;background:#fff}
+aside{max-width:350px;min-width:270px}h1{font:700 28px/1.4 "Noto Serif TC",serif;margin:10px 0 24px}
+h2{font-size:16px;margin:20px 0 6px;border-top:1px solid #9cafa2;padding-top:12px}
+p{margin:0}small{font:13px monospace;letter-spacing:.09em;color:#a53f28}i{display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:middle}#frame[width="1280"]+aside{display:none}
+@media(max-width:768px){main{padding:0 8px;gap:10px;flex-direction:column}header{padding:10px;gap:5px}header b{width:100%}header a{margin:0}button{padding:2px 6px}}
+</style></head>
+<body><header><b>非建築天地　/　圖鑑校樣</b>
+<button data-width="390" aria-pressed="true">手機 390</button>
+<button data-width="768" aria-pressed="false">平板 768</button>
+<button data-width="1280" aria-pressed="false">桌機 1280</button>
+<a href="../#atlas">開啟圖鑑 ↗</a></header>
+<main><iframe title="構築圖鑑實際版面" id="frame" width="390" height="844" src="../#atlas"></iframe>
+<aside><small>FIELD ATLAS　/　01</small><h1>圖鑑的閱讀尺度</h1>
+<p>切換上方寬度，檢查同一筆資料從清單到細部的呈現。左側可以直接操作。</p>
+<h2>先辨認物件，再讀接合</h2>
+<p>每個攤位只有一張主卡。卡上依序放編號、場址、軸測圖與觀察。圖面留白，不把註記壓在構件上。文字與關鍵字可以選取。</p>
+<h2>主色與動作</h2>
+<p><i style="background:#192f2b"></i>深墨　#192F2B　正文與已選條件<br>
+<i style="background:#f8f7f2"></i>紙白　#F8F7F2　版面底色<br>
+<i style="background:#a53f28"></i>磚紅　#A53F28　編號、連結與待核</p>
+<h2>試讀一個接點</h2><p>輸入「掛鉤」查看豬肉攤，切到上部細圖。回到圖鑑後，搜尋條件應保留。換成「排水溝」，看看照片能確認到哪裡。</p>
+</aside></main>
+<script>
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const f=document.getElementById('frame');
+ f.width=b.dataset.width;f.height=f.width==='390'?'844':'900';
+ document.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',String(b===c)));
+});
+</script></body></html>

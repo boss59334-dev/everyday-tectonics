@@ -1,14 +1,22 @@
 ---
-title: 關於
-layout: about
+title: 研究與作者
+layout: null
 permalink: /about.html
-credits: true
 ---
-
-## 關於本站
-
-非建築天地由邱之杉建立，整理碩士論文研究的資料，研究範圍是三重、蘆洲的傳統市場與常民構築。
-
-## 目前內容
-
-圖鑑收錄 16 件市場攤位構築圖鑑，都是 AI 輔助繪製的分析圖。
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究與作者 ｜ 非建築天地</title></head>
+<body><a href="{{ '/' | relative_url }}#about">前往研究與作者</a>
+<script>
+(function(){
+ const root = {{ '/' | relative_url | jsonify }};
+ const p = new URLSearchParams(location.search);
+ let fragment = location.hash.slice(1);
+ try { fragment = decodeURIComponent(fragment); } catch(e){}
+ const id = p.get('id') || p.get('objectid') || fragment;
+ const word = p.get('q') || p.get('query') || p.get('search') || fragment;
+ const route = /^atlas-[0-9]+$/i.test(id) ? '/' + id.toLowerCase() : (word ? '?q=' + encodeURIComponent(word) : '');
+ location.replace(root + '#about' + (''));
+})();
+</script>
+</body></html>
