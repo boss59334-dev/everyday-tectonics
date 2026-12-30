@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);padding:24px clamp(28px,5vw,78px);displa
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .published-note{white-space:normal;line-height:1.95!important;font-size:15px!important}.source-link{color:var(--gold-dark);text-decoration:underline}.private-notes{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.private-notes summary{font-size:12px;cursor:pointer;color:var(--muted);min-height:30px}.private-notes label{display:block;margin-top:12px}.book-cover.symbol{background:#70575e}.making{position:static;max-width:850px}.quick p+p{margin-top:6px}.quick-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{min-height:178px}.book p,.book h3{overflow-wrap:anywhere}@media(max-width:760px){.quick-cards{grid-template-columns:1fr}.quick{min-height:auto}.hero-top .eyebrow{background:#15231faf;padding:7px 8px;border-radius:2px}.published-note{font-size:15px!important}}
 </style>
-<link rel="stylesheet" href="assets/atlas.css?v=1231a">
+<link rel="stylesheet" href="assets/atlas.css?v=1231b">
 </head>
 <body>
 <a class="skip" href="#main">跳至內容</a>
@@ -54,14 +54,14 @@ footer{border-top:1px solid var(--line);padding:24px clamp(28px,5vw,78px);displa
   <p id="atIntro">從市場的攤位，看物件如何接合。</p></div>
   <form role="search" id="atForm">
    <label class="at-search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-   <input id="atQuery" type="search" aria-label="搜尋構築圖鑑" autocomplete="off" maxlength="100" enterkeyhint="search" placeholder="搜尋攤名、構件或編號，例如「掛鉤」"></label>
+   <input id="atQuery" type="search" aria-label="搜尋構築圖鑑" autocomplete="off" maxlength="100" enterkeyhint="search" placeholder="搜尋攤名、構件或編號"></label>
    <button type="submit" class="at-action">搜尋</button>
   </form>
   <div id="atFacets"></div>
   <div id="atSelected"></div>
   <div class="at-summary" id="atResults" tabindex="-1"><strong role="status" id="atCount"></strong><span id="atNote"></span><button type="button" id="atReset" data-reset>清除全部</button></div>
   <div id="atCards"></div>
-  <div class="at-end"><span>圖面依田野照片簡化繪製，僅供比對構件位置。<a href="#about">判讀原則</a></span><button type="button" data-top>回到篩選 ↑</button></div>
+  <div class="at-end"><span>圖面依田野照片簡化繪製，僅供比對構件位置。<a href="#about">判讀原則</a></span><button type="button" data-top>回到篩選</button></div>
 </div>
 <div id="atSingle" class="at-wrap" hidden></div>
 <noscript>請開啟 JavaScript 以使用圖鑑搜尋。</noscript>
@@ -73,11 +73,11 @@ footer{border-top:1px solid var(--line);padding:24px clamp(28px,5vw,78px);displa
 <p>看一只籃子，先看它的開口朝哪裡，再看上面擱著什麼。攤商把容器翻過來，它就成了檯腳。這些日常的接合方式，是這套圖鑑想記錄的事。</p>
 <p>主案依攤位計數。同攤的局部另列細部圖，沿用原來的圖版編號。每張圖都把照片裡看得見的關係和還要查證的細節分開。舊圖若無法對回照片，就暫停展示。</p>
 <p>圖面由人工智慧輔助整理，採無比例軸測示意，重複物件有省略。構件位置可供比對，數量、尺寸和隱藏接點須回到現場確認。日期為舊圖版登錄日。</p>
-<a class="at-action" href="#atlas">瀏覽構築圖鑑 →</a></div></section>
+<a class="at-action" href="#atlas">瀏覽構築圖鑑</a></div></section>
 <footer><span>常民構築實驗 · 三重與蘆洲</span><span>© 邱之杉 · 非建築天地</span></footer>
 </main>
-<script src="assets/js/atlas-data.js?v=1231a"></script>
-<script src="assets/js/atlas.js?v=1231a"></script>
+<script src="assets/js/atlas-data.js?v=1231b"></script>
+<script src="assets/js/atlas.js?v=1231b"></script>
 <script>
 'use strict';
 const READING_NOTES=[

@@ -37,7 +37,7 @@
       .replace(/s型勾/g,'s型鉤').trim();
     return [...new Set(q.split(/[\s,，、;；+]+/u).filter(Boolean).map(t=>aliases.get(norm(t))||norm(t)))];
   }
-  let chosen, raw, words, found, current, lastList;
+  let chosen, raw, words, found, current, lastList, mobileFacet = 'parts';
   const openFacets = new Set();
   function readState() {
     const p = new URLSearchParams(location.hash.split('?').slice(1).join('?'));
@@ -65,7 +65,10 @@
     return '<a href="'+html(url(r.objectid))+'">'+(text||label(r))+'</a>';
   }
   function showFilters() {
-    $('atFacets').innerHTML = keys.map(k => {
+    const tabs='<div class="at-switch" role="group" aria-label="切換篩選分類">'+keys.map(k=>
+      '<button data-switch="'+k+'" aria-pressed="'+(mobileFacet===k)+'" aria-controls="options-'+k+'">'+
+      html(facets[k])+(chosen[k].size?' ('+chosen[k].size+')':'')+'</button>').join('')+'</div>';
+    $('atFacets').innerHTML = tabs + keys.map(k => {
       const scope = found.filter(g=>matches(g,k));
       const options = choices[k].map(v=>({v,n:scope.filter(g=>g.tags[k].has(v)).length,on:chosen[k].has(v)}));
       const limit = k==='category' ? 8 : 6;
@@ -73,12 +76,12 @@
       const canFold = options.length > limit;
       const shown = !canFold || expanded ? options : options.filter(t=>t.on || t.n).slice(0,limit);
       const extra = canFold && !expanded && shown.length < options.length;
-      return '<div role="group" aria-label="'+html(facets[k])+'" class="at-row"><b>'+html(facets[k])+'</b><div>'+
+      return '<div role="group" aria-label="'+html(facets[k])+'" class="at-row" id="options-'+k+'" data-active="'+(mobileFacet===k)+'"><b>'+html(facets[k])+'</b><div>'+
         (shown.length || extra ? '' : '<small>目前無符合項目</small>')+
         shown.map(({v,n,on})=>'<button data-key="'+k+'" data-val="'+html(v)+'" aria-pressed="'+on+'"'+
           (!n && !on?' disabled':'')+'>'+html(v)+' <small>'+n+'</small></button>').join('')+
         (canFold && (extra || expanded) ? '<button data-expand="'+k+'" class="at-more" aria-expanded="'+expanded+'">'+
-          (expanded?'收合 ↑':'全部 '+options.length+' 項 ↓')+'</button>' : '')+
+          (expanded?'收合':'全部 '+options.length+' 項')+'</button>' : '')+
       '</div></div>';
     }).join('');
     const chips = (raw.trim() ? '<button data-delq>搜尋「'+html(raw.trim())+'」 ×</button>' : '')+
@@ -98,9 +101,9 @@
     const extra = children.get(r.objectid);
     return '<article class="at-card" id="card-'+html(r.objectid)+'"><a class="at-open" href="'+html(url(r.objectid))+'">'+
       '<div class="at-id"><span class="at-num">'+html(code(r))+'</span><span>'+html(r.location)+'</span></div>'+
-      drawing(r)+'<h2>'+html(r.title)+' <span aria-hidden="true">→</span></h2><p>'+html(r.focus)+'</p></a>'+
+      drawing(r)+'<h2>'+html(r.title)+'</h2><p>'+html(r.focus)+'</p></a>'+
       '<div class="at-tags">'+[...split(r.parts).slice(0,2).map(v=>tag('parts',v)),...split(r.methods).slice(0,1).map(v=>tag('methods',v))].join('')+'</div>'+
-      (extra.length?'<div class="at-children">'+extra.map(d=>link(d,'細部 '+label(d)+' →')).join('')+'</div>':'')+'</article>';
+      (extra.length?'<div class="at-children">'+extra.map(d=>link(d,'細部 '+label(d))).join('')+'</div>':'')+'</article>';
   }
   function showList() {
     const results = hits();
@@ -118,7 +121,7 @@
     showList();
   }
   function showRecord(r) {
-    const back = '<a href="'+html(url())+'">← 回到圖鑑</a>';
+    const back = '<a href="'+html(url())+'">回到圖鑑</a>';
     const wrap = $('atSingle');
     const title = r ? code(r)+' '+r.title : '查無圖版';
     document.title = title+' ｜ 構築圖鑑';
@@ -141,7 +144,7 @@
       '</span><h1>'+html(r.title)+'</h1></div><p>'+tag('location',r.location)+tag('category',r.category)+'</p></div>'+
       '<div class="at-spread"><div><figure><button id="atZoom" aria-label="放大構築示意圖">'+drawing(r,'eager')+
       '<span>放大 ＋</span></button><figcaption>軸測示意 · 無比例 · 重複件簡化<a download href="objects/'+encodeURIComponent(r.filename)+
-      '">下載向量圖 ↓</a></figcaption></figure>'+links(same,r.parent?'回看主案':'看細部')+'</div>'+
+      '">下載向量圖</a></figcaption></figure>'+links(same,r.parent?'回看主案':'看細部')+'</div>'+
       '<div class="at-text"><h2>'+html(r.focus)+'</h2><p>'+html(r.description)+'</p>'+
       '<dl><dt>Ａ</dt><dd>'+html(r.detail_a)+'</dd><dt>Ｂ</dt><dd>'+html(r.detail_b)+'</dd><dt>待核</dt><dd>'+html(r.unconfirmed)+'</dd></dl>'+
       ['parts','methods'].map(k=>'<div class="at-tags"><b>'+html(facets[k])+'</b>'+split(r[k]).map(v=>tag(k,v)).join('')+'</div>').join('')+
@@ -179,9 +182,15 @@
       $('atForm').scrollIntoView({block:'start'}); return;
     }
     if (b.hasAttribute('data-reset') || b.hasAttribute('data-delq')) {
-      if (b.hasAttribute('data-reset')) {keys.forEach(k=>chosen[k].clear()); openFacets.clear();}
+      if (b.hasAttribute('data-reset')) {keys.forEach(k=>chosen[k].clear()); openFacets.clear(); mobileFacet='parts';}
       $('atQuery').value=raw='';
       refresh(); $('atQuery').focus(); return;
+    }
+    if (b.dataset.switch) {
+      mobileFacet=b.dataset.switch;
+      showFilters();
+      document.querySelector('#atFacets [data-switch="'+mobileFacet+'"]')?.focus({preventScroll:true});
+      return;
     }
     if (b.hasAttribute('data-expand')) {
       const key=b.dataset.expand;
@@ -194,7 +203,7 @@
       if (set.has(val)) set.delete(val); else set.add(val);
       refresh();
       const btn = [...$('atFacets').querySelectorAll('button')].find(t=>t.dataset.key===key && t.dataset.val===val);
-      (btn && !btn.disabled ? btn : $('atResults')).focus({preventScroll:true});
+      (btn && !btn.disabled && btn.getClientRects().length ? btn : $('atResults')).focus({preventScroll:true});
     }
   });
   $('atIntro').textContent = cases.length+' 個攤位，'+details.length+' 張細部。從一個構件，找到用法相近的攤位。';

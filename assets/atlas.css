@@ -100,3 +100,23 @@
 }
 @media(max-width:355px){.at-row{display:block}.at-search svg{display:none}}
 
+
+.at-switch{display:none}
+.at-row button small,.at-row div>small,.nav-link .num,.kicker{font-size:12px}
+.at-wrap .at-tag,.at-row button,.at-children a,.at-title p{font-size:14px}
+.at-open p{font-size:15px}
+@media(max-width:760px){
+ #atFacets .at-row[data-active=false],#atFacets .at-row>b{display:none}
+ #atFacets .at-row[data-active=true]{display:block;padding:7px 0;min-height:60px}
+ .at-switch{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+ .at-switch button{flex:1 1 auto;padding:4px 2px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:14px}
+ .at-switch button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+ .at-row button{padding:5px 6px}
+ .at-row button small{font-size:12px}
+ .at-summary{padding-top:0;margin-bottom:10px}
+ .at-summary #atNote{font-size:13px}
+ .at-title h1{font-size:32px}
+ .at-title p{line-height:1.5}
+ #atForm{margin-bottom:8px}
+ .at-search input::placeholder{font-size:14px}
+}
