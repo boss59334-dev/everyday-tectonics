@@ -384,6 +384,23 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 #homePortfolio:empty{display:none}
 #homePortfolio{max-width:560px;margin-bottom:18px}
 @media(max-width:760px){.portfolio-grid,.portfolio-plates,.portfolio-meta{grid-template-columns:1fr}.portfolio-card-copy{padding:16px}.portfolio-plates{gap:18px}.quickbar a{letter-spacing:0}}
+/* 首頁：沿用原 lab/play.html 動態作主視覺，覆蓋只限局部文字與操作。 */
+#hero{height:100svh;min-height:440px;max-height:none;align-items:flex-start;background:#e9e3d6;color:#20342b}
+#hero .hero-poster{opacity:.18;background-size:contain;background-repeat:no-repeat}
+#hero .hero-scene{z-index:0;transition:opacity .25s ease}
+#hero .hero-content{position:absolute;top:24px;left:24px;padding:12px 16px;width:auto;max-width:calc(100% - 48px);background:#fbf9f4e8;color:#20342b;z-index:2;text-shadow:none;border:1px solid #ded8cc}
+#hero .hero-content h1{font-family:var(--ui);font-size:clamp(22px,2.5vw,35px);line-height:1.2;font-weight:750;margin:0;letter-spacing:.015em;color:#20342b}
+#hero .hero-sub{font-size:12px;line-height:1.3;margin:5px 0 0;color:#526156}
+#hero .hero-controls{position:absolute;right:24px;bottom:24px;display:flex;gap:8px;z-index:3;align-items:center}
+#hero .hero-play,#hero .motion{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;font:650 14px/1.2 var(--ui);letter-spacing:0;border-radius:2px;box-shadow:0 1px 5px #20292322;border:1px solid #37493e;text-shadow:none}
+#hero .hero-play{background:#20382e;color:#fbf9f4}
+#hero .motion{background:#fbf9f4;color:#24382e}
+#hero .hero-play:hover,#hero .motion:hover{outline:2px solid #ae7542;outline-offset:2px}
+@media(max-width:760px){#hero{height:calc(100svh - 106px);min-height:350px;max-height:none}
+#hero .hero-content{top:12px;left:12px;padding:10px 12px;max-width:calc(100% - 24px)}
+#hero .hero-content h1{font-size:22px;line-height:1.2}
+#hero .hero-controls{right:12px;bottom:16px}
+#hero .hero-play,#hero .motion{font-size:13px;padding:0 12px}}
 </style>
 </head>
 <body>
@@ -398,7 +415,7 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 <div class="sidebar-foot" id="sideFoot" hidden><button class="tidy" id="tidy" aria-pressed="false">整理網站</button><p class="private-note">私下試用 · 未上線</p></div></aside>
 <main id="main" tabindex="-1">
 <div class="bar" id="bar" hidden><span>整理中　已寫 <b id="done">0</b>／<b id="total"></b></span><a class="b sp" href="#talk" id="toTalk">接留言驗收</a><button id="save">下載<span class="fn"> books.csv</span></button><label class="b">匯入<span class="fn"> books.csv</span><input type="file" id="load" accept=".csv,text/csv"></label><button id="quit">結束<span class="fn">整理</span></button></div>
-<section id="page-home" class="page"><div class="hero" id="hero"><div class="hero-poster" aria-hidden="true"></div><iframe title="構築實驗室動態背景" id="scene" class="hero-scene" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"></iframe><div class="hero-wash" aria-hidden="true"></div><div class="hero-top"><span class="eyebrow">新北市　三重／蘆洲</span><button class="motion" id="motion" aria-pressed="false">Ⅱ 暫停動態</button></div><div class="hero-content"><h1>常民構築<span class="second">實驗</span><span class="eng">Everyday Tectonics Lab</span></h1><p class="lead">從市場的一個攤位、一個接點，看見日常空間怎麼被搭起來、修補和重新組合。</p><div class="go2"><a href="#atlas" id="ctaAtlas">看攤位圖鑑</a><a href="#library">讀書庫</a></div><p class="hero-note">背景是構築實驗室即時生成的虛構市場。</p></div></div>
+<section id="page-home" class="page"><div class="hero" id="hero"><div class="hero-poster" aria-hidden="true"></div><iframe title="原構築實驗室即時動態背景（虛構市場）" id="scene" class="hero-scene" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"></iframe><div class="hero-content"><h1>常民構築實驗</h1><p class="hero-sub">虛構市場模型</p></div><div class="hero-controls"><a class="hero-play" href="game/index.html">進入遊戲 <span aria-hidden="true">↗</span></a><button class="motion" id="motion" aria-label="暫停動態" aria-pressed="false">Ⅱ 暫停</button></div></div>
 <div class="content editorial-home">
 <section class="editorial-feature" aria-labelledby="field-heading"><a class="editorial-image" href="#atlas/atlas-008"><img id="homeAtlasPlate" width="1280" height="912" loading="lazy" decoding="async" alt="魚攤原圖版：長金屬檯與檯面構築"><span class="image-caption">FIELD ATLAS / 008 · 無比例軸測示意</span></a><div class="editorial-copy"><span class="kicker">01　FIELD ATLAS</span><h2 id="field-heading">從一個接點，<br>閱讀一座市場。</h2><p>13 個主案、2 張細部圖。以材料、構件與接合方式整理田野所見，圖面待核之處清楚分開。</p><a class="editorial-link" href="#atlas">探索構築圖鑑 <span aria-hidden="true">↗</span></a><a class="editorial-link" href="#materials">材料與攤位分析 <span aria-hidden="true">↗</span></a><p class="small">15攤觀察、22種市場構件、21類長安街構件分列；市售規格不等於田野實測。</p></div></section>
 <section class="editorial-section" aria-labelledby="manual-home-title"><div class="section-head"><div><span class="kicker">02　MAKING / MANUALS</span><h2 id="manual-home-title">設計與組裝說明書</h2></div><p>研究設計原型、構件與組裝步驟。整理原版 PDF；未實測，不作施工安全保證。</p></div><div class="home-manual-grid" id="homeManuals"></div><a class="editorial-link" href="#design/manual">查看所有說明書 <span aria-hidden="true">↗</span></a></section>
@@ -724,7 +741,7 @@ function remember(b){b.updated=new Date().toLocaleDateString('sv-SE');own[b.id]=
 function count(){$('done').textContent=BOOKS.filter(written).length;$('total').textContent=BOOKS.length}
 
 /* ---- 選單與首頁 ---- */
-$('navAll').textContent=BOOKS.length;$('navAtlas').textContent=ITEMS.filter(i=>i.status==='case').length;$('ctaAtlas').textContent='看 '+ITEMS.filter(i=>i.status==='case').length+' 個攤位';
+$('navAll').textContent=BOOKS.length;$('navAtlas').textContent=ITEMS.filter(i=>i.status==='case').length;
 $('navKinds').innerHTML=KINDS.map(k=>`<a class="nav-link" data-kind="${k[0]}" href="#library/${k[0]}"><span class="dot" style="--c:${k[3]}"></span>${esc(k[1])}<span class="n">${BOOKS.filter(b=>b.category===k[0]).length}</span></a>`).join('');
 $('aboutBooks').textContent=`研究用到的書和論文，共 ${BOOKS.length} 筆，分成六類。每一筆先放一個帶著讀的問題，心得摘自閱讀筆記，寫好以後放在同一頁。`;
 const mini=i=>`<a class="mini" href="#atlas/${i.id}"><img src="${THUMB[i.id]}" alt="" width="132" height="94">${esc(i.title)}</a>`;
@@ -939,8 +956,9 @@ const PLAY=JSON.parse($('play').textContent),scene=$('scene');
 const doc=q=>PLAY.replace('<head>','<head><script>window.__q="'+q+'"<\/script>').replaceAll('location.search','(window.__q||"")');
 let paused=calm,loaded=false,ready=false,failed=false,timer=0,scenePending=false,userPaused=false;
 const tell=on=>{if(loaded&&scene.contentWindow)scene.contentWindow.postMessage({type:'ET_SCENE_ACTIVE',active:on},'*')};
-function startScene(){if(paused||document.hidden||$('page-home').hidden){tell(false);return}if(!loaded){if(scenePending)return;scenePending=true;requestAnimationFrame(()=>setTimeout(()=>{scenePending=false;if(paused||document.hidden||$('page-home').hidden||loaded)return;loaded=true;scene.srcdoc=doc('?bg=1');timer=setTimeout(()=>{if(!ready){failed=true;paused=true;label()}},25000);tell(true)},0));return}tell(true)}
-function label(){const m=$('motion');m.textContent=failed?'▶ 重試動態':paused?'▶ 播放動態':'Ⅱ 暫停動態';m.setAttribute('aria-pressed',String(paused))}
+function startScene(){if(paused||document.hidden||$('page-home').hidden){tell(false);return}if(!loaded){if(scenePending)return;scenePending=true;requestAnimationFrame(()=>setTimeout(()=>{scenePending=false;if(paused||document.hidden||$('page-home').hidden||loaded)return;loaded=true;scene.src='lab/play.html?bg=1&v=stable1228b';timer=setTimeout(()=>{if(!ready){failed=true;paused=true;label()}},25000);tell(true)},0));return}tell(true)}
+function label(){const m=$('motion');m.textContent=failed?'↻ 重試':paused?'▶ 播放':'Ⅱ 暫停';m.setAttribute('aria-label',failed?'重試動態':paused?'播放動態':'暫停動態');m.setAttribute('aria-pressed',String(paused))}
+scene.addEventListener('load',()=>{if(loaded)tell(!paused&&!document.hidden&&!$('page-home').hidden)});
 addEventListener('message',e=>{if(e.source!==scene.contentWindow||e.data?.type!=='ET_PREVIEW_READY')return;clearTimeout(timer);failed=false;if(!ready){ready=true;scene.classList.add('ready')}label();startScene()});
 $('motion').addEventListener('click',()=>{if(failed){failed=loaded=ready=false;scene.classList.remove('ready');paused=false}else paused=!paused;userPaused=paused;label();paused?tell(false):startScene()});
 motionMedia.addEventListener('change',e=>{paused=e.matches||userPaused;label();paused?tell(false):startScene()});
