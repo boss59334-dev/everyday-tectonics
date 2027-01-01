@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材料選品｜非建築天地</title><meta name="description" content="從常民構築的田野語彙到可核對的尺寸型錄、材料選品與詢價清單。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="brand"><a href="../index.html#home">非建築天地</a><span>／材料選品</span></div><nav aria-label="網站導覽"><a href="../index.html#atlas">構築圖鑑</a><button id="openBom" class="plain" type="button">詢價清單 <span id="bomBadge" class="count-badge">0</span></button></nav></header>
+<main>
+<section class="intro"><p class="kicker">MATERIALS / FIELD SELECTION</p><h1>材料選品</h1><p>從攤位構件出發，查找市售規格、組合材料、整理詢價清單。</p><div class="intro-actions"><button id="demo" class="primary" type="button">攤位 007 示範清單 <span>↗</span></button><span class="muted">19 類・398 筆原商品資料・74 筆歷史刊登</span><a class="research-link" href="../index.html#materials">研究材料與攤位分析 ↗</a></div></section>
+<section class="controls" aria-labelledby="catalogTitle"><div class="filter-top"><h2 id="catalogTitle">依材料分類</h2><div class="searchbox"><label class="sr-only" for="search">搜尋商品、型號、規格或供應商</label><input type="search" id="search" placeholder="搜尋品類、型號、規格" autocomplete="off"><button type="button" id="clearSearch" aria-label="清除搜尋">×</button></div></div><nav id="groups" class="groups" aria-label="材料大分類"></nav><nav id="categories" class="categories" aria-label="材料細分類"></nav><div class="catalog-meta"><p id="resultCount" role="status"></p><label class="switch"><input id="allSpecs" type="checkbox"> 顯示完整規格資料</label></div></section>
+<section id="grid" class="grid" aria-label="材料商品"></section><button id="more" class="more" type="button" hidden>載入更多商品</button>
+<section class="notes"><h2>從觀察到選材</h2><p>市售尺寸不是田野實測；圖片未補前留白，不使用第三方原圖。價格為來源頁當時顯示或歷史紀錄，不代表當前成交價、現貨及可組裝性。加入清單僅為詢價，未送出訂單。</p></section>
+</main>
+<div id="backdrop" class="backdrop" hidden></div>
+<section id="detail" class="drawer" role="dialog" aria-modal="true" aria-label="商品規格" hidden><div class="drawer-top"><span class="kicker">PRODUCT SPECIFICATION</span><button class="close" id="closeDetail" type="button" aria-label="關閉商品規格">×</button></div><div id="detailInner"></div></section>
+<section id="bom" class="drawer bom-drawer" role="dialog" aria-modal="true" aria-label="詢價清單" hidden><div class="drawer-top"><span class="kicker">BILL OF MATERIALS</span><button class="close" id="closeBom" type="button" aria-label="關閉詢價清單">×</button></div><h2>詢價清單</h2><p class="muted">填寫確認的單價與數量；未知單價不計入已知小計。</p><div id="demoNote" class="alert" hidden></div><div class="summary"><div><span>已知小計</span><strong id="subtotal">NT$ 0</strong></div><p id="unknown"></p><p class="muted">未含運費、稅費、未確認材料及施工費；並非正式報價。</p></div><div id="bomRows"></div><div class="bom-actions"><button id="downloadCsv" class="primary">下載詢價 CSV</button><button id="copyQuote" class="secondary">複製詢價單</button><button id="clearBom" class="plain">清空清單</button></div><p id="copyStatus" role="status" class="muted"></p></section>
+<div id="toast" role="status" class="toast" hidden></div>
+<footer><div><strong>非建築天地</strong><p>常民構築研究與資料整理。</p></div><div><strong>聯絡與支持</strong><a href="https://github.com/boss59334-dev" target="_blank" rel="noopener noreferrer">公開 GitHub ↗</a><a href="https://github.com/boss59334-dev/everyday-tectonics" target="_blank" rel="noopener noreferrer">網站專案 ↗</a><p>本頁不收款、不發送訂單或私密資料。</p></div></footer>
+<script src="data.js"></script><script src="category-images.js"></script><script src="shop.js"></script>
+</body></html>
