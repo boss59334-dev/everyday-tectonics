@@ -361,15 +361,38 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 
 /* R03 | same-site independent game route; original hero stays intact */
 .game-entry{margin-left:20px}.quickbar a[href="game/index.html"]{font-size:14px}@media(max-width:760px){.game-entry{margin-left:0}.quickbar a{font-size:13px;min-width:0;padding:0 2px}.sidebar .nav-link{overflow-wrap:anywhere}}
+/* 作品集：與既有站點共用字體、顏色和基本路由 */
+.portfolio-content{max-width:1180px;margin:auto}
+.portfolio-grid,.portfolio-plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.portfolio-card{border:1px solid var(--line);background:#fbf9f4}
+.portfolio-card-link{display:grid;min-width:0}
+.portfolio-card-link img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f2eee6}
+.portfolio-card-copy{padding:20px 24px}
+.portfolio-card-copy h2{font-size:clamp(23px,2vw,29px);margin:9px 0;line-height:1.35}
+.portfolio-card-copy p,.portfolio-summary,.portfolio-text p{font-size:16px;line-height:1.75}
+.portfolio-action,.portfolio-back,.portfolio-plate-link{display:inline-flex;align-items:center;min-height:44px}
+.portfolio-action,.portfolio-back{font-weight:650;color:#8b3e26}
+.portfolio-detail header{margin:24px 0}
+.portfolio-detail h1{font-size:clamp(34px,5vw,66px);line-height:1.18;margin:15px 0}
+.portfolio-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-block:1px solid var(--line);padding:16px 0;margin:28px 0}
+.portfolio-meta dt{font-size:14px;color:var(--muted)}.portfolio-meta dd{margin:5px 0 0;font-size:16px;overflow-wrap:anywhere}
+.portfolio-text{max-width:76ch}.portfolio-plates{margin:32px 0}
+.portfolio-plates figure{min-width:0;margin:0;border:1px solid var(--line);background:#fbf9f4}
+.portfolio-plate-link{display:block}.portfolio-plates img{display:block;width:100%;height:auto;object-fit:contain}
+.portfolio-plates figcaption{padding:14px;font-size:14px;line-height:1.6}
+.portfolio-plates figcaption a{color:#8b3e26;text-decoration:underline;display:inline-flex;min-height:44px;align-items:center}
+#homePortfolio:empty{display:none}
+#homePortfolio{max-width:560px;margin-bottom:18px}
+@media(max-width:760px){.portfolio-grid,.portfolio-plates,.portfolio-meta{grid-template-columns:1fr}.portfolio-card-copy{padding:16px}.portfolio-plates{gap:18px}.quickbar a{letter-spacing:0}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
-<header class="topbar"><a href="#home">常民構築實驗</a><button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="開啟選單">☰</button><nav class="quickbar" aria-label="直達"><a data-quick="atlas" href="#atlas">攤位</a><a data-quick="materials" href="#materials">材料</a><a data-quick="design" href="#design/manual">組裝手冊</a><a data-quick="library" href="#library">書庫</a><a href="game/index.html" aria-label="三蘆市場 LAB 構築遊戲">遊戲</a></nav></header>
+<header class="topbar"><a href="#home">常民構築實驗</a><button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="開啟選單">☰</button><nav class="quickbar" aria-label="直達"><a data-quick="atlas" href="#atlas">攤位</a><a data-quick="materials" href="#materials">材料</a><a data-quick="design" href="#design/manual">組裝手冊</a><a data-quick="portfolio" href="#portfolio">作品集</a><a data-quick="library" href="#library">書庫</a><a href="game/index.html" aria-label="三蘆市場 LAB 構築遊戲">遊戲</a></nav></header>
 <button class="mobile-backdrop" id="mobileBackdrop" aria-label="關閉選單" hidden></button>
 <aside id="sidebar" class="sidebar"><button type="button" id="sideClose" class="side-close" aria-label="關閉選單">關閉 ×</button>
 <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M20 3 36 12 36 28 20 37 4 28 4 12zM4 12l16 9 16-9M20 21v16M11 16v9l9 5M29 16v9l-9 5M11 8l18 10M29 8 11 18"/></svg></div><p class="site-label">常民構築<br>實驗</p></div>
-<nav aria-label="主要選單"><div class="nav-group"><p class="nav-group-label">探索 / Explore</p><a class="nav-link" data-page="home" href="#home">首頁</a><a class="nav-link" data-page="atlas" href="#atlas">構築圖鑑<span class="n" id="navAtlas"></span></a><a class="nav-link" data-page="materials" href="#materials">材料與攤位分析</a><a class="nav-link" data-page="design" href="#design">設計紀錄與手冊</a><a class="nav-link" data-page="lab" href="#lab">構築實驗室</a><a class="nav-link" href="game/index.html">三蘆市場 LAB／構築遊戲</a></div>
+<nav aria-label="主要選單"><div class="nav-group"><p class="nav-group-label">探索 / Explore</p><a class="nav-link" data-page="home" href="#home">首頁</a><a class="nav-link" data-page="atlas" href="#atlas">構築圖鑑<span class="n" id="navAtlas"></span></a><a class="nav-link" data-page="materials" href="#materials">材料與攤位分析</a><a class="nav-link" data-page="design" href="#design">設計紀錄與手冊</a><a class="nav-link" data-page="portfolio" href="#portfolio">作品集</a><a class="nav-link" data-page="lab" href="#lab">構築實驗室</a><a class="nav-link" href="game/index.html">三蘆市場 LAB／構築遊戲</a></div>
 <div class="nav-group"><p class="nav-group-label">閱讀 / Reading</p><a class="nav-link" data-page="library" href="#library">文獻書庫<span class="n" id="navAll"></span></a><div id="navKinds"></div></div>
 <div class="nav-group"><a class="nav-link" data-page="about" href="#about">關於</a></div></nav>
 <div class="sidebar-foot" id="sideFoot" hidden><button class="tidy" id="tidy" aria-pressed="false">整理網站</button><p class="private-note">私下試用 · 未上線</p></div></aside>
@@ -379,6 +402,7 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 <div class="content editorial-home">
 <section class="editorial-feature" aria-labelledby="field-heading"><a class="editorial-image" href="#atlas/atlas-008"><img id="homeAtlasPlate" width="1280" height="912" loading="lazy" decoding="async" alt="魚攤原圖版：長金屬檯與檯面構築"><span class="image-caption">FIELD ATLAS / 008 · 無比例軸測示意</span></a><div class="editorial-copy"><span class="kicker">01　FIELD ATLAS</span><h2 id="field-heading">從一個接點，<br>閱讀一座市場。</h2><p>13 個主案、2 張細部圖。以材料、構件與接合方式整理田野所見，圖面待核之處清楚分開。</p><a class="editorial-link" href="#atlas">探索構築圖鑑 <span aria-hidden="true">↗</span></a><a class="editorial-link" href="#materials">材料與攤位分析 <span aria-hidden="true">↗</span></a><p class="small">15攤觀察、22種市場構件、21類長安街構件分列；市售規格不等於田野實測。</p></div></section>
 <section class="editorial-section" aria-labelledby="manual-home-title"><div class="section-head"><div><span class="kicker">02　MAKING / MANUALS</span><h2 id="manual-home-title">設計與組裝說明書</h2></div><p>研究設計原型、構件與組裝步驟。整理原版 PDF；未實測，不作施工安全保證。</p></div><div class="home-manual-grid" id="homeManuals"></div><a class="editorial-link" href="#design/manual">查看所有說明書 <span aria-hidden="true">↗</span></a></section>
+<section class="editorial-section" aria-labelledby="portfolio-home-title"><div class="section-head"><div><span class="kicker">PORTFOLIO</span><h2 id="portfolio-home-title">作品集</h2></div><p>設計課程中的作品與發展過程。</p></div><div id="homePortfolio"></div><a class="editorial-link" href="#portfolio">瀏覽作品集 <span aria-hidden="true">↗</span></a></section>
 <section class="editorial-section" aria-labelledby="read-home-title"><div class="section-head"><div><span class="kicker">03　READING / MAKING</span><h2 id="read-home-title">從閱讀到實作</h2></div><p>六個主題的研究書目與已公開閱讀心得。</p></div><div class="quick-cards" id="latest"></div><a class="editorial-link" href="#library">進入文獻書庫 <span aria-hidden="true">↗</span></a></section>
 <section class="editorial-footer"><span class="kicker">04　EXPERIMENT</span><h2>讓構件成為一種方法。</h2><p>使用虛構的市場與街道模型試搭組合，不取代田野記錄。</p><a class="editorial-link" href="#lab">構築實驗室（原動態示範） <span aria-hidden="true">↗</span></a><a class="editorial-link game-entry" href="game/index.html">三蘆市場 LAB／構築遊戲 <span aria-hidden="true">↗</span></a><p class="small">同站構築遊戲入口；遊戲以去識別化的生成資料操作，不公開私人原始資料。</p></section>
 </div></section>
@@ -401,6 +425,7 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 <noscript>請開啟 JavaScript 以使用圖鑑搜尋。</noscript>
 </section>
 <section id="page-materials" class="page" hidden><header class="subhead"><span class="kicker">MATERIALS / FIELD RECORDS</span><h1>材料與攤位分析</h1><p>從照片判讀辨識材料、構件和空間關係；候選市售規格獨立列出。所有未量測的尺寸、牌號與接點均不當作現場測值。</p></header><div class="content material-content"><aside class="material-boundary" role="note"><strong>資料邊界</strong><p>15 筆攤位判讀（13 筆有圖鑑主案）、22 種市場構件、21 類長安街構件與 73 筆觀察。市售資料為 8 個候選構件與 58 筆賣家規格；現場尺寸未實測。照片與私有原表不公開。原材料表僅作來源對照。</p></aside><div class="material-controls"><label class="search" for="materialSearch"><span aria-hidden="true">⌕</span><input type="search" id="materialSearch" placeholder="搜尋材料、構件、攤位或編號" autocomplete="off"></label><button type="button" class="button" id="materialClear">清除搜尋</button></div><nav class="material-tabs" id="materialTabs" aria-label="材料資料分類"></nav><p id="materialCount" role="status" class="count"></p><div id="materialResults" class="material-list"></div><p class="small">編號沿用原研究表，圖鑑連結只在已確認對位時提供；未對位的紀錄不造圖。</p></div></section>
+<section id="page-portfolio" class="page" hidden><header class="subhead" id="portfolioHeader"><span class="kicker">PORTFOLIO / SELECTED WORK</span><h1>作品集</h1><p>設計課程中的作品，以及從構想到圖面發展的過程。</p></header><div class="content portfolio-content" id="portfolioContent"></div></section>
 <section id="page-library" class="page" hidden><header class="subhead"><h1 id="libTitle">文獻書庫</h1><p class="kindq" id="libLead"></p></header><div class="content"><div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="bookSearch" type="search" aria-label="搜尋書庫" placeholder="搜尋書名、作者、心得"></label><button type="button" class="button book-clear" id="bookClear" aria-label="清除書庫搜尋">清除搜尋</button></div><div class="chips" id="kindChips"></div><p id="bookCount" class="count" role="status"></p><div class="library-layout" id="lib"><div class="left"><div class="booklist" id="books"></div></div><article class="book-detail" id="bookDetail"></article></div></div></section>
 <section id="page-design" class="page" hidden><header class="subhead slim"><h1 id="dTitle"></h1><p id="dLead"></p></header><div class="content"><div class="two"><div><div class="stage" id="stage" tabindex="0" role="img" aria-label="年份字牌的示意模型，可以左右拖曳轉動"><div class="obj" id="obj"></div></div><div class="views" id="views"></div><p class="cap2" id="viewText" role="status"></p><p class="small">示意模型，比例和字體都不是實際的尺寸。左右拖曳可以轉。</p></div><div class="dtext" id="dText"></div></div></div>
 <div class="content manual-section" id="manuals" tabindex="-1"><div class="section-head"><div><span class="kicker">MAKING / 2026.12.30</span><h2>原版組裝說明書</h2></div><p>拱架、衣櫃與吊掛空間構築。原始文件與對應圖紙一併整理。</p></div><aside class="manual-warning" role="note"><strong>研究原型，不是施工許可或安全認證。</strong><span>構件尚未實際驗證承載與固定安全。禁止直接搭建、站人或攀爬；須經合格結構專業人員審核現場及完整受力條件。原檔估算不作承載保證。</span></aside><div class="manual-tools"><div class="manual-tabs" id="manualTabs" aria-label="說明書分類"></div><p id="manualCount" role="status"></p></div><div id="manualCards" class="manual-grid"></div><p class="small manual-note">PDF 保留原始位元組，初次開啟網站與分類不下載 PDF；點閱或下載選中的原文件。</p></div></section>
@@ -921,6 +946,18 @@ $('motion').addEventListener('click',()=>{if(failed){failed=loaded=ready=false;s
 motionMedia.addEventListener('change',e=>{paused=e.matches||userPaused;label();paused?tell(false):startScene()});
 document.addEventListener('visibilitychange',()=>document.hidden?tell(false):startScene());
 
+/* ---- 作品集：僅已確認可公開之原作 ---- */
+const PORTFOLIO = [{"id":"campus-festival-2025","title":"臨時性都市空間——以淡江校園節慶為例｜暫．場","period":"2025 春｜大四下設計提案","author":"邱之杉","date":"2025 年 3–6 月","summary":"以淡江校園節慶為例，思考日常校園在特殊時刻如何成為共享活動場域。","sections":[{"title":"設計構想","body":"以校園節慶為題，運用跨域工作室、夜間表演市集和臨時創作實驗場，藉由廊架、既有廣場與不同時段的活動，探索日常校園轉化為共享場所的可能。這是設計提案，非已建成或已舉行的活動。"},{"title":"發展過程","body":"2025 年 3 月 30 日交流評圖提出「臨時性都市空間——以淡江校園節慶為例」；6 月發展校園配置、構築架子與空間渲染，6 月 8 日海報以「暫．場」呈現同一方案。"}],"images":[{"src":"objects/portfolio-campus-2025-cover.webp","width":1200,"height":675,"alt":"黃昏光線下的木色柱梁廊架與校園空間設計渲染","caption":"空間情境｜2025年6月8日設計渲染，非現場照片。"},{"src":"objects/portfolio-campus-2025-plan.webp","width":1200,"height":675,"alt":"淡江校園配置模型鳥瞰，展示既有量體、動線與設計架廊","caption":"校園配置｜設計模型索引圖，非實測竣工圖。"}]}];
+const portfolioHref=id=>'#portfolio/'+encodeURIComponent(id);
+const portfolioImage=(img,alt,extra='')=>'<img src="'+esc(img.src)+'" alt="'+esc(alt)+'" width="'+img.width+'" height="'+img.height+'" loading="lazy" decoding="async" '+extra+'>';
+function portfolioCard(w){const im=w.images[0];return '<article class="portfolio-card"><a href="'+portfolioHref(w.id)+'" class="portfolio-card-link">'+(im?portfolioImage(im,im.alt):'')+'<div class="portfolio-card-copy"><span class="kicker">'+esc(w.period)+'</span><h2>'+esc(w.title)+'</h2><p>'+esc(w.summary)+'</p><span class="portfolio-action">查看作品與過程 ↗</span></div></a></article>'}
+function renderHomePortfolio(){$('homePortfolio').innerHTML=PORTFOLIO.length?portfolioCard(PORTFOLIO[0]):''}
+function renderPortfolio(id){const w=PORTFOLIO.find(x=>x.id===id);const h=$('portfolioHeader'),c=$('portfolioContent');h.hidden=!!w;
+ if(!w){c.innerHTML=(id?'<p role="status">找不到此作品，以下是已公開的作品。</p>':'')+(PORTFOLIO.length?'<div class="portfolio-grid">'+PORTFOLIO.map(portfolioCard).join('')+'</div>':'<p class="portfolio-empty">作品整理中，目前尚無確認可公開的項目。</p>');return '作品集';}
+ c.innerHTML='<a class="portfolio-back" href="#portfolio">← 返回作品集</a><article class="portfolio-detail"><header><span class="kicker">'+esc(w.period)+'</span><h1 tabindex="-1">'+esc(w.title)+'</h1><p class="portfolio-summary">'+esc(w.summary)+'</p></header><dl class="portfolio-meta"><div><dt>設計課程／階段</dt><dd>'+esc(w.period)+'</dd></div><div><dt>設計者</dt><dd>'+esc(w.author)+'</dd></div><div><dt>資料時間</dt><dd>'+esc(w.date)+'</dd></div></dl>'+w.sections.map(sec=>'<section class="portfolio-text"><h2>'+esc(sec.title)+'</h2><p>'+esc(sec.body)+'</p></section>').join('')+'<div class="portfolio-plates">'+w.images.map(im=>'<figure><a class="portfolio-plate-link" href="'+esc(im.src)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(im.alt+'；開啟原比例網頁圖面')+'">'+portfolioImage(im,im.alt)+'</a><figcaption>'+esc(im.caption)+' <a href="'+esc(im.src)+'" target="_blank" rel="noopener noreferrer">開啟原比例網頁圖面 ↗</a></figcaption></figure>').join('')+'</div><a class="portfolio-back" href="#portfolio">← 返回作品集</a></article>';
+ return w.title;
+}
+
 /* ---- 選單與換頁 ---- */
 const side=$('sidebar');
 const drawerTargets=()=>[...side.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex="0"]')].filter(x=>x.getClientRects().length&&!x.closest('[hidden]'));
@@ -935,7 +972,7 @@ document.addEventListener('focusin',e=>{if(side.classList.contains('open')&&smal
 small.addEventListener('change',closeMenu);side.addEventListener('click',e=>{if(e.target.closest('a')){closeMenu();if(small.matches)$('main').focus({preventScroll:true})}});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();$('main').focus()});
 history.scrollRestoration='manual';
-const PAGES=['home','atlas','materials','design','library','lab','talk','about'],spot={};let clicked=false,here=null,back=false,atHash='';
+const PAGES=['home','atlas','materials','design','portfolio','library','lab','talk','about'],spot={};let clicked=false,here=null,back=false,atHash='';
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l){back=false;clicked=true;if(here!==null)spot[here]=scrollY}},true);
 addEventListener('popstate',()=>{back=!clicked;clicked=false});
 addEventListener('scroll',()=>{if(here!==null)spot[here]=scrollY},{passive:true});
@@ -954,6 +991,7 @@ function route(stay){
   $('lib').classList.toggle('one',a==='book');$('page-library').classList.toggle('solo',a==='book');detail(byId(book));title=a==='book'?byId(arg)?.title:kind?kindOf(kind)[1]:'文獻書庫';
  }
  if(p==='materials'){materialKind=MATERIAL_GROUPS.some(g=>g.key===arg)?arg:'cases';const q=new URLSearchParams(location.hash.split('?').slice(1).join('?')).get('q')||'';$('materialSearch').value=q;renderMaterials();title='材料與攤位分析'}
+ if(p==='portfolio'){title=renderPortfolio(arg);}
  if(p==='about')title='關於';
  if(p==='design'){renderDesign();renderManuals();title=arg==='manual'?'組裝說明書':DESIGNS[0].title}else spin(false);
  if(p==='talk'){renderTalk(arg);title='留言'}
@@ -967,7 +1005,7 @@ function route(stay){
  else scrollTo(0,stay===true||same?y:back?(spot[h]||0):0);
  back=false;here=h;
 }
-addEventListener('hashchange',()=>route());narrow.addEventListener('change',()=>route(true));count();$('latest').innerHTML=latest();loadTalk();route();
+addEventListener('hashchange',()=>route());narrow.addEventListener('change',()=>route(true));count();$('latest').innerHTML=latest();renderHomePortfolio();loadTalk();route();
 
 </script>
 </body></html>
