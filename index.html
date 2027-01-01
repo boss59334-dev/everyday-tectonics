@@ -401,6 +401,12 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 #hero .hero-content h1{font-size:22px;line-height:1.2}
 #hero .hero-controls{right:12px;bottom:16px}
 #hero .hero-play,#hero .motion{font-size:13px;padding:0 12px}}
+/* 原有較寫實AI圖版中央視覺區：只做非破壞性CSS裁邊，原JPG與已核SVG均保留。 */
+.direct-visual{display:block;aspect-ratio:4/3;overflow:hidden;width:100%;background:#fbf9f4}.direct-visual img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important;max-width:none!important;margin:0!important}.historical-visual{display:block;width:100%;overflow:hidden;background:#fbf9f4}.historical-visual img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important;aspect-ratio:auto!important;margin:0!important}.historical-open{color:#8b3e26;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}.legacy-visual{position:relative;display:block;aspect-ratio:var(--legacy-aspect);width:100%;overflow:hidden;background:#fbf9f4}
+.legacy-visual>img{position:absolute!important;display:block!important;inset:auto!important;top:var(--legacy-y)!important;left:var(--legacy-x)!important;width:var(--legacy-w)!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important;margin:0!important}
+.legacy-figure{margin:0}.legacy-figure figcaption{font-size:14px;line-height:1.65;color:var(--muted);margin:8px 0 14px}.legacy-mark{background:#eee8d9!important;color:#715327!important}
+.legacy-vector{margin:10px 0 16px;border:1px solid var(--line);padding:8px 12px}.legacy-vector summary{font-weight:650;min-height:44px;padding:10px 0;cursor:pointer;color:#8b3e26}.legacy-vector figure{margin:0}
+#atCards .legacy-visual{max-height:none}
 </style>
 </head>
 <body>
@@ -436,7 +442,7 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
   <div id="atSelected"></div>
   <div class="at-summary" id="atResults" tabindex="-1"><strong role="status" id="atCount"></strong><span id="atNote"></span><button type="button" id="atReset" data-reset>清除全部</button></div>
   <div id="atCards"></div>
-  <div class="at-end"><span>圖面依田野照片簡化繪製，僅供比對構件位置。<a href="#about">判讀原則</a></span><button type="button" data-top>回到篩選</button></div>
+  <div class="at-end"><span>舊AI渲染供視覺閱讀，比例、尺寸、舊圖標註不作實測證據。<a href="#about">判讀原則</a></span><button type="button" data-top>回到篩選</button></div>
 </div>
 <div id="atSingle" class="at-wrap" hidden></div>
 <noscript>請開啟 JavaScript 以使用圖鑑搜尋。</noscript>
@@ -571,14 +577,22 @@ window.ET_SVG={"atlas-001":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3
   }
   const plateQA={"atlas-001":["待核","X形籃架可見；綠籃孔格、凸邊與桶位置須對照原照。"],"atlas-002":["照片核對修正版","照片核對：外伸透光頂棚、獨立罩框、輪組、彎桿短連件及旁高櫃鋼瓶已修正；燃氣管路與固定方式未推定。 本圖無比例局部示意，非實測工程圖。"],"atlas-003":["照片核對修正版","照片核對：兩棚轉角方向、底側折臂及不同衣架底座已修正；既有架構、錨固與遮蔽省略，不表示懸浮。 本圖無比例局部示意，非實測工程圖。"],"atlas-004":["照片核對修正版","照片核對：前左外露開架、右雙門櫃和低位泡棉箱承於下層板面已修正；固定方式未量測。 本圖無比例局部示意，非實測工程圖。"],"atlas-005":["照片核對修正版","照片核對：前方兩紙箱及棕板檯異質支承已修正；隱藏支承、接點未量測。 本圖無比例局部示意，非實測工程圖。"],"atlas-006":["照片核對修正版","照片核對：紅、橙、藍、綠網籃位置與異質箱腳已修正；遮蔽及固定方式未量測。 本圖無比例局部示意，非實測工程圖。"],"atlas-007":["待核","前倒置容器及後方藍桶上覆關係待區分。"],"atlas-008":["示意","保留金屬長檯及檯面材料；排水孔、坡度、排液終點未確認。"],"atlas-009":["照片核對修正版","照片核對：左紅網墊、右紅淺盤及兩透明袋卷已修正；尺寸與隱蔽接點未量測。 本圖無比例局部示意，非實測工程圖。"],"atlas-010":["待核","綠檯裙連續折角與局部支承，不推斷對稱腳架。"],"atlas-011":["照片核對修正版","照片核對：左開架、藍淺盤、白牌、綠圓盆、黃矩形籃與後紅盆已修正；遮蔽處不推定。 本圖無比例局部示意，非實測工程圖。"],"atlas-012":["照片核對修正版","照片核對：與011同案的局部檯面盆籃已修正；局部不代表完整攤位。 本圖無比例局部示意，非實測工程圖。"],"atlas-013":["照片核對修正版","照片核對：紅網墊、橙箱、多道掛桿與各高度吊鉤已修正；數量、材質與承重未量測。 本圖無比例局部示意，非實測工程圖。"],"atlas-014":["照片核對修正版","照片核對：多列桿件與不同高度吊鉤局部已修正；示意J形不代表實際鎖固詳圖。 本圖無比例局部示意，非實測工程圖。"],"atlas-015":["照片核對修正版","照片核對：低層異質紙箱／網籃及後板台已修正；既有架構及牌卡支承省略，非懸浮。 本圖無比例局部示意，非實測工程圖。"]};
   function plateFlag(r){const q=plateQA[r.objectid];return q?'<span class="plate-state '+(q[0]==="待更正"?"needs-fix":"")+'">'+html(q[0]==='待核'?'圖面待複核':q[0]==='照片核對修正版'?'照片核對':q[0])+'</span>':'';}
+  const LEGACY_RENDER_REGIONS={"atlas-001":{"l":561,"t":31,"r":1060,"b":635,"w":1536,"h":1024},"atlas-002":{"l":561,"t":26,"r":1083,"b":620,"w":1536,"h":1024},"atlas-003":{"l":522,"t":36,"r":1075,"b":620,"w":1536,"h":1024},"atlas-004":{"l":515,"t":46,"r":1060,"b":645,"w":1536,"h":1024},"atlas-005":{"l":507,"t":36,"r":1060,"b":640,"w":1536,"h":1024},"atlas-006":{"l":522,"t":67,"r":1060,"b":625,"w":1536,"h":1024},"atlas-007":{"l":477,"t":69,"r":1036,"b":617,"w":1491,"h":1055},"atlas-008":{"l":492,"t":69,"r":1036,"b":628,"w":1491,"h":1055},"atlas-009":{"l":492,"t":69,"r":1044,"b":633,"w":1491,"h":1055},"atlas-010":{"l":477,"t":69,"r":1044,"b":633,"w":1491,"h":1055},"atlas-011":{"l":462,"t":42,"r":1074,"b":601,"w":1491,"h":1055},"atlas-012":{"l":477,"t":69,"r":1044,"b":633,"w":1491,"h":1055},"atlas-013":{"l":477,"t":69,"r":1044,"b":633,"w":1491,"h":1055},"atlas-014":{"l":462,"t":69,"r":1044,"b":633,"w":1491,"h":1055},"atlas-015":{"l":477,"t":69,"r":1044,"b":633,"w":1491,"h":1055}};
+  const ORIGINAL_RENDER_IDS=new Set(["atlas-001", "atlas-002", "atlas-003", "atlas-004", "atlas-005", "atlas-006", "atlas-007", "atlas-008", "atlas-009", "atlas-010", "atlas-011", "atlas-013"]);
+  function legacyLabel(r){return ORIGINAL_RENDER_IDS.has(r.objectid)?'既有AI渲染':'歷史圖版'}
+  function legacyDrawing(r,loading='lazy'){
+    if(ORIGINAL_RENDER_IDS.has(r.objectid))return '<span class="direct-visual"><img src="objects/'+html(r.objectid)+'-render.webp" width="1448" height="1086" loading="'+loading+'" decoding="async" alt="'+html(r.title+'：2026年5月27日既有AI輔助視覺圖，非現場實測或已驗證3D模型')+'"></span>';
+    const c=LEGACY_RENDER_REGIONS[r.objectid];if(!c)return '';
+    return '<span class="historical-visual"><img src="objects/'+html(r.objectid)+'.jpg" width="'+c.w+'" height="'+c.h+'" loading="'+loading+'" decoding="async" alt="'+html(r.title+'：完整既有歷史圖版，舊尺寸及標註不作實測證據')+'"></span>';
+  }
   function drawing(r,loading='lazy') {
     return '<img src="'+window.ET_SVG[r.objectid]+'" alt="'+html(r.title+'構築示意，'+r.focus)+'" loading="'+loading+'" decoding="async" width="1280" height="912">';
   }
   function card(r) {
     const extra = children.get(r.objectid);
     return '<article class="at-card" id="card-'+html(r.objectid)+'"><a class="at-open" href="'+html(url(r.objectid))+'">'+
-      '<div class="at-id"><span class="at-num">'+html(code(r))+'</span><span>'+html(r.location)+'</span>'+plateFlag(r)+'</div>'+
-      '<h2 class="at-card-title">'+html(r.title)+'</h2>'+drawing(r)+'<span class="at-card-caption">田野照片判讀 · 無比例示意</span><p>'+html(r.focus)+'</p></a>'+
+      '<div class="at-id"><span class="at-num">'+html(code(r))+'</span><span>'+html(r.location)+'</span><span class="plate-state legacy-mark">'+legacyLabel(r)+'</span></div>'+
+      '<h2 class="at-card-title">'+html(r.title)+'</h2>'+legacyDrawing(r)+'<span class="at-card-caption">'+legacyLabel(r)+' · 比例／尺寸非實測</span><p>'+html(r.focus)+'</p></a>'+
       '<div class="at-tags">'+[...split(r.parts).slice(0,2).map(v=>tag('parts',v)),...split(r.methods).slice(0,1).map(v=>tag('methods',v))].join('')+'</div>'+
       (extra.length?'<div class="at-children">'+extra.map(d=>link(d,'細部 '+label(d))).join('')+'</div>':'')+'</article>';
   }
@@ -622,10 +636,10 @@ window.ET_SVG={"atlas-001":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3
       (pos>=0?'<div>'+neighbor(pos-1,'上一攤')+neighbor(pos+1,'下一攤')+'</div>':'')+'</nav>'+
       '<div class="at-title"><div><span class="kicker">ATLAS　/　'+html(code(r))+'　/　'+(r.parent?'同案細部':'主案')+
       '</span><h1>'+html(r.title)+'</h1></div><p>'+tag('location',r.location)+tag('category',r.category)+'</p></div>'+
-      (plateQA[r.objectid]?'<aside class="plate-note" role="note"><strong>'+html(plateQA[r.objectid][0])+'</strong>　'+html(plateQA[r.objectid][1])+'</aside>':'')+
-      '<div class="at-spread"><div><figure><button id="atZoom" aria-label="縮放構築示意圖" aria-haspopup="dialog">'+drawing(r,'eager')+
+      (plateQA[r.objectid]?'<aside class="plate-note" role="note"><strong>'+html('下方構築向量示意：'+plateQA[r.objectid][0])+'</strong>　'+html(plateQA[r.objectid][1])+'</aside>':'')+
+      '<div class="at-spread"><div><figure class="legacy-figure">'+legacyDrawing(r,'eager')+'<figcaption>'+legacyLabel(r)+' · 非現場實測或已驗證3D模型。'+(ORIGINAL_RENDER_IDS.has(r.objectid)?'2026年5月27日既有主圖。':'完整既有歷史圖版，舊尺寸與標註不採為調查證據。')+'已核原分析及材料資料在下方。'+(ORIGINAL_RENDER_IDS.has(r.objectid)?'':' <a class="historical-open" href="objects/'+html(r.objectid)+'.jpg" target="_blank" rel="noopener noreferrer">查看完整歷史圖版 ↗</a>')+'</figcaption></figure><details class="legacy-vector"><summary>查看已核對的構築向量示意</summary><figure><button id="atZoom" aria-label="縮放構築示意圖" aria-haspopup="dialog">'+drawing(r,'eager')+
       '<span>放大 ＋</span></button><figcaption>田野照片判讀 · 無比例軸測示意 · 照片不公開<a download="'+html(r.filename)+'" href="'+window.ET_SVG[r.objectid]+
-      '">下載向量圖</a></figcaption></figure>'+links(same,r.parent?'回看主案':'看細部')+'</div>'+
+      '">下載向量圖</a></figcaption></figure></details>'+links(same,r.parent?'回看主案':'看細部')+'</div>'+
       '<div class="at-text"><h2>'+html(r.focus)+'</h2><p>'+html(r.description)+'</p>'+
       '<dl><dt>細部一</dt><dd>'+html(r.detail_a)+'</dd><dt>細部二</dt><dd>'+html(r.detail_b)+'</dd><dt>尺寸／接點待查</dt><dd>'+html(r.unconfirmed)+'</dd></dl>'+
       ['parts','methods'].map(k=>'<div class="at-tags"><b>'+html(facets[k])+'</b>'+split(r[k]).map(v=>tag(k,v)).join('')+'</div>').join('')+
