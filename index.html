@@ -360,7 +360,7 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 
 
 /* R03 | same-site independent game route; original hero stays intact */
- .quickbar a[data-quick="lab"]{font-size:14px}@media(max-width:760px){.game-entry{margin-left:0}.quickbar a{font-size:13px;min-width:0;padding:0 2px}.sidebar .nav-link{overflow-wrap:anywhere}}
+ .quickbar a[data-quick="lab"]{font-size:14px} @media(max-width:760px){.quickbar a[data-quick="lab"]{font-size:13px}.quickbar{gap:0}.quickbar a{padding-inline:3px}}@media(max-width:760px){.game-entry{margin-left:0}.quickbar a{font-size:13px;min-width:0;padding:0 2px}.sidebar .nav-link{overflow-wrap:anywhere}}
 /* 作品集：與既有站點共用字體、顏色和基本路由 */
 .portfolio-content{max-width:1180px;margin:auto}
 .portfolio-grid,.portfolio-plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
@@ -439,11 +439,11 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
-<header class="topbar"><a href="#home">非建築天地</a><button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="開啟選單">☰</button><nav class="quickbar" aria-label="直達"><a data-quick="atlas" href="#atlas">攤位</a><a data-quick="materials" href="shop/" aria-label="材料選品">材料</a><a data-quick="design" href="#design/manual">組裝手冊</a><a data-quick="portfolio" href="#portfolio">作品集</a><a data-quick="library" href="#library">書庫</a><a data-quick="lab" href="#lab" aria-label="構築實驗室">遊戲</a></nav></header>
+<header class="topbar"><a href="#home">非建築天地</a><button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="開啟選單">☰</button><nav class="quickbar" aria-label="直達"><a data-quick="home" href="#home">首頁</a><a data-quick="lab" href="#lab">構築實驗室</a><a data-quick="atlas" href="#atlas">攤位</a><a data-quick="materials" href="shop/" aria-label="材料選品">材料</a><a data-quick="design" href="#design/manual">組裝手冊</a><a data-quick="portfolio" href="#portfolio">作品集</a><a data-quick="library" href="#library">書庫</a></nav></header>
 <button class="mobile-backdrop" id="mobileBackdrop" aria-label="關閉選單" hidden></button>
 <aside id="sidebar" class="sidebar"><button type="button" id="sideClose" class="side-close" aria-label="關閉選單">關閉 ×</button>
 <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M20 3 36 12 36 28 20 37 4 28 4 12zM4 12l16 9 16-9M20 21v16M11 16v9l9 5M29 16v9l-9 5M11 8l18 10M29 8 11 18"/></svg></div><p class="site-label">非建築天地</p></div>
-<nav aria-label="主要選單"><div class="nav-group"><p class="nav-group-label">探索 / Explore</p><a class="nav-link" data-page="home" href="#home">首頁</a><a class="nav-link" data-page="atlas" href="#atlas">構築圖鑑<span class="n" id="navAtlas"></span></a><a class="nav-link" href="shop/">材料選品</a><a class="nav-link" data-page="materials" href="#materials" style="padding-left:22px;font-size:13px">研究材料與攤位分析</a><a class="nav-link" data-page="design" href="#design">設計紀錄與手冊</a><a class="nav-link" data-page="portfolio" href="#portfolio">作品集</a><a class="nav-link" data-page="lab" href="#lab">構築實驗室</a></div>
+<nav aria-label="主要選單"><div class="nav-group"><p class="nav-group-label">探索 / Explore</p><a class="nav-link" data-page="home" href="#home">首頁</a><a class="nav-link" data-page="lab" href="#lab">構築實驗室</a><a class="nav-link" data-page="atlas" href="#atlas">構築圖鑑<span class="n" id="navAtlas"></span></a><a class="nav-link" href="shop/">材料選品</a><a class="nav-link" data-page="materials" href="#materials" style="padding-left:22px;font-size:13px">研究材料與攤位分析</a><a class="nav-link" data-page="design" href="#design">設計紀錄與手冊</a><a class="nav-link" data-page="portfolio" href="#portfolio">作品集</a></div>
 <div class="nav-group"><p class="nav-group-label">閱讀 / Reading</p><a class="nav-link" data-page="library" href="#library">文獻書庫<span class="n" id="navAll"></span></a><div id="navKinds"></div></div>
 <div class="nav-group"><a class="nav-link" data-page="about" href="#about">關於</a></div></nav>
 <div class="sidebar-foot" id="sideFoot" hidden><button class="tidy" id="tidy" aria-pressed="false">整理網站</button><p class="private-note">私下試用 · 未上線</p></div></aside>
