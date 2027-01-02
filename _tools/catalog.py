@@ -50,7 +50,8 @@ TABLES = {
  'stall-materials': ('攤位材料', [
   ('列編號', 'id', 'text', '固定不改，例 atlas-007-m01'), ('攤位編號', 'stall', 'text', 'atlas-001 起'), ('分類', 'group', 'text', '支承、容器、遮蔽…'), ('名稱', 'name', 'text', ''), ('材質', 'material', 'text', '只寫看得出來的'),
   ('照片可見數量', 'qty', 'num', ''), ('同類品類', 'category', 'text', '對到「品類」表；沒有同類就留白'), ('指定品項', 'itemId', 'text', '已確認是哪一筆才填品項編號'),
-  ('待確認', 'pending', 'text', '例：型號、材質'), ('構件編號', 'ref', 'text', ''), ('清單名稱', 'quoteName', 'text', '填了就進這一攤的示範詢價清單')]),
+  ('待確認', 'pending', 'text', '例：型號、材質'), ('構件編號', 'ref', 'text', ''), ('清單名稱', 'quoteName', 'text', '填了就進這一攤的示範詢價清單'),
+  ('資料來源', 'source', 'text', '舊來源｜…＝母表建立前的判讀；併入母表後改填新來源')]),
 }
 
 # 「材料與五金製品總表」母表的欄位對照：(欄名, JSON 鍵, 型別)。母表改欄名只要改這裡；少一欄就停，不會默默漏掉。
@@ -264,7 +265,7 @@ def check(db, old=None):
         have = {spec_key(r) for r in db['specs']}
         for gone in sorted({spec_key(r) for r in old['specs']} - have): say('specs', gone, '原有規格不見了')
     for r in db['stall-materials']:
-        k = r.get('id'); need('stall-materials', r, k, 'stall', 'group', 'name')
+        k = r.get('id'); need('stall-materials', r, k, 'stall', 'group', 'name', 'source')
         if r.get('stall') not in stalls: say('stall-materials', k, f"沒有這個攤位：{r.get('stall')}")
         if r.get('category') and r['category'] not in names: say('stall-materials', k, f"沒有這個品類：{r['category']}")
         if r.get('itemId') and r['itemId'] not in items: say('stall-materials', k, f"沒有這個品項：{r['itemId']}")

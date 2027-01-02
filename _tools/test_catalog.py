@@ -41,6 +41,7 @@ ok(db == NOW, '和 repo 裡的 JSON 相同')
 ok(len(I) == len(db['items']) == 498, '498 筆、編號不重複')
 ok(len(C) == len(name) == len(db['categories']), '品類編號和名稱都不重複')
 ok(len(db['specs']) == 73 and len(db['stall-materials']) == 74, '規格 73、攤位材料 74')
+ok(all(r['source'].startswith('舊來源｜攤位總表_10，調查 L') for r in db['stall-materials']), '攤位材料 74 列都標舊來源')
 ok(sum(r['category'] == '歷史五金刊登' for r in I.values()) == 74 and sum(r['category'] == '木螺絲' for r in I.values()) == 3 and name['歷史五金刊登'] == 'cat-25' != name['木螺絲'], '共用 CAT-06-06 的兩類分開')
 base = subprocess.run(['git', '-C', str(c.ROOT), 'show', 'f5127eb:shop/data/items.json'], capture_output=True, text=True).stdout
 if base:
