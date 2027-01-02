@@ -245,6 +245,7 @@ footer{border-top:1px solid var(--line);padding:24px clamp(28px,5vw,78px);displa
 #labFrame{height:calc(100dvh - 212px);min-height:360px}
 #page-lab .subhead{padding-top:34px;padding-bottom:22px}
 #page-lab .subhead h1{font-size:32px;margin:0 0 6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);border:0}
 @media(max-width:760px){#page-lab .subhead{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);border:0}#labFrame{height:calc(100dvh - 106px)}}
 .at-pan img{width:auto;max-width:100%;max-height:calc(90dvh - 72px);margin:auto}
 @media(max-width:760px){.at-pan img{width:880px;max-width:none;max-height:none}}
@@ -462,6 +463,7 @@ h1,h2,h3{font-weight:700;overflow-wrap:anywhere;word-break:normal}
 <div class="bar" id="bar" hidden><span>整理中　已寫 <b id="done">0</b>／<b id="total"></b></span><a class="b sp" href="#talk" id="toTalk">接留言驗收</a><button id="save">下載<span class="fn"> books.csv</span></button><label class="b">匯入<span class="fn"> books.csv</span><input type="file" id="load" accept=".csv,text/csv"></label><button id="quit">結束<span class="fn">整理</span></button></div>
 <section id="page-home" class="page">
 <div class="content editorial-home">
+<h1 class="sr-only">非建築天地</h1>
 <section class="editorial-section home-first" aria-labelledby="manual-home-title"><div class="section-head"><div><h2 id="manual-home-title">組裝說明書</h2></div></div><div class="home-manual-grid" id="homeManuals"></div><a class="editorial-link" href="#design/manual">查看所有說明書 <span aria-hidden="true">↗</span></a></section>
 <section class="editorial-feature" aria-labelledby="field-heading"><a class="editorial-image" href="#atlas/atlas-008"><img id="homeAtlasPlate" width="1280" height="912" loading="lazy" decoding="async" alt="魚攤原圖版：長金屬檯與檯面構築"><span class="image-caption">008 魚攤</span></a><div class="editorial-copy"><span class="kicker">01　FIELD ATLAS</span><h2 id="field-heading">從一個接點，<br>閱讀一座市場。</h2><p>以材料、構件與接合方式整理田野所見。</p><a class="editorial-link" href="#atlas">攤位圖鑑 <span aria-hidden="true">↗</span></a><a class="editorial-link" href="#shop">五金製品 <span aria-hidden="true">↗</span></a><a class="editorial-link" href="#materials">研究材料與攤位分析 <span aria-hidden="true">↗</span></a><div class="hero" id="hero"><div class="hero-poster" aria-hidden="true"></div><iframe title="原構築實驗室即時動態背景（虛構市場）" id="scene" class="hero-scene" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"></iframe><div class="hero-content"><h2>構築實驗室</h2><p class="hero-sub">虛構市場模型</p></div><div class="hero-controls"><a class="hero-play" href="#lab">進入遊戲 <span aria-hidden="true">↗</span></a><button class="motion" id="motion" aria-label="暫停動態" aria-pressed="false">Ⅱ 暫停</button></div></div>
 </div></section>
@@ -782,6 +784,7 @@ window.ET_SVG={"atlas-001":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3
     }
   });
   $('atIntro').textContent=cases.length+' 攤・'+details.length+' 張細部圖';
+  data.link = id => chosen ? url(id) : '#atlas/'+id;   // 從五金製品返回原圖時，保留圖鑑的搜尋和篩選
   window.MarketAtlas = {route(id){
     $('atViewer')?.close();
     const prev = current;

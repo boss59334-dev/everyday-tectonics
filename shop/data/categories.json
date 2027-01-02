@@ -18,10 +18,14 @@
 {"id":"cat-17","group":"遮蔽與配管","name":"PVC管","lutKey":"lut-cat-14"},
 {"id":"cat-18","group":"計量與搬運","name":"計價秤","lutKey":"lut-cat-17"},
 {"id":"cat-19","group":"計量與搬運","name":"平板推車","lutKey":"lut-cat-18"},
+{"id":"cat-29","group":"計量與搬運","name":"腳輪與輪架"},
 {"id":"cat-20","group":"五金及工具","name":"螺絲","lutKey":"lut-F01"},
+{"id":"cat-26","group":"五金及工具","name":"木螺絲"},
 {"id":"cat-21","group":"五金及工具","name":"螺帽","lutKey":"lut-F09"},
+{"id":"cat-28","group":"五金及工具","name":"凸緣帽"},
 {"id":"cat-22","group":"五金及工具","name":"墊圈"},
 {"id":"cat-23","group":"五金及工具","name":"工具","lutKey":"lut-T01"},
 {"id":"cat-24","group":"五金及工具","name":"不鏽鋼圓管與接頭","lutKey":"lut-P01"},
+{"id":"cat-27","group":"五金及工具","name":"不鏽鋼角鐵"},
 {"id":"cat-25","group":"五金及工具","name":"歷史五金刊登"}
 ]

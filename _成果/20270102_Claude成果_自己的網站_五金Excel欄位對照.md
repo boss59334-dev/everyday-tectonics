@@ -1,30 +1,46 @@
-# 五金製品與攤位材料：Excel 欄位對照
+# 五金製品與攤位材料：Excel 母表對照
 
-Excel 是底稿，網站只讀 `shop/data/` 的五個公開 JSON。加資料的順序：
+底稿是雲端硬碟的「20270102_材料與五金製品總表.xlsx」，網站只讀 `shop/data/` 的五個公開 JSON。
 
-1. 在 Excel 新增或修改。
-2. `python3 _tools/catalog.py export 底稿.xlsx`：校驗通過才寫入 JSON；有錯會列出工作表、編號和原因，一個檔都不寫。
-3. 開 PR 看過再上線。列表、單品、攤位圖下的材料和詢價清單會一起更新，不必改網頁。
+1. 在母表新增或修改，下載 xlsx。
+2. `python3 _tools/catalog.py check 母表.xlsx`：只校驗，列出會改哪幾筆。
+3. `python3 _tools/catalog.py export 母表.xlsx`：全部通過才寫入 JSON；有錯會列出工作表、編號和原因，一個檔都不寫。
+4. `python3 _tools/test_catalog.py 母表.xlsx`：確認不該公開的圖和欄位沒有跑出來。母表筆數變了，要一起改測試裡的筆數。
+5. 看過再上線。列表、單品和詢價清單會一起更新，不必改網頁。
 
-`python3 _tools/catalog.py template 底稿.xlsx` 可以用目前的 493 筆產生一份同欄位的底稿。不必安裝套件。
+不必安裝套件。母表、原照都不要放進這個公開 repo；放了，第 2、3 步會停下。
 
 ## 固定規則
 
-- 493 筆的編號（S2、F01、X1…）固定不改、不重用、不刪除。缺了任何一個，匯出會停下。
-- 實物圖和 LUT 圖分兩個鍵。實物圖只放這一筆自己的圖；LUT 圖可以借用品類的圖，網站標「同類」。
-- 材質或形式不合就填「LUT待補原因」，網站顯示「LUT 圖待補」。
-- 圖片的「可公開」填「是」才會匯出。調查原照、未授權商品圖填「否」，JSON 裡不會出現檔名。
-- 對照表以外的欄位不會匯出。Excel 底稿不要放進這個公開 repo。
-- 規格表填「待查」＝有這個欄位但還沒查到；留白＝這一筆沒有這個欄位。
-- 攤位材料先連到同類；確認是哪一筆後，在「指定品項」填編號，就會直接連到那一筆。
+- **編號**：原有編號不改、不重用、不刪除。少一個就停。
+- **分類**：母表分類碼加名稱一起認，網站用自己的固定編號，對照在 `_tools/site-map.json`。新分類要先加一列，用沒用過的 cat 編號。
+- **價格**：一個數字才是參考價。`35–1160` 這種匯成 `priceRange`，留原文字、上下限、幣別和計價範圍，不進小計；沒寫計價範圍就停。
+- **規格**：以「規格明細（原值）」為準，和「螺絲五金規格」逐列核對，不一致就停。在「螺絲五金規格」加一列新長度、原規格明細留空，會自動補進去。
+- **實物原圖**：三項都有才顯示：`publish_status`＝可發布、`授權依據`有填、檔案在 `shop/photos/`。否則只連到來源頁。授權依據的內容不匯出。
+- **LUT 圖**：`lut_status`＝已完成、`publish_status`＝可發布、檔案在 `shop/images/`，才換成新圖。
+- **攤位關聯**：`publish_status`＝可發布、`relation_status` 不是待核對、有證據，才連到指定品項。`component_id` 填攤位材料的列編號，例 atlas-007-m01。
+- **其他**：對照表以外的欄位和工作表都不匯出，執行時只列出名稱。欄名改了會停，改 `_tools/catalog.py` 的 `MASTER`。
 
-## 更新版 Excel 到了之後要做的對照
+## 分類對照中要注意的
 
-- 工作表名或欄名不同：只改 `_tools/catalog.py` 最上面的 `TABLES`。
-- 33 張網站原照、74 張既有商品圖：逐張登記到「圖片」表，填來源和可公開；可公開的檔案放 `shop/photos/`，再把圖鍵填進「品項」的「實物圖鍵」。
-- 新的 LUT 圖：放 `shop/images/`，登記後填「LUT圖鍵」，同時清掉那一筆的「LUT待補原因」。
+| 母表 | 網站 | 說明 |
+|---|---|---|
+| CAT-06-06 歷史五金刊登 | cat-25 | 沿用原編號 |
+| CAT-06-06 木螺絲 | cat-26 | 母表和上一列共用同一碼 |
+| CAT-06-07 不鏽鋼角鐵 | cat-27 | 新 |
+| CAT-06-08 凸緣帽 | cat-28 | 新 |
+| （母表還沒有）腳輪與輪架 | cat-29 | 放 X4；母表目前在 CAT-06-05 不鏽鋼圓管與接頭 |
 
-## 欄位
+## 母表還沒有、暫存在 repo 的資料
+
+| 資料 | 位置 | 移進母表的方法 |
+|---|---|---|
+| 攤位材料 74 列 | `shop/data/stall-materials.json` | 加「攤位材料」工作表 |
+| 現有 LUT 圖登記 30 張 | `shop/data/images.json` | 加「圖片」工作表 |
+| 品類縮圖、優先搜尋詞、LUT 待補原因、優先長度、來源代號 | `_tools/site-map.json` | 先留在這裡 |
+| 授權依據 | 沒有 | 「網站母表鍵值」加一欄 |
+
+`python3 _tools/catalog.py template 五張表.xlsx` 會產生「攤位材料」和「圖片」兩張工作表，欄名可以直接用。
 
 ### 品類 → `shop/data/categories.json`
 
@@ -56,7 +72,8 @@ Excel 是底稿，網站只讀 `shop/data/` 的五個公開 JSON。加資料的�
 | 來源日期 | `sourceDate` |  |
 | 核對狀態 | `verification` |  |
 | 其他來源 | `sourceList` | [{id,label,url}] |
-| 參考價 | `price` | 新台幣；不知道就留白 |
+| 參考價 | `price` | 新台幣，單一數字；不知道就留白 |
+| 價格範圍 | `priceRange` | {text,min,max,currency,unit}；包裝總價的區間，不能當單價 |
 | 價格日期 | `priceDate` |  |
 | 價格性質 | `priceScope` |  |
 | 包裝價 | `priceOptions` | [{count,totalTwd,unitTwd}] |
@@ -65,6 +82,7 @@ Excel 是底稿，網站只讀 `shop/data/` 的五個公開 JSON。加資料的�
 | 供貨說明 | `availability` |  |
 | 限制 | `limits` |  |
 | 代表款 | `representative` | 是／否 |
+| 原圖來源頁 | `photoPage` | 圖還不能公開時，連到看得到原圖的商品頁；留白＝沒找到原圖 |
 | 實物圖鍵 | `photoKey` | 對到「圖片」表；留白＝待補，不借用別張 |
 | LUT圖鍵 | `lutKey` | 這一筆自己的圖；留白就借用品類的圖並標「同類」 |
 | LUT待補原因 | `lutPending` | 填了就不借用品類的圖，改標待補 |
@@ -138,3 +156,66 @@ Excel 是底稿，網站只讀 `shop/data/` 的五個公開 JSON。加資料的�
 | 待確認 | `pending` | 例：型號、材質 |
 | 構件編號 | `ref` |  |
 | 清單名稱 | `quoteName` | 填了就進這一攤的示範詢價清單 |
+
+### 母表「材料與五金製品總表」
+
+| 工作表 | 欄名 | 到哪裡 |
+|---|---|---|
+| 規格總表 | ID | `id` |
+| 規格總表 | 來源類型 | `kind` |
+| 規格總表 | 產品類型 | `category` |
+| 規格總表 | 製品名稱 | `title` |
+| 規格總表 | 別名 | `aliases` |
+| 規格總表 | 供應商 | `supplier` |
+| 規格總表 | 材料 | `material` |
+| 規格總表 | 規格／尺寸 | `dimension` |
+| 規格總表 | 原規格 | `originalDimensions` |
+| 規格總表 | 尺寸性質 | `dimensionNature` |
+| 規格總表 | 用途 | `usage` |
+| 規格總表 | 原始來源 | `source` |
+| 規格總表 | 原查核日期 | `sourceDate` |
+| 規格總表 | 原查核狀態 | `verification` |
+| 規格總表 | 補充來源（原值） | `sourceList` |
+| 規格總表 | 原價 NT$ | `price` |
+| 規格總表 | 價格日期 | `priceDate` |
+| 規格總表 | 計價範圍 | `priceScope` |
+| 規格總表 | 價格選項（原值） | `priceOptions` |
+| 規格總表 | 最新觀察（原值） | `latestObservation` |
+| 規格總表 | 採購說明 | `purchaseNotes` |
+| 規格總表 | 供應狀態 | `availability` |
+| 規格總表 | 界線 | `limits` |
+| 規格總表 | 規格優先 | `representative` |
+| 規格總表 | 分類 | 只核對大類 |
+| 規格總表 | 規格明細（原值） | 規格表 |
+| 規格總表 | 本次網頁 | `photoPage` |
+| 規格總表 | 原圖網址 | 只看有沒有原圖，網址不匯出 |
+| 網站母表鍵值 | material_id | 核對、核准用，不匯出 |
+| 網站母表鍵值 | category_id | 核對、核准用，不匯出 |
+| 網站母表鍵值 | category | 核對、核准用，不匯出 |
+| 網站母表鍵值 | title | 核對、核准用，不匯出 |
+| 網站母表鍵值 | original_image_key | 核對、核准用，不匯出 |
+| 網站母表鍵值 | original_image_status | 核對、核准用，不匯出 |
+| 網站母表鍵值 | lut_image_key | 核對、核准用，不匯出 |
+| 網站母表鍵值 | lut_status | 核對、核准用，不匯出 |
+| 網站母表鍵值 | publish_status | 核對、核准用，不匯出 |
+| 螺絲五金規格 | ID | `id` |
+| 螺絲五金規格 | 長度 mm | `lengthExamplesMm` |
+| 螺絲五金規格 | 螺紋 | `size` |
+| 螺絲五金規格 | 產品 | `product` |
+| 螺絲五金規格 | 料號 | `partNo` |
+| 螺絲五金規格 | 螺距 mm | `pitchMm` |
+| 螺絲五金規格 | 扳手 mm | `wrenchMm` |
+| 螺絲五金規格 | 頭徑 mm | `headDiameterMm` |
+| 螺絲五金規格 | 頭高 mm | `headHeightMm` |
+| 螺絲五金規格 | 內徑 mm | `innerDiameterMm` |
+| 螺絲五金規格 | 外徑 mm | `outerDiameterMm` |
+| 螺絲五金規格 | 厚 mm | `thicknessMm` |
+| 螺絲五金規格 | 短臂 mm | `shortArmMm` |
+| 螺絲五金規格 | 原規格明細 | 核對規格明細 |
+| 攤位材料關聯 | relation_id | 核對、核准用，不匯出 |
+| 攤位材料關聯 | stall_id | 核對、核准用，不匯出 |
+| 攤位材料關聯 | material_id | 核對、核准用，不匯出 |
+| 攤位材料關聯 | component_id | 核對、核准用，不匯出 |
+| 攤位材料關聯 | photo_or_evidence | 核對、核准用，不匯出 |
+| 攤位材料關聯 | relation_status | 核對、核准用，不匯出 |
+| 攤位材料關聯 | publish_status | 核對、核准用，不匯出 |
