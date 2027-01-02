@@ -124,7 +124,7 @@
     const back = '<a href="'+html(url())+'">回到圖鑑</a>';
     const wrap = $('atSingle');
     const title = r ? code(r)+' '+r.title : '查無圖版';
-    document.title = title+' ｜ 構築圖鑑';
+    document.title = title+' ｜ 攤位圖鑑';
     if (!r || !['case','detail'].includes(r.status)) {
       wrap.innerHTML = '<div class="at-nav">'+back+'</div><h1>'+html(title)+'</h1><p>'+
         (r?'這張圖版暫停展示。'+html(r.description)+'待補查'+html(r.unconfirmed):'請回到圖鑑重新選擇。')+'</p>';

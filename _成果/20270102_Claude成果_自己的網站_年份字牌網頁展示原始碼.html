@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鋼索上的年份字牌｜網頁展示原始碼</title>
+<!-- 2027-01-02 依杉指示自網站移除展示與入口。這裡保留原本的網頁展示程式，用瀏覽器打開即可看。 -->
+<style>
+:root{--line:#c9cec4;--ink:#20332b;--muted:#56625a}*{box-sizing:border-box}body{margin:0;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#f8f6f0}
+.subhead,.content{max-width:1100px;margin:auto;padding:24px}.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:40px}@media(max-width:900px){.two{grid-template-columns:1fr}}.views button[aria-pressed=true]{background:#24382e;color:#fff}
+.stage{position:relative;height:clamp(300px,42vw,470px);background:radial-gradient(circle at 50% 42%,#e6dfce,#bfb59d);overflow:hidden;perspective:1500px;touch-action:pan-y;cursor:grab;border:1px solid var(--line);container-type:inline-size}.stage:active{cursor:grabbing}.obj{--u:calc(100cqw/600);position:absolute;left:50%;top:50%;transform-style:preserve-3d;width:0;height:0}.obj *{position:absolute;transform-style:preserve-3d}
+.num{left:0;top:0;font:900 calc(200*var(--u))/1 "Arial Black","Helvetica Neue",Arial,"Noto Sans TC",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#fdfcf8;user-select:none;-webkit-user-select:none}.num.back{color:#e6e0d1}.num.mid{color:#bdb39c}
+.cable{width:calc(5*var(--u));height:2200px;top:-1100px;background:linear-gradient(90deg,#5c6668,#c9d0d0 45%,#4c5557)}
+.cap{transition:transform .5s ease}.cap span{background:#7793ab}.cap .top{background:#9db4c8;border-radius:calc(17*var(--u))}.screw{transition:transform .5s ease}.screw span{border-radius:50%;background:#4a5357}.screw .hd{background:#747e82;box-shadow:inset 0 0 0 calc(1.2*var(--u)) #596367}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-top:0}.views button{border:0;border-right:1px solid var(--line);background:#fbf9f3;min-height:48px;font-size:15px;color:#33433a}.views button:last-child{border-right:0}.views button[aria-pressed=true]{background:#27372d;color:#fff}.cap2{font-size:16px;line-height:1.8;margin:14px 0 0;min-height:3.6em}
+.dtext h2{font-size:19px;margin:26px 0 8px}
+</style></head><body>
+<header class="subhead slim"><h1 id="dTitle"></h1><p id="dLead"></p></header><div class="content"><div class="two"><div><div class="stage" id="stage" tabindex="0" role="img" aria-label="年份字牌的示意模型，可以左右拖曳轉動"><div class="obj" id="obj"></div></div><div class="views" id="views"></div><p class="cap2" id="viewText" role="status"></p><p class="small">示意模型，比例和字體都不是實際的尺寸。左右拖曳可以轉。</p></div><div class="dtext" id="dText"></div></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,talkBox=()=>'';
+/* ---- 設計 ---- */
+const DESIGNS=[{id:'design-001',title:'鋼索上的年份字牌',date:'2026-12-25',lead:'正面只看得到年份和鋼索，固定件藏在背後。',
+ why:'年份數字要掛在垂直的鋼索上，還要方便組裝，掛上去以後也能再調整位置。',
+ how:['數字連在一起，印成一片。','鋼索從背後穿過去，用一個小蓋子壓住。','蓋子用螺絲從後面鎖，正面看不到。'],
+ now:'2026 年 12 月 25 日用白色 PLA 印了第一次。能承受多少重量、久了會不會變形、鋼索夾不夾得住，都還沒有確認。',
+ ask:'固定點放在數字的上緣、中間還是下緣，字牌比較不容易傾斜？'}];
+const VIEWS=[['正面',0,0,'只有年份和一條鋼索，看不到固定的地方。'],['側面',-78,0,'字牌是薄薄一片，鋼索貼在背後。'],['背面',-180,0,'一個小蓋子壓住鋼索。鬆開螺絲，字牌就能沿著鋼索上下移動。'],['拆開',-142,1,'示意由前到後：字牌、鋼索、蓋子與鎖固件；數量與實物待確認。']];
+let rot=0,apart=0,goal=0,raf=0,drag=null;
+const U='var(--u)',CX=47,CY=61;
+function build3d(){
+ const box=(w,h,d,z)=>`<span style="width:calc(${w}*${U});height:calc(${h}*${U});left:calc(${CX-w/2}*${U});top:calc(${CY-h/2}*${U});border-radius:calc(${h/2}*${U});transform:translateZ(calc(${z}*${U}))"></span>`;
+ let h='';
+ for(let k=0;k<=8;k++)h+=`<div class="num ${k===8?'':k===0?'back':'mid'}" style="transform:translate(-50%,-50%) translateZ(calc(${k*1.6-6}*${U}))">2026</div>`;
+ h+=`<div class="cable" style="left:calc(${CX-2.5}*${U});transform:translateZ(calc(-10*${U}))"></div><div class="cable" style="left:calc(${CX-2.5}*${U});transform:translateZ(calc(-10*${U})) rotateY(90deg)"></div>`;
+ let c='';for(let z=-9;z>=-36;z-=1.5)c+=box(58,22,0,z);c+=box(58,22,0,-36.5).replace('<span','<span class="top"');
+ h+=`<div class="cap" id="cap">${c}</div>`;
+ [-18.5,0,18.5].forEach(x=>{let g='';for(let z=-37;z>=-42;z-=1)g+=`<span class="hd" style="width:calc(14*${U});height:calc(14*${U});left:calc(${CX+x-7}*${U});top:calc(${CY-7}*${U});transform:translateZ(calc(${z}*${U}))"></span>`;for(let z=-12;z>=-36;z-=2)g+=`<span class="sh" style="width:calc(8*${U});height:calc(8*${U});left:calc(${CX+x-4}*${U});top:calc(${CY-4}*${U});transform:translateZ(calc(${z}*${U}))"></span>`;h+=`<div class="screw">${g}</div>`});
+ $('obj').innerHTML=h;
+}
+function pose(){$('obj').style.transform=`rotateX(${-6-apart*12}deg) rotateY(${rot}deg)`;$('cap').style.transform=`translateZ(calc(${-46*apart}*${U}))`;all('.screw',$('obj')).forEach(e=>e.style.transform=`translateZ(calc(${-112*apart}*${U}))`)}
+function step(){const d=goal-rot;if(Math.abs(d)<.3){rot=goal;raf=0;pose();return}rot+=d*.12;pose();raf=requestAnimationFrame(step)}
+function spin(on){if(!on&&raf){cancelAnimationFrame(raf);raf=0;rot=goal}}
+function look(n,now){const v=VIEWS[n];goal=v[1];apart=v[2];all('#views button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('viewText').textContent=v[3];if(now||calm){rot=goal;pose()}else{pose();if(!raf)raf=requestAnimationFrame(step)}}
+function renderDesign(){
+ const d=DESIGNS[0];$('dTitle').textContent=d.title;$('dLead').textContent=d.lead;
+ if(!$('obj').firstChild){build3d();$('views').innerHTML=VIEWS.map(v=>`<button type="button">${v[0]}</button>`).join('');all('#views button').forEach((b,i)=>b.addEventListener('click',()=>look(i)));
+  const st=$('stage');
+  st.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:rot};spin(false);try{st.setPointerCapture(e.pointerId)}catch(_){}});
+  st.addEventListener('pointermove',e=>{if(!drag)return;rot=goal=drag.r+(e.clientX-drag.x)*.45;pose()});
+  ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>drag=null));
+  st.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rot=goal=rot+(e.key==='ArrowLeft'?-15:15);pose()}});
+ }
+ $('dText').innerHTML=`<h2>要解決什麼</h2><p>${esc(d.why)}</p><h2>怎麼做</h2><ul>${d.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>試到哪裡</h2><p>${esc(d.now)}</p><h2>還在想的問題</h2><p>${esc(d.ask)}</p>`+talkBox(d.id);
+ look(0,true);if(!calm){rot=-40;pose();raf=raf||requestAnimationFrame(step)}
+}
+
+renderDesign();
+</script></body></html>

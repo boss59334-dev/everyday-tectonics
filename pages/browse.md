@@ -1,12 +1,12 @@
 ---
-title: 構築圖鑑
+title: 攤位圖鑑
 layout: null
 permalink: /browse.html
 ---
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>構築圖鑑 ｜ 非建築天地</title></head>
-<body><a href="{{ '/' | relative_url }}#atlas">前往構築圖鑑</a>
+<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>攤位圖鑑 ｜ 非建築天地</title></head>
+<body><a href="{{ '/' | relative_url }}#atlas">前往攤位圖鑑</a>
 <script>
 (function(){
  const root = {{ '/' | relative_url | jsonify }};
